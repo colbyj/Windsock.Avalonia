@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Windsock's styles for Avalonia's ColorPicker controls.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Controls.ColorPicker" Version="12.1.5" />
+    <ProjectReference Include="../Windsock.Avalonia/Windsock.Avalonia.csproj" />
+  </ItemGroup>
+</Project>

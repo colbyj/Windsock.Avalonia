@@ -1,0 +1,101 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Gallery.MainWindow"
+        Title="Windsock gallery" Width="1100" Height="900">
+  <Window.Styles>
+    <Style Selector="WrapPanel">
+      <Setter Property="ItemSpacing" Value="10" />
+      <Setter Property="LineSpacing" Value="10" />
+    </Style>
+    <Style Selector="WrapPanel > :is(Control)">
+      <Setter Property="VerticalAlignment" Value="Top" />
+    </Style>
+  </Window.Styles>
+  <DockPanel>
+    <Menu DockPanel.Dock="Top">
+      <MenuItem Header="File"><MenuItem Header="Open" InputGesture="Ctrl+O" /><Separator /><MenuItem Header="Quit" /></MenuItem>
+      <MenuItem Header="Edit" />
+    </Menu>
+    <Border DockPanel.Dock="Top" Classes="toolBar">
+      <WrapPanel>
+        <Button Classes="tool" Content="Tool" />
+        <ToggleButton Classes="tool" Content="On" IsChecked="True" />
+        <Border Classes="separator" />
+        <ComboBox Name="LookBox" Width="120" />
+        <ComboBox Name="ModeBox" Width="120" />
+      </WrapPanel>
+    </Border>
+    <ScrollViewer>
+      <StackPanel Margin="16" Spacing="14">
+        <WrapPanel Name="Buttons">
+          <Button Content="Button" />
+          <Button Content="Disabled" IsEnabled="False" />
+          <Button Classes="accent" Content="Default" />
+          <Button Classes="link" Content="Link" />
+          <HyperlinkButton Content="Hyperlink" />
+          <ToggleButton Content="Toggle" />
+          <ToggleButton Content="Toggled" IsChecked="True" />
+          <RepeatButton Content="Repeat" />
+          <DropDownButton Content="Drop down" />
+          <SplitButton Content="Split" />
+          <ToggleSplitButton Content="Toggle split" IsChecked="True" />
+        </WrapPanel>
+        <WrapPanel Name="Choices">
+          <CheckBox Content="Checked" IsChecked="True" />
+          <CheckBox Content="Unchecked" />
+          <CheckBox Content="Mixed" IsThreeState="True" IsChecked="{x:Null}" />
+          <CheckBox Content="Disabled" IsChecked="True" IsEnabled="False" />
+          <RadioButton Content="One" IsChecked="True" />
+          <RadioButton Content="Two" />
+          <ToggleSwitch IsChecked="True" />
+          <ToggleSwitch />
+          <ToggleSwitch IsChecked="True" IsEnabled="False" />
+        </WrapPanel>
+        <WrapPanel Name="Fields">
+          <TextBox Width="130" Text="Text" />
+          <TextBox Width="130" PlaceholderText="Placeholder" />
+          <TextBox Width="130" Text="Disabled" IsEnabled="False" />
+          <MaskedTextBox Width="130" Mask="000-000" />
+          <AutoCompleteBox Width="130" PlaceholderText="Autocomplete" />
+          <NumericUpDown Width="110" Value="5" />
+          <ComboBox Width="120" SelectedIndex="0"><ComboBoxItem Content="Choice" /><ComboBoxItem Content="Other" /></ComboBox>
+          <ComboBox Width="120" SelectedIndex="0" IsEnabled="False"><ComboBoxItem Content="Disabled" /></ComboBox>
+          <CalendarDatePicker Width="130" />
+          <DatePicker />
+          <TimePicker />
+          <ColorPicker Color="Teal" />
+        </WrapPanel>
+        <WrapPanel Name="Ranges">
+          <Slider Width="180" Value="40" Maximum="100" />
+          <Slider Width="180" Value="40" Maximum="100" IsEnabled="False" />
+          <Slider Width="180" Value="40" Maximum="100" TickFrequency="20" TickPlacement="BottomRight" />
+          <ProgressBar Width="180" Value="40" />
+          <ScrollBar Orientation="Horizontal" Width="180" Visibility="Visible" Maximum="100" Value="30" ViewportSize="30" />
+        </WrapPanel>
+        <WrapPanel Name="Lists">
+          <ListBox Width="150" Height="110" SelectedIndex="1">
+            <ListBoxItem Content="First" /><ListBoxItem Content="Selected" /><ListBoxItem Content="Third" /><ListBoxItem Content="Disabled" IsEnabled="False" />
+          </ListBox>
+          <TreeView Width="170" Height="110">
+            <TreeViewItem Header="Branch" IsExpanded="True"><TreeViewItem Header="Selected leaf" IsSelected="True" /><TreeViewItem Header="Leaf" /></TreeViewItem>
+          </TreeView>
+          <TabControl Width="240" Height="110"><TabItem Header="First">Content</TabItem><TabItem Header="Second" /><TabItem Header="Off" IsEnabled="False" /></TabControl>
+          <TabStrip SelectedIndex="0"><TabStripItem Content="Strip one" /><TabStripItem Content="Strip two" /></TabStrip>
+          <Calendar />
+        </WrapPanel>
+        <WrapPanel Name="Containers">
+          <Expander Header="Expander" IsExpanded="True" Width="240">Content</Expander>
+          <Expander Header="Collapsed" Width="240" />
+          <HeaderedContentControl Header="Header" Content="Content" />
+          <Border Classes="group" Width="200"><StackPanel><TextBlock Classes="groupHeader" Text="Group" /><TextBlock Classes="hint" Text="A hint" /></StackPanel></Border>
+          <Grid ColumnDefinitions="60,6,60" Height="40"><GridSplitter Grid.Column="1" /></Grid>
+          <SelectableTextBlock Text="Selectable text" SelectionStart="0" SelectionEnd="10" />
+          <Label Content="Label" />
+          <Separator Width="100" />
+          <NotificationCard Width="260" NotificationType="Information" Content="A notification" />
+          <NotificationCard Width="260" NotificationType="Error" Content="An error" />
+        </WrapPanel>
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
+</Window>

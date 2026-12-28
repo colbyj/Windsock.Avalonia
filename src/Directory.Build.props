@@ -1,0 +1,23 @@
+<Project>
+  <Import Project="../Directory.Build.props" />
+  <PropertyGroup>
+    <!-- The major version is Avalonia's. A release takes its version from the tag (.github/workflows/publish.yml). -->
+    <Version>12.0.0</Version>
+    <Authors>colbyj</Authors>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/colbyj/Windsock.Avalonia</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/colbyj/Windsock.Avalonia</RepositoryUrl>
+    <PackageTags>avalonia;theme;breeze;kde;adwaita;gnome;windows11</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RootNamespace>Windsock</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <IsAotCompatible>true</IsAotCompatible>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)../README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

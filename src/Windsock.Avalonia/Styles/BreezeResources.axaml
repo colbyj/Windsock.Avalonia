@@ -1,0 +1,371 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!--
+    Breeze-style colours and metrics, mapped onto the resource keys that Avalonia's Fluent control templates read.
+    The Fluent templates supply structure; these values make them look like Breeze: light faces, a hairline frame
+    that turns to the accent on hover, accent focus and selection, small radii. Windows flavour: the system font
+    (Segoe UI on Windows, Noto Sans on KDE) and 4 px corners.
+  -->
+
+  <!--
+    Palette. ThemeManager recolours these brushes (and the gradients below) to match the OS, in place,
+    so the aliases below, which resolve once, follow too. The colours here are only what the designer shows.
+  -->
+  <SolidColorBrush x:Key="UiWindowBrush" Color="#EFF0F1" />
+  <SolidColorBrush x:Key="UiHeaderBrush" Color="#DEE0E2" />
+  <!-- The window and header colours on the main window's chrome (its background, the rail, the views' tool bars):
+       transparent where Windows 11's Mica shows through (WindowBackdrop). Everything else uses the brushes above. -->
+  <SolidColorBrush x:Key="UiChromeBrush" Color="#EFF0F1" />
+  <SolidColorBrush x:Key="UiChromeHeaderBrush" Color="#DEE0E2" />
+  <SolidColorBrush x:Key="UiViewBrush" Color="#FFFFFF" />
+  <SolidColorBrush x:Key="UiTextBrush" Color="#232629" />
+  <SolidColorBrush x:Key="UiSecondaryTextBrush" Color="#707D8A" />
+  <SolidColorBrush x:Key="UiDisabledTextBrush" Color="#A0A4A8" />
+  <SolidColorBrush x:Key="UiFrameBrush" Color="#BDC0C3" />
+  <SolidColorBrush x:Key="UiSeparatorBrush" Color="#CDD0D3" />
+  <SolidColorBrush x:Key="UiGroupFrameBrush" Color="#BDC0C3" />
+  <SolidColorBrush x:Key="UiTabMarkBrush" Color="#3DAEE9" />
+  <SolidColorBrush x:Key="UiAccentBrush" Color="#3DAEE9" />
+  <SolidColorBrush x:Key="UiAccentHoverBrush" Color="#93CEE9" />
+  <SolidColorBrush x:Key="UiAccentTintBrush" Color="#D8EEFA" />
+  <SolidColorBrush x:Key="UiAccentPressedBrush" Color="#BCE2F6" />
+  <SolidColorBrush x:Key="UiAccentStrongBrush" Color="#2B9AD3" />
+  <SolidColorBrush x:Key="UiOnAccentBrush" Color="#FFFFFF" />
+  <SolidColorBrush x:Key="UiNegativeBrush" Color="#DA4453" />
+  <SolidColorBrush x:Key="UiPositiveBrush" Color="#27AE60" />
+  <SolidColorBrush x:Key="UiNeutralBrush" Color="#F67400" />
+  <SolidColorBrush x:Key="UiToolTipBrush" Color="#F7F7F7" />
+  <SolidColorBrush x:Key="UiScrollTrackBrush" Color="#E9EAEB" />
+  <SolidColorBrush x:Key="UiScrollThumbBrush" Color="#B4B7BA" />
+  <SolidColorBrush x:Key="UiDefaultButtonFrameBrush" Color="#3DAEE9" />
+  <SolidColorBrush x:Key="UiDefaultButtonTextBrush" Color="#232629" />
+  <StaticResource x:Key="ScrollViewerScrollBarsSeparatorBackground" ResourceKey="UiScrollTrackBrush" />
+
+  <!--
+    Metrics. FluentTheme runs in its Compact density (24 px fields, lists and menus); these tighten it further
+    towards desktop sizes. The font is 9 pt (12 px), Windows' UI size; ThemeManager.Start raises it to KDE's 10 pt
+    elsewhere.
+  -->
+  <CornerRadius x:Key="ControlCornerRadius">4</CornerRadius>
+  <CornerRadius x:Key="OverlayCornerRadius">4</CornerRadius>
+  <x:Double x:Key="ControlContentThemeFontSize">12</x:Double>
+  <Thickness x:Key="ButtonBorderThemeThickness">1</Thickness>
+  <Thickness x:Key="ButtonPadding">10,3</Thickness>
+  <Thickness x:Key="TextControlBorderThemeThickness">1</Thickness>
+  <Thickness x:Key="TextControlBorderThemeThicknessFocused">1</Thickness>
+  <Thickness x:Key="TextControlThemePadding">6,3</Thickness>
+  <Thickness x:Key="ComboBoxBorderThemeThickness">1</Thickness>
+  <Thickness x:Key="ComboBoxPadding">8,1,0,2</Thickness>
+  <Thickness x:Key="ComboBoxItemThemePadding">8,3,8,4</Thickness>
+  <x:Double x:Key="CheckBoxMinHeight">22</x:Double>
+  <x:Double x:Key="RadioButtonMinHeight">22</x:Double>
+
+  <!-- Buttons: a face that darkens slightly towards the bottom edge, so they read as raised. -->
+  <LinearGradientBrush x:Key="ButtonBackground" StartPoint="0%,0%" EndPoint="0%,100%">
+    <GradientStop Offset="0" Color="#FDFDFD" />
+    <GradientStop Offset="1" Color="#F0F1F2" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="ButtonBorderBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+    <GradientStop Offset="0" Color="#C4C7CA" />
+    <GradientStop Offset="1" Color="#A9ADB1" />
+  </LinearGradientBrush>
+  <StaticResource x:Key="ButtonBackgroundPointerOver" ResourceKey="ButtonBackground" />
+  <StaticResource x:Key="ButtonBackgroundPressed" ResourceKey="UiAccentTintBrush" />
+  <StaticResource x:Key="ButtonBackgroundDisabled" ResourceKey="UiWindowBrush" />
+  <StaticResource x:Key="ButtonForeground" ResourceKey="UiTextBrush" />
+  <StaticResource x:Key="ButtonForegroundPointerOver" ResourceKey="UiTextBrush" />
+  <StaticResource x:Key="ButtonForegroundPressed" ResourceKey="UiTextBrush" />
+  <StaticResource x:Key="ButtonForegroundDisabled" ResourceKey="UiDisabledTextBrush" />
+  <StaticResource x:Key="ButtonBorderBrushPointerOver" ResourceKey="UiAccentBrush" />
+  <StaticResource x:Key="ButtonBorderBrushPressed" ResourceKey="UiAccentBrush" />
+  <StaticResource x:Key="ButtonBorderBrushDisabled" ResourceKey="UiSeparatorBrush" />
+
+  <StaticResource x:Key="RepeatButtonBackground" ResourceKey="UiViewBrush" />
+  <StaticResource x:Key="RepeatButtonBackgroundPointerOver" ResourceKey="UiAccentTintBrush" />
+  <StaticResource x:Key="RepeatButtonBackgroundPressed" ResourceKey="UiAccentPressedBrush" />
+  <StaticResource x:Key="RepeatButtonBorderBrush" ResourceKey="UiFrameBrush" />
+  <StaticResource x:Key="RepeatButtonBorderBrushPointerOver" ResourceKey="UiAccentBrush" />
+
+  <!-- The default button (class "accent"): on KDE Breeze's accent-tinted face in an accent frame with ordinary text,
+       on Windows a solid accent face with white (or, on dark, black) text. -->
+  <LinearGradientBrush x:Key="AccentButtonBackground" StartPoint="0%,0%" EndPoint="0%,100%">
+    <GradientStop Offset="0" Color="#E6F4FC" />
+    <GradientStop Offset="1" Color="#D2EAF8" />
+  </LinearGradientBrush>
+  <StaticResource x:Key="AccentButtonBackgroundPointerOver" ResourceKey="AccentButtonBackground" />
+  <StaticResource x:Key="AccentButtonBackgroundPressed" ResourceKey="AccentButtonBackground" />
+  <StaticResource x:Key="AccentButtonForeground" ResourceKey="UiDefaultButtonTextBrush" />
+  <StaticResource x:Key="AccentButtonForegroundPointerOver" ResourceKey="UiDefaultButtonTextBrush" />
+  <StaticResource x:Key="AccentButtonForegroundPressed" ResourceKey="UiDefaultButtonTextBrush" />
+  <StaticResource x:Key="AccentButtonBorderBrush" ResourceKey="UiDefaultButtonFrameBrush" />
+  <StaticResource x:Key="AccentButtonBorderBrushPointerOver" ResourceKey="UiAccentStrongBrush" />
+  <StaticResource x:Key="AccentButtonBorderBrushPressed" ResourceKey="UiAccentStrongBrush" />
+  <StaticResource x:Key="AccentButtonBackgroundDisabled" ResourceKey="UiWindowBrush" />
+  <StaticResource x:Key="AccentButtonForegroundDisabled" ResourceKey="UiDisabledTextBrush" />
+  <StaticResource x:Key="AccentButtonBorderBrushDisabled" ResourceKey="UiSeparatorBrush" />
+
+  <!-- Text fields, number boxes -->
+  <StaticResource x:Key="TextControlBackground" ResourceKey="UiViewBrush" />
+  <StaticResource x:Key="TextControlBackgroundPointerOver" ResourceKey="UiViewBrush" />
+  <StaticResource x:Key="TextControlBackgroundFocused" ResourceKey="UiViewBrush" />
+  <StaticResource x:Key="TextControlBorderBrush" ResourceKey="UiFrameBrush" />
+  <StaticResource x:Key="TextControlBorderBrushPointerOver" ResourceKey="UiAccentHoverBrush" />
+  <StaticResource x:Key="TextControlBorderBrushFocused" ResourceKey="UiAccentBrush" />
+  <StaticResource x:Key="TextControlForeground" ResourceKey="UiTextBrush" />
+  <StaticResource x:Key="TextControlForegroundPointerOver" ResourceKey="UiTextBrush" />
+  <StaticResource x:Key="TextControlForegroundFocused" ResourceKey="UiTextBrush" />
+  <StaticResource x:Key="TextControlSelectionHighlightColor" ResourceKey="UiAccentBrush" />
+
+  <!-- Drop-down lists -->
+  <StaticResource x:Key="ComboBoxBackground" ResourceKey="UiViewBrush" />
+  <StaticResource x:Key="ComboBoxBackgroundPointerOver" ResourceKey="UiViewBrush" />
+  <StaticResource x:Key="ComboBoxBackgroundPressed" ResourceKey="UiAccentTintBrush" />
+  <StaticResource x:Key="ComboBoxBackgroundFocused" ResourceKey="UiViewBrush" />
+  <StaticResource x:Key="ComboBoxBorderBrush" ResourceKey="UiFrameBrush" />
+  <StaticResource x:Key="ComboBoxBorderBrushPointerOver" ResourceKey="UiAccentBrush" />
+  <StaticResource x:Key="ComboBoxBorderBrushPressed" ResourceKey="UiAccentBrush" />
+  <StaticResource x:Key="ComboBoxBorderBrushFocused" ResourceKey="UiAccentBrush" />
+  <StaticResource x:Key="ComboBoxDropDownBackground" ResourceKey="UiViewBrush" />
+  <StaticResource x:Key="ComboBoxDropDownBorderBrush" ResourceKey="UiFrameBrush" />
+  <StaticResource x:Key="ComboBoxItemBackgroundPointerOver" ResourceKey="UiAccentTintBrush" />
+  <StaticResource x:Key="ComboBoxItemBackgroundSelected" ResourceKey="UiAccentPressedBrush" />
+  <StaticResource x:Key="ComboBoxItemBackgroundSelectedPointerOver" ResourceKey="UiAccentPressedBrush" />
+
+  <!-- Slider -->
+  <StaticResource x:Key="SliderTrackValueFill" ResourceKey="UiAccentBrush" />
+  <StaticResource x:Key="SliderTrackValueFillPointerOver" ResourceKey="UiAccentBrush" />
+  <StaticResource x:Key="SliderThumbBackground" ResourceKey="UiAccentBrush" />
+  <StaticResource x:Key="SliderThumbBackgroundPointerOver" ResourceKey="UiAccentBrush" />
+  <StaticResource x:Key="SliderTrackFill" ResourceKey="UiFrameBrush" />
+  <x:Double x:Key="SliderHorizontalHeight">22</x:Double>
+  <GridLength x:Key="SliderPreContentMargin">4</GridLength>
+  <GridLength x:Key="SliderPostContentMargin">4</GridLength>
+  <x:Double x:Key="SliderHorizontalThumbWidth">14</x:Double>
+  <x:Double x:Key="SliderHorizontalThumbHeight">14</x:Double>
+  <CornerRadius x:Key="SliderThumbCornerRadius">7</CornerRadius>
+
+  <!-- Toggle switches -->
+  <StaticResource x:Key="ToggleSwitchFillOn" ResourceKey="UiAccentBrush" />
+  <StaticResource x:Key="ToggleSwitchFillOnPointerOver" ResourceKey="UiAccentStrongBrush" />
+  <StaticResource x:Key="ToggleSwitchFillOnPressed" ResourceKey="UiAccentStrongBrush" />
+  <StaticResource x:Key="ToggleSwitchStrokeOn" ResourceKey="UiAccentBrush" />
+  <StaticResource x:Key="ToggleSwitchStrokeOnPointerOver" ResourceKey="UiAccentStrongBrush" />
+  <StaticResource x:Key="ToggleSwitchStrokeOnPressed" ResourceKey="UiAccentStrongBrush" />
+  <StaticResource x:Key="ToggleSwitchKnobFillOn" ResourceKey="UiOnAccentBrush" />
+  <StaticResource x:Key="ToggleSwitchKnobFillOnPointerOver" ResourceKey="UiOnAccentBrush" />
+  <StaticResource x:Key="ToggleSwitchKnobFillOnPressed" ResourceKey="UiOnAccentBrush" />
+
+  <!-- Toggle and split buttons: push buttons that keep the pressed look while on. -->
+  <StaticResource x:Key="ToggleButtonBackground" ResourceKey="ButtonBackground" />
+  <StaticResource x:Key="ToggleButtonBackgroundPointerOver" ResourceKey="ButtonBackground" />
+  <StaticResource x:Key="ToggleButtonBackgroundPressed" ResourceKey="UiAccentTintBrush" />
+  <StaticResource x:Key="ToggleButtonBackgroundDisabled" ResourceKey="UiWindowBrush" />
+  <StaticResource x:Key="ToggleButtonBorderBrush" ResourceKey="ButtonBorderBrush" />
+  <StaticResource x:Key="ToggleButtonBorderBrushPointerOver" ResourceKey="UiAccentBrush" />
+  <StaticResource x:Key="ToggleButtonBorderBrushPressed" ResourceKey="UiAccentBrush" />
+  <StaticResource x:Key="ToggleButtonBorderBrushDisabled" ResourceKey="UiSeparatorBrush" />
+  <StaticResource x:Key="ToggleButtonForeground" ResourceKey="UiTextBrush" />
+  <StaticResource x:Key="ToggleButtonForegroundPointerOver" ResourceKey="UiTextBrush" />
+  <StaticResource x:Key="ToggleButtonForegroundPressed" ResourceKey="UiTextBrush" />
+  <StaticResource x:Key="ToggleButtonForegroundDisabled" ResourceKey="UiDisabledTextBrush" />
+  <StaticResource x:Key="ToggleButtonBackgroundChecked" ResourceKey="UiAccentPressedBrush" />
+  <StaticResource x:Key="ToggleButtonBackgroundCheckedPointerOver" ResourceKey="UiAccentPressedBrush" />
+  <StaticResource x:Key="ToggleButtonBackgroundCheckedPressed" ResourceKey="UiAccentTintBrush" />
+  <StaticResource x:Key="ToggleButtonBackgroundCheckedDisabled" ResourceKey="UiSeparatorBrush" />
+  <StaticResource x:Key="ToggleButtonBorderBrushChecked" ResourceKey="UiAccentBrush" />
+  <StaticResource x:Key="ToggleButtonBorderBrushCheckedPointerOver" ResourceKey="UiAccentStrongBrush" />
+  <StaticResource x:Key="ToggleButtonBorderBrushCheckedPressed" ResourceKey="UiAccentBrush" />
+  <StaticResource x:Key="ToggleButtonBorderBrushCheckedDisabled" ResourceKey="UiSeparatorBrush" />
+  <StaticResource x:Key="ToggleButtonForegroundChecked" ResourceKey="UiTextBrush" />
+  <StaticResource x:Key="ToggleButtonForegroundCheckedPointerOver" ResourceKey="UiTextBrush" />
+  <StaticResource x:Key="ToggleButtonForegroundCheckedPressed" ResourceKey="UiTextBrush" />
+  <StaticResource x:Key="ToggleButtonForegroundCheckedDisabled" ResourceKey="UiDisabledTextBrush" />
+  <StaticResource x:Key="ToggleButtonBackgroundIndeterminate" ResourceKey="ToggleButtonBackground" />
+  <StaticResource x:Key="ToggleButtonBackgroundIndeterminatePointerOver" ResourceKey="ToggleButtonBackgroundPointerOver" />
+  <StaticResource x:Key="ToggleButtonBackgroundIndeterminatePressed" ResourceKey="ToggleButtonBackgroundPressed" />
+  <StaticResource x:Key="ToggleButtonBackgroundIndeterminateDisabled" ResourceKey="ToggleButtonBackgroundDisabled" />
+  <StaticResource x:Key="ToggleButtonBorderBrushIndeterminate" ResourceKey="ToggleButtonBorderBrush" />
+  <StaticResource x:Key="ToggleButtonBorderBrushIndeterminatePointerOver" ResourceKey="ToggleButtonBorderBrushPointerOver" />
+  <StaticResource x:Key="ToggleButtonBorderBrushIndeterminatePressed" ResourceKey="ToggleButtonBorderBrushPressed" />
+  <StaticResource x:Key="ToggleButtonBorderBrushIndeterminateDisabled" ResourceKey="ToggleButtonBorderBrushDisabled" />
+  <StaticResource x:Key="ToggleButtonForegroundIndeterminate" ResourceKey="ToggleButtonForeground" />
+  <StaticResource x:Key="ToggleButtonForegroundIndeterminatePointerOver" ResourceKey="ToggleButtonForegroundPointerOver" />
+  <StaticResource x:Key="ToggleButtonForegroundIndeterminatePressed" ResourceKey="ToggleButtonForegroundPressed" />
+  <StaticResource x:Key="ToggleButtonForegroundIndeterminateDisabled" ResourceKey="ToggleButtonForegroundDisabled" />
+  <StaticResource x:Key="SplitButtonBackground" ResourceKey="ButtonBackground" />
+  <StaticResource x:Key="SplitButtonBackgroundPointerOver" ResourceKey="ButtonBackground" />
+  <StaticResource x:Key="SplitButtonBackgroundPressed" ResourceKey="UiAccentTintBrush" />
+  <StaticResource x:Key="SplitButtonBackgroundDisabled" ResourceKey="UiWindowBrush" />
+  <StaticResource x:Key="SplitButtonBorderBrush" ResourceKey="ButtonBorderBrush" />
+  <StaticResource x:Key="SplitButtonBorderBrushPointerOver" ResourceKey="UiAccentBrush" />
+  <StaticResource x:Key="SplitButtonBorderBrushPressed" ResourceKey="UiAccentBrush" />
+  <StaticResource x:Key="SplitButtonBorderBrushDisabled" ResourceKey="UiSeparatorBrush" />
+  <StaticResource x:Key="SplitButtonForeground" ResourceKey="UiTextBrush" />
+  <StaticResource x:Key="SplitButtonForegroundPointerOver" ResourceKey="UiTextBrush" />
+  <StaticResource x:Key="SplitButtonForegroundPressed" ResourceKey="UiTextBrush" />
+  <StaticResource x:Key="SplitButtonForegroundDisabled" ResourceKey="UiDisabledTextBrush" />
+  <StaticResource x:Key="SplitButtonBackgroundChecked" ResourceKey="UiAccentPressedBrush" />
+  <StaticResource x:Key="SplitButtonBackgroundCheckedPointerOver" ResourceKey="UiAccentPressedBrush" />
+  <StaticResource x:Key="SplitButtonBackgroundCheckedPressed" ResourceKey="UiAccentTintBrush" />
+  <StaticResource x:Key="SplitButtonBackgroundCheckedDisabled" ResourceKey="UiSeparatorBrush" />
+  <StaticResource x:Key="SplitButtonBorderBrushChecked" ResourceKey="UiAccentBrush" />
+  <StaticResource x:Key="SplitButtonBorderBrushCheckedPointerOver" ResourceKey="UiAccentStrongBrush" />
+  <StaticResource x:Key="SplitButtonBorderBrushCheckedPressed" ResourceKey="UiAccentBrush" />
+  <StaticResource x:Key="SplitButtonBorderBrushCheckedDisabled" ResourceKey="UiSeparatorBrush" />
+  <StaticResource x:Key="SplitButtonForegroundChecked" ResourceKey="UiTextBrush" />
+  <StaticResource x:Key="SplitButtonForegroundCheckedPointerOver" ResourceKey="UiTextBrush" />
+  <StaticResource x:Key="SplitButtonForegroundCheckedPressed" ResourceKey="UiTextBrush" />
+  <StaticResource x:Key="SplitButtonForegroundCheckedDisabled" ResourceKey="UiDisabledTextBrush" />
+  <x:Double x:Key="DropDownButtonMinHeight">24</x:Double>
+  <x:Double x:Key="SplitButtonMinHeight">24</x:Double>
+  <x:Double x:Key="SplitButtonPrimaryButtonSize">24</x:Double>
+  <x:Double x:Key="SplitButtonSecondaryButtonSize">24</x:Double>
+  <StaticResource x:Key="RepeatButtonBackgroundDisabled" ResourceKey="UiWindowBrush" />
+  <StaticResource x:Key="RepeatButtonBorderBrushPressed" ResourceKey="UiAccentBrush" />
+  <StaticResource x:Key="RepeatButtonBorderBrushDisabled" ResourceKey="UiSeparatorBrush" />
+
+  <!-- Links -->
+  <StaticResource x:Key="HyperlinkButtonForeground" ResourceKey="UiAccentStrongBrush" />
+  <StaticResource x:Key="HyperlinkButtonForegroundPointerOver" ResourceKey="UiAccentStrongBrush" />
+  <StaticResource x:Key="HyperlinkButtonForegroundPressed" ResourceKey="UiAccentBrush" />
+  <StaticResource x:Key="HyperlinkButtonForegroundVisited" ResourceKey="UiSecondaryTextBrush" />
+  <StaticResource x:Key="HyperlinkButtonForegroundVisitedPointerOver" ResourceKey="UiSecondaryTextBrush" />
+  <StaticResource x:Key="HyperlinkButtonForegroundVisitedPressed" ResourceKey="UiSecondaryTextBrush" />
+  <SolidColorBrush x:Key="HyperlinkButtonBackgroundPointerOver" Color="Transparent" />
+  <SolidColorBrush x:Key="HyperlinkButtonBackgroundPressed" Color="Transparent" />
+
+  <!-- Fields that are disabled take the window's colour. -->
+  <StaticResource x:Key="TextControlBackgroundDisabled" ResourceKey="UiWindowBrush" />
+  <StaticResource x:Key="TextControlBorderBrushDisabled" ResourceKey="UiSeparatorBrush" />
+  <StaticResource x:Key="TextControlForegroundDisabled" ResourceKey="UiDisabledTextBrush" />
+  <StaticResource x:Key="TextControlPlaceholderForegroundDisabled" ResourceKey="UiDisabledTextBrush" />
+  <StaticResource x:Key="ComboBoxBackgroundDisabled" ResourceKey="UiWindowBrush" />
+  <StaticResource x:Key="ComboBoxBorderBrushDisabled" ResourceKey="UiSeparatorBrush" />
+  <StaticResource x:Key="ComboBoxForegroundDisabled" ResourceKey="UiDisabledTextBrush" />
+
+  <!-- Date and time pickers: a field, and a list of desktop-sized rows. -->
+  <StaticResource x:Key="DatePickerButtonBackground" ResourceKey="UiViewBrush" />
+  <StaticResource x:Key="DatePickerButtonBackgroundPointerOver" ResourceKey="UiViewBrush" />
+  <StaticResource x:Key="DatePickerButtonBackgroundPressed" ResourceKey="UiAccentTintBrush" />
+  <StaticResource x:Key="DatePickerButtonBackgroundDisabled" ResourceKey="UiWindowBrush" />
+  <StaticResource x:Key="DatePickerButtonBorderBrush" ResourceKey="UiFrameBrush" />
+  <StaticResource x:Key="DatePickerButtonBorderBrushPointerOver" ResourceKey="UiAccentBrush" />
+  <StaticResource x:Key="DatePickerButtonBorderBrushPressed" ResourceKey="UiAccentBrush" />
+  <StaticResource x:Key="DatePickerButtonBorderBrushDisabled" ResourceKey="UiSeparatorBrush" />
+  <StaticResource x:Key="DatePickerButtonForeground" ResourceKey="UiTextBrush" />
+  <StaticResource x:Key="DatePickerButtonForegroundPointerOver" ResourceKey="UiTextBrush" />
+  <StaticResource x:Key="DatePickerButtonForegroundPressed" ResourceKey="UiTextBrush" />
+  <StaticResource x:Key="DatePickerButtonForegroundDisabled" ResourceKey="UiDisabledTextBrush" />
+  <StaticResource x:Key="TimePickerButtonBackground" ResourceKey="UiViewBrush" />
+  <StaticResource x:Key="TimePickerButtonBackgroundPointerOver" ResourceKey="UiViewBrush" />
+  <StaticResource x:Key="TimePickerButtonBackgroundPressed" ResourceKey="UiAccentTintBrush" />
+  <StaticResource x:Key="TimePickerButtonBackgroundDisabled" ResourceKey="UiWindowBrush" />
+  <StaticResource x:Key="TimePickerButtonBorderBrush" ResourceKey="UiFrameBrush" />
+  <StaticResource x:Key="TimePickerButtonBorderBrushPointerOver" ResourceKey="UiAccentBrush" />
+  <StaticResource x:Key="TimePickerButtonBorderBrushPressed" ResourceKey="UiAccentBrush" />
+  <StaticResource x:Key="TimePickerButtonBorderBrushDisabled" ResourceKey="UiSeparatorBrush" />
+  <StaticResource x:Key="TimePickerButtonForeground" ResourceKey="UiTextBrush" />
+  <StaticResource x:Key="TimePickerButtonForegroundPointerOver" ResourceKey="UiTextBrush" />
+  <StaticResource x:Key="TimePickerButtonForegroundPressed" ResourceKey="UiTextBrush" />
+  <StaticResource x:Key="TimePickerButtonForegroundDisabled" ResourceKey="UiDisabledTextBrush" />
+  <StaticResource x:Key="DatePickerSpacerFill" ResourceKey="UiSeparatorBrush" />
+  <StaticResource x:Key="DatePickerSpacerFillDisabled" ResourceKey="UiSeparatorBrush" />
+  <StaticResource x:Key="DatePickerFlyoutPresenterSpacerFill" ResourceKey="UiSeparatorBrush" />
+  <StaticResource x:Key="DatePickerFlyoutPresenterHighlightFill" ResourceKey="UiAccentPressedBrush" />
+  <StaticResource x:Key="DatePickerFlyoutPresenterBackground" ResourceKey="UiViewBrush" />
+  <StaticResource x:Key="DatePickerFlyoutPresenterBorderBrush" ResourceKey="UiFrameBrush" />
+  <StaticResource x:Key="TimePickerSpacerFill" ResourceKey="UiSeparatorBrush" />
+  <StaticResource x:Key="TimePickerSpacerFillDisabled" ResourceKey="UiSeparatorBrush" />
+  <StaticResource x:Key="TimePickerFlyoutPresenterSpacerFill" ResourceKey="UiSeparatorBrush" />
+  <StaticResource x:Key="TimePickerFlyoutPresenterHighlightFill" ResourceKey="UiAccentPressedBrush" />
+  <StaticResource x:Key="TimePickerFlyoutPresenterBackground" ResourceKey="UiViewBrush" />
+  <StaticResource x:Key="TimePickerFlyoutPresenterBorderBrush" ResourceKey="UiFrameBrush" />
+  <StaticResource x:Key="DateTimePickerFlyoutButtonBackgroundPointerOver" ResourceKey="UiAccentTintBrush" />
+  <StaticResource x:Key="DateTimePickerFlyoutButtonBackgroundPressed" ResourceKey="UiAccentPressedBrush" />
+  <x:Double x:Key="DatePickerFlyoutPresenterHighlightHeight">26</x:Double>
+  <x:Double x:Key="DatePickerFlyoutPresenterItemHeight">26</x:Double>
+  <x:Double x:Key="DatePickerFlyoutPresenterAcceptDismissHostGridHeight">30</x:Double>
+  <x:Double x:Key="TimePickerFlyoutPresenterHighlightHeight">26</x:Double>
+  <x:Double x:Key="TimePickerFlyoutPresenterItemHeight">26</x:Double>
+  <x:Double x:Key="TimePickerFlyoutPresenterAcceptDismissHostGridHeight">30</x:Double>
+  <x:Double x:Key="DatePickerThemeMinWidth">220</x:Double>
+  <x:Double x:Key="TimePickerThemeMinWidth">160</x:Double>
+  <Thickness x:Key="DatePickerHostPadding">6,3,6,4</Thickness>
+  <Thickness x:Key="DatePickerHostMonthPadding">8,3,6,4</Thickness>
+  <Thickness x:Key="TimePickerHostPadding">6,3,6,4</Thickness>
+  <Thickness x:Key="DatePickerFlyoutPresenterItemPadding">0,2,0,3</Thickness>
+  <Thickness x:Key="DatePickerFlyoutPresenterMonthPadding">8,2,0,3</Thickness>
+  <Thickness x:Key="TimePickerFlyoutPresenterItemPadding">0,2,0,3</Thickness>
+
+  <!-- Expanders: a flat header the height of a row, over a framed area. -->
+  <StaticResource x:Key="ExpanderHeaderBackground" ResourceKey="UiHeaderBrush" />
+  <StaticResource x:Key="ExpanderHeaderBackgroundPointerOver" ResourceKey="UiAccentTintBrush" />
+  <StaticResource x:Key="ExpanderHeaderBackgroundPressed" ResourceKey="UiAccentPressedBrush" />
+  <StaticResource x:Key="ExpanderHeaderBackgroundDisabled" ResourceKey="UiWindowBrush" />
+  <StaticResource x:Key="ExpanderHeaderBorderBrush" ResourceKey="UiFrameBrush" />
+  <StaticResource x:Key="ExpanderHeaderBorderBrushPointerOver" ResourceKey="UiAccentHoverBrush" />
+  <StaticResource x:Key="ExpanderHeaderBorderBrushPressed" ResourceKey="UiAccentBrush" />
+  <StaticResource x:Key="ExpanderHeaderBorderBrushDisabled" ResourceKey="UiSeparatorBrush" />
+  <StaticResource x:Key="ExpanderHeaderForeground" ResourceKey="UiTextBrush" />
+  <StaticResource x:Key="ExpanderHeaderForegroundPointerOver" ResourceKey="UiTextBrush" />
+  <StaticResource x:Key="ExpanderHeaderForegroundPressed" ResourceKey="UiTextBrush" />
+  <StaticResource x:Key="ExpanderHeaderForegroundDisabled" ResourceKey="UiDisabledTextBrush" />
+  <StaticResource x:Key="ExpanderChevronForeground" ResourceKey="UiTextBrush" />
+  <StaticResource x:Key="ExpanderChevronForegroundPointerOver" ResourceKey="UiTextBrush" />
+  <StaticResource x:Key="ExpanderChevronForegroundPressed" ResourceKey="UiTextBrush" />
+  <StaticResource x:Key="ExpanderChevronForegroundDisabled" ResourceKey="UiDisabledTextBrush" />
+  <StaticResource x:Key="ExpanderContentBackground" ResourceKey="UiViewBrush" />
+  <StaticResource x:Key="ExpanderContentBorderBrush" ResourceKey="UiFrameBrush" />
+  <SolidColorBrush x:Key="ExpanderChevronBackgroundPointerOver" Color="Transparent" />
+  <x:Double x:Key="ExpanderMinHeight">26</x:Double>
+  <x:Double x:Key="ExpanderChevronButtonSize">20</x:Double>
+  <Thickness x:Key="ExpanderHeaderPadding">8,0,0,0</Thickness>
+  <Thickness x:Key="ExpanderChevronMargin">12,0,4,0</Thickness>
+  <Thickness x:Key="ExpanderContentPadding">10,8</Thickness>
+
+  <!-- Trees: highlighted like lists. -->
+  <StaticResource x:Key="TreeViewItemBackgroundPointerOver" ResourceKey="UiAccentTintBrush" />
+  <StaticResource x:Key="TreeViewItemBackgroundPressed" ResourceKey="UiAccentPressedBrush" />
+  <StaticResource x:Key="TreeViewItemBackgroundSelected" ResourceKey="UiAccentPressedBrush" />
+  <StaticResource x:Key="TreeViewItemBackgroundSelectedPointerOver" ResourceKey="UiAccentPressedBrush" />
+  <StaticResource x:Key="TreeViewItemBackgroundSelectedPressed" ResourceKey="UiAccentPressedBrush" />
+  <StaticResource x:Key="TreeViewItemBackgroundSelectedDisabled" ResourceKey="UiSeparatorBrush" />
+  <x:Double x:Key="TreeViewItemMinHeight">24</x:Double>
+
+  <!-- Notifications -->
+  <StaticResource x:Key="NotificationCardBackgroundBrush" ResourceKey="UiViewBrush" />
+  <StaticResource x:Key="NotificationCardForegroundBrush" ResourceKey="UiTextBrush" />
+  <StaticResource x:Key="NotificationCardProgressBackgroundBrush" ResourceKey="UiAccentBrush" />
+  <StaticResource x:Key="NotificationCardInformationBackgroundBrush" ResourceKey="UiAccentBrush" />
+  <StaticResource x:Key="NotificationCardSuccessBackgroundBrush" ResourceKey="UiPositiveBrush" />
+  <StaticResource x:Key="NotificationCardWarningBackgroundBrush" ResourceKey="UiNeutralBrush" />
+  <StaticResource x:Key="NotificationCardErrorBackgroundBrush" ResourceKey="UiNegativeBrush" />
+
+  <!-- Menus, flyouts, tooltips -->
+  <x:Double x:Key="MenuBarHeight">26</x:Double>
+  <Thickness x:Key="MenuBarItemPadding">8,2</Thickness>
+  <Thickness x:Key="MenuFlyoutItemThemePaddingNarrow">8,4,12,4</Thickness>
+  <Thickness x:Key="MenuIconPresenterMargin">0,0,8,0</Thickness>
+  <Thickness x:Key="MenuFlyoutSeparatorThemePadding">8,2,8,2</Thickness>
+  <StaticResource x:Key="MenuFlyoutPresenterBackground" ResourceKey="UiViewBrush" />
+  <StaticResource x:Key="MenuFlyoutPresenterBorderBrush" ResourceKey="UiFrameBrush" />
+  <StaticResource x:Key="MenuFlyoutItemBackgroundPointerOver" ResourceKey="UiAccentTintBrush" />
+  <StaticResource x:Key="MenuFlyoutItemBackgroundPressed" ResourceKey="UiAccentPressedBrush" />
+  <StaticResource x:Key="FlyoutPresenterBackground" ResourceKey="UiViewBrush" />
+  <StaticResource x:Key="FlyoutBorderThemeBrush" ResourceKey="UiFrameBrush" />
+  <StaticResource x:Key="ToolTipBackground" ResourceKey="UiToolTipBrush" />
+  <StaticResource x:Key="ToolTipForeground" ResourceKey="UiTextBrush" />
+  <StaticResource x:Key="ToolTipBorderBrush" ResourceKey="UiFrameBrush" />
+
+  <!-- Lists: rows highlighted in the light accent tint, as in Breeze views -->
+  <Thickness x:Key="ListBoxItemPadding">6,2</Thickness>
+  <StaticResource x:Key="SystemControlHighlightListLowBrush" ResourceKey="UiAccentTintBrush" />
+  <StaticResource x:Key="SystemControlHighlightListMediumBrush" ResourceKey="UiAccentPressedBrush" />
+  <StaticResource x:Key="SystemControlHighlightListAccentLowBrush" ResourceKey="UiAccentTintBrush" />
+  <StaticResource x:Key="SystemControlHighlightListAccentMediumBrush" ResourceKey="UiAccentPressedBrush" />
+  <StaticResource x:Key="SystemControlHighlightListAccentHighBrush" ResourceKey="UiAccentPressedBrush" />
+
+  <!-- Keyboard focus: Breeze's blue outline -->
+  <StaticResource x:Key="SystemControlFocusVisualPrimaryBrush" ResourceKey="UiAccentBrush" />
+  <SolidColorBrush x:Key="SystemControlFocusVisualSecondaryBrush" Color="Transparent" />
+</ResourceDictionary>

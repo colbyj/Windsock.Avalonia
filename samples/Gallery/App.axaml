@@ -1,0 +1,9 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:windsock="using:Windsock"
+             x:Class="Gallery.App">
+  <Application.Styles>
+    <windsock:WindsockTheme />
+    <windsock:WindsockColorPickerTheme />
+  </Application.Styles>
+</Application>

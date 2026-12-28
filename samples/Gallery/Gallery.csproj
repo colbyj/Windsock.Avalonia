@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>Gallery</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.5" />
+    <ProjectReference Include="../../src/Windsock.Avalonia/Windsock.Avalonia.csproj" />
+    <ProjectReference Include="../../src/Windsock.Avalonia.ColorPicker/Windsock.Avalonia.ColorPicker.csproj" />
+  </ItemGroup>
+</Project>

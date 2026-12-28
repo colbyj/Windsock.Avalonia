@@ -1,0 +1,52 @@
+# Windsock
+
+An [Avalonia](https://avaloniaui.net) theme that turns to follow the desktop it runs on. Controls are drawn in the
+style of KDE's Breeze at desktop density, in the desktop's own colours: the active colour scheme on KDE, Adwaita on
+GNOME and other GTK desktops, Windows 11's palette and accent on Windows, and Breeze elsewhere. It follows changes
+while the app runs.
+
+Windsock is an independent project. It is not affiliated with KDE, GNOME or Microsoft.
+
+## Use
+
+    dotnet add package Windsock.Avalonia
+
+In `App.axaml`, instead of `FluentTheme` (which it includes):
+
+```xml
+<Application ... xmlns:windsock="using:Windsock">
+  <Application.Styles>
+    <windsock:WindsockTheme />
+  </Application.Styles>
+</Application>
+```
+
+In `App.axaml.cs`, after `AvaloniaXamlLoader.Load(this)`:
+
+```csharp
+ThemeManager.Start(this);
+```
+
+Don't call `WithInterFont()`; the theme uses the system's font.
+
+- **Colour picker:** for Avalonia's `ColorPicker`, add the package `Windsock.Avalonia.ColorPicker` and
+  `<windsock:WindsockColorPickerTheme />` after the theme.
+- **Colours:** use the `Ui...Brush` resources in `Styles/BreezeResources.axaml`, such as
+  `{DynamicResource UiSeparatorBrush}`, not fixed colours.
+- **Style classes:** `Styles/Breeze.axaml` has classes such as `Button.tool`, `Border.toolBar`, `Border.group`,
+  `TextBlock.secondary` and `TextBlock.hint`. `Button.accent` is the default button.
+- **A theme setting:** `ThemeManager.Use(ThemeStyle, ThemeMode)`.
+- **Brushes of your own:** recolour them from `ThemeManager.Current` on `ThemeManager.Changed`. Controls that draw
+  with them can derive from `ThemedControl`.
+- **Mica on Windows 11:** `WindowBackdrop.Attach(window)`, with `UiChromeBrush` as the window's background.
+
+`dotnet run --project samples/Gallery` shows the controls.
+
+## Releases
+
+The major version is Avalonia's. Pushing a tag such as `v12.0.0` publishes both packages with that version; see
+`.github/workflows/publish.yml` for the one-time setup.
+
+## License
+
+MIT
