@@ -32,14 +32,17 @@ public class ThemeTests(Ui ui)
             BackgroundNormal=32,35,38
             ForegroundNormal[$e]=#fcfcfc
             [Colors:Selection]
-            BackgroundNormal=61,174,233
+            BackgroundNormal=168,140,232
+            [Colors:View]
+            DecorationFocus=146,110,228
             [General]
             AccentColor=146,110,228
             """);
         Assert.NotNull(colors);
         Assert.Equal(Color.FromRgb(32, 35, 38), colors.WindowBackground);
         Assert.Equal(Color.FromRgb(252, 252, 252), colors.WindowText);
-        Assert.Equal(Color.FromRgb(146, 110, 228), colors.Accent);
+        Assert.Equal(Color.FromRgb(168, 140, 232), colors.Accent);
+        Assert.Equal(Color.FromRgb(146, 110, 228), colors.Focus);
         Assert.Null(colors.HeaderBackground);
         Assert.Equal(Color.FromRgb(1, 1, 1), colors.HeaderInactiveBackground);
         Assert.True(UiPalette.FromKde(colors).IsDark);
@@ -48,23 +51,19 @@ public class ThemeTests(Ui ui)
     [Fact]
     public void A_file_without_a_scheme_gives_none() => Assert.Null(KdeColors.Parse("[General]\nAccentColor=1,2,3\n"));
 
-    [Theory]
-    [InlineData("0,128,128", "76,166,166", "#FFFFFF")] // Plasma's lighter selection has black text
-    [InlineData("250,220,60", "120,100,20", "#000000")]
-    [InlineData("76,166,166", "76,166,166", "#010203")] // the scheme's own pairing is kept
-    public void Marks_stand_out_on_a_custom_accent(string accent, string selection, string expected)
+    [Fact]
+    public void Marks_stand_out_on_the_accent()
     {
-        var colors = KdeColors.Parse($"""
-            [Colors:Window]
-            BackgroundNormal=239,240,241
-            ForegroundNormal=35,38,41
-            [Colors:Selection]
-            BackgroundNormal={selection}
-            ForegroundNormal={(expected == "#010203" ? "1,2,3" : expected == "#FFFFFF" ? "0,0,0" : "255,255,255")}
-            [General]
-            AccentColor={accent}
-            """);
-        Assert.Equal(Color.Parse(expected), UiPalette.FromKde(colors!).OnAccent);
+        // The scheme's own pairing: Plasma's shade of a teal accent, with black text.
+        var scheme = KdeColors.BreezeLight with
+        {
+            Accent = Color.FromRgb(76, 166, 166), SelectionBackground = Color.FromRgb(76, 166, 166), SelectionText = Colors.Black,
+        };
+        Assert.Equal(Colors.Black, UiPalette.FromKde(scheme).OnAccent);
+        // Breeze's colours with another desktop's accent.
+        Assert.Equal(Colors.White, UiPalette.Breeze(dark: false).OnAccent);
+        Assert.Equal(Colors.White, UiPalette.Breeze(dark: false, Color.FromRgb(0, 90, 90)).OnAccent);
+        Assert.Equal(Colors.Black, UiPalette.Breeze(dark: false, Color.FromRgb(250, 220, 60)).OnAccent);
     }
 
     public static TheoryData<string> Looks => [.. Palettes.Keys];

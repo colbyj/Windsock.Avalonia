@@ -22,7 +22,10 @@ public sealed record KdeColors
     public Color? Negative { get; init; }
     public Color? Positive { get; init; }
     public Color? Neutral { get; init; }
+    /// <summary>The selection colour, which Breeze also fills checked marks, bars and default buttons with.</summary>
     public required Color Accent { get; init; }
+    /// <summary>The frame of a focused or hovered field; the accent without one.</summary>
+    public Color? Focus { get; init; }
 
     private static readonly Color BreezeBlue = Color.FromRgb(61, 174, 233);
 
@@ -118,11 +121,13 @@ public sealed record KdeColors
             Negative = Get("Colors:View", "ForegroundNegative"),
             Positive = Get("Colors:View", "ForegroundPositive"),
             Neutral = Get("Colors:View", "ForegroundNeutral"),
-            // A custom accent (Plasma's accent setting) is written to General; a scheme's own is its selection colour.
-            Accent = Get("General", "AccentColor")
-                     ?? Get("Colors:Selection", "BackgroundNormal")
+            // With a custom accent (Plasma's accent setting, in General), Plasma writes a shade of it that suits the
+            // scheme as the selection colour, and the accent itself as the focus colour.
+            Accent = Get("Colors:Selection", "BackgroundNormal")
+                     ?? Get("General", "AccentColor")
                      ?? Get("Colors:View", "DecorationFocus")
                      ?? BreezeBlue,
+            Focus = Get("Colors:View", "DecorationFocus"),
         };
     }
 

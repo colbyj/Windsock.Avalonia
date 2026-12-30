@@ -69,6 +69,7 @@ public static class ThemeManager
         Set(app, "UiGroupFrameBrush", palette.GroupFrame);
         Set(app, "UiTabMarkBrush", palette.TabMark);
         Set(app, "UiAccentBrush", palette.Accent);
+        Set(app, "UiFocusBrush", palette.Focus);
         Set(app, "UiAccentHoverBrush", palette.AccentHover);
         Set(app, "UiAccentTintBrush", palette.AccentTint);
         Set(app, "UiAccentPressedBrush", palette.AccentPressed);

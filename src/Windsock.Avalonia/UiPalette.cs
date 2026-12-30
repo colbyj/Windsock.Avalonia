@@ -25,8 +25,10 @@ public sealed record UiPalette
     public required Color Separator { get; init; }
     /// <summary>The frame around group boxes.</summary>
     public required Color GroupFrame { get; init; }
-    /// <summary>Selection, focus, checked marks.</summary>
+    /// <summary>Selection, checked marks.</summary>
     public required Color Accent { get; init; }
+    /// <summary>The frame of a focused field: the accent, or on KDE the scheme's own focus colour.</summary>
+    public required Color Focus { get; init; }
     /// <summary>Marks drawn on an accent fill (the tick in a check box).</summary>
     public required Color OnAccent { get; init; }
     public required Color Negative { get; init; }
@@ -56,8 +58,8 @@ public sealed record UiPalette
     public Color AccentTint => Mix(View, Accent, IsDark ? 0.25 : 0.18);
     /// <summary>The background of a pressed or selected item.</summary>
     public Color AccentPressed => Mix(View, Accent, IsDark ? 0.4 : 0.3);
-    /// <summary>An accent fill or frame under the pointer.</summary>
-    public Color AccentStrong => IsDark ? Mix(Accent, Colors.White, 0.2) : Mix(Accent, Colors.Black, 0.15);
+    /// <summary>An accent fill or frame under the pointer, and links.</summary>
+    public Color AccentStrong => IsDark ? Mix(Focus, Colors.White, 0.2) : Mix(Focus, Colors.Black, 0.15);
     /// <summary>Warning text: <see cref="Neutral"/>, moved towards the text colour as far as reading it takes.</summary>
     public Color NeutralText
     {
@@ -88,7 +90,7 @@ public sealed record UiPalette
                 Window = Rgb(0x202020), Header = Rgb(0x202020), HeaderInactive = Rgb(0x202020), View = Rgb(0x2B2B2B),
                 Text = Rgb(0xFFFFFF), SecondaryText = Rgb(0xC8C8C8), DisabledText = Rgb(0x6E6E6E),
                 Frame = Rgb(0x464646), Separator = Rgb(0x383838), GroupFrame = Rgb(0x2B2B2B),
-                Accent = accent, OnAccent = Rgb(0x000000), Negative = Rgb(0xFF99A4), Positive = Rgb(0x6CCB5F), Neutral = Rgb(0xFCE100), ToolTip = Rgb(0x2C2C2C), TabMark = Colors.Transparent,
+                Accent = accent, Focus = accent, OnAccent = Rgb(0x000000), Negative = Rgb(0xFF99A4), Positive = Rgb(0x6CCB5F), Neutral = Rgb(0xFCE100), ToolTip = Rgb(0x2C2C2C), TabMark = Colors.Transparent,
                 ButtonTop = Rgb(0x353535), ButtonBottom = Rgb(0x2E2E2E),
                 ButtonFrameTop = Rgb(0x474747), ButtonFrameBottom = Rgb(0x3A3A3A),
                 DefaultButtonTop = accent, DefaultButtonBottom = Mix(accent, Colors.Black, 0.06),
@@ -101,7 +103,7 @@ public sealed record UiPalette
                 Window = Rgb(0xF3F3F3), Header = Rgb(0xF3F3F3), HeaderInactive = Rgb(0xF3F3F3), View = Rgb(0xFDFDFD),
                 Text = Rgb(0x1B1B1B), SecondaryText = Rgb(0x5E5E5E), DisabledText = Rgb(0xA0A0A0),
                 Frame = Rgb(0xD1D1D1), Separator = Rgb(0xE3E3E3), GroupFrame = Rgb(0xD1D1D1),
-                Accent = accent, OnAccent = Rgb(0xFFFFFF), Negative = Rgb(0xC42B1C), Positive = Rgb(0x0F7B0F), Neutral = Rgb(0x9D5D00), ToolTip = Rgb(0xF9F9F9), TabMark = Colors.Transparent,
+                Accent = accent, Focus = accent, OnAccent = Rgb(0xFFFFFF), Negative = Rgb(0xC42B1C), Positive = Rgb(0x0F7B0F), Neutral = Rgb(0x9D5D00), ToolTip = Rgb(0xF9F9F9), TabMark = Colors.Transparent,
                 ButtonTop = Rgb(0xFDFDFD), ButtonBottom = Rgb(0xF6F6F6),
                 ButtonFrameTop = Rgb(0xDDDDDD), ButtonFrameBottom = Rgb(0xC2C2C2),
                 DefaultButtonTop = Mix(accent, Colors.White, 0.06), DefaultButtonBottom = accent,
@@ -134,6 +136,7 @@ public sealed record UiPalette
             Separator = Mix(window, text, 0.12),
             GroupFrame = Mix(window, text, 0.2),
             Accent = k.Accent,
+            Focus = k.Focus ?? k.Accent,
             OnAccent = OnKdeAccent(k),
             Negative = k.Negative ?? Rgb(0xDA4453),
             Positive = k.Positive ?? Rgb(0x27AE60),
@@ -154,8 +157,8 @@ public sealed record UiPalette
     }
 
     /// <summary>
-    /// The scheme's selection text is chosen for its selection background. A custom accent can be another shade
-    /// (Plasma lightens it for selections), so on one, black or white, whichever stands out more.
+    /// The scheme's selection text is chosen for its selection background. On another accent (the desktop's, with
+    /// Breeze's colours), black or white, whichever stands out more.
     /// </summary>
     private static Color OnKdeAccent(KdeColors k)
     {
@@ -197,6 +200,7 @@ public sealed record UiPalette
             Separator = Mix(window, ink, dark ? 0.1 : 0.08),
             GroupFrame = Mix(window, ink, dark ? 0.1 : 0.08),
             Accent = a,
+            Focus = a,
             OnAccent = Colors.White,
             Negative = dark ? Rgb(0xFF7B63) : Rgb(0xE01B24),
             Positive = dark ? Rgb(0x8FF0A4) : Rgb(0x2EC27E),

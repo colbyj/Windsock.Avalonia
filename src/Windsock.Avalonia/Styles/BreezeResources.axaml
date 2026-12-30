@@ -27,6 +27,7 @@
   <SolidColorBrush x:Key="UiGroupFrameBrush" Color="#BDC0C3" />
   <SolidColorBrush x:Key="UiTabMarkBrush" Color="#3DAEE9" />
   <SolidColorBrush x:Key="UiAccentBrush" Color="#3DAEE9" />
+  <SolidColorBrush x:Key="UiFocusBrush" Color="#3DAEE9" />
   <SolidColorBrush x:Key="UiAccentHoverBrush" Color="#93CEE9" />
   <SolidColorBrush x:Key="UiAccentTintBrush" Color="#D8EEFA" />
   <SolidColorBrush x:Key="UiAccentPressedBrush" Color="#BCE2F6" />
@@ -113,7 +114,7 @@
   <StaticResource x:Key="TextControlBackgroundFocused" ResourceKey="UiViewBrush" />
   <StaticResource x:Key="TextControlBorderBrush" ResourceKey="UiFrameBrush" />
   <StaticResource x:Key="TextControlBorderBrushPointerOver" ResourceKey="UiAccentHoverBrush" />
-  <StaticResource x:Key="TextControlBorderBrushFocused" ResourceKey="UiAccentBrush" />
+  <StaticResource x:Key="TextControlBorderBrushFocused" ResourceKey="UiFocusBrush" />
   <StaticResource x:Key="TextControlForeground" ResourceKey="UiTextBrush" />
   <StaticResource x:Key="TextControlForegroundPointerOver" ResourceKey="UiTextBrush" />
   <StaticResource x:Key="TextControlForegroundFocused" ResourceKey="UiTextBrush" />
@@ -127,7 +128,7 @@
   <StaticResource x:Key="ComboBoxBorderBrush" ResourceKey="UiFrameBrush" />
   <StaticResource x:Key="ComboBoxBorderBrushPointerOver" ResourceKey="UiAccentBrush" />
   <StaticResource x:Key="ComboBoxBorderBrushPressed" ResourceKey="UiAccentBrush" />
-  <StaticResource x:Key="ComboBoxBorderBrushFocused" ResourceKey="UiAccentBrush" />
+  <StaticResource x:Key="ComboBoxBorderBrushFocused" ResourceKey="UiFocusBrush" />
   <StaticResource x:Key="ComboBoxDropDownBackground" ResourceKey="UiViewBrush" />
   <StaticResource x:Key="ComboBoxDropDownBorderBrush" ResourceKey="UiFrameBrush" />
   <StaticResource x:Key="ComboBoxItemBackgroundPointerOver" ResourceKey="UiAccentTintBrush" />
@@ -369,6 +370,6 @@
   <StaticResource x:Key="SystemControlHighlightListAccentHighBrush" ResourceKey="UiAccentPressedBrush" />
 
   <!-- Keyboard focus: Breeze's blue outline -->
-  <StaticResource x:Key="SystemControlFocusVisualPrimaryBrush" ResourceKey="UiAccentBrush" />
+  <StaticResource x:Key="SystemControlFocusVisualPrimaryBrush" ResourceKey="UiFocusBrush" />
   <SolidColorBrush x:Key="SystemControlFocusVisualSecondaryBrush" Color="Transparent" />
 </ResourceDictionary>

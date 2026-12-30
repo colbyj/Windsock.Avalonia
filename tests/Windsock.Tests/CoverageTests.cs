@@ -19,7 +19,7 @@ public class CoverageTests(Ui ui)
         WindowBackground = Color.Parse("#301020"), WindowText = Color.Parse("#F0E8C0"), WindowInactiveText = Color.Parse("#B8A080"),
         HeaderBackground = Color.Parse("#481830"), HeaderInactiveBackground = Color.Parse("#381428"), ViewBackground = Color.Parse("#200818"), ButtonBackground = Color.Parse("#582840"),
         TooltipBackground = Color.Parse("#401028"), SelectionText = Color.Parse("#102000"), Negative = Color.Parse("#FF5010"),
-        Positive = Color.Parse("#30E0A0"), Neutral = Color.Parse("#E0C030"), Accent = Color.Parse("#00C878"),
+        Positive = Color.Parse("#30E0A0"), Neutral = Color.Parse("#E0C030"), Accent = Color.Parse("#00C878"), Focus = Color.Parse("#00A060"),
     });
 
     [Theory]
