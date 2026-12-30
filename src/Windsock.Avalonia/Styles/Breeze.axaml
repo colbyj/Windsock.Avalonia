@@ -176,7 +176,7 @@
   <!-- Push buttons: Breeze keeps them at their text width with comfortable padding. -->
   <Style Selector="Button">
     <Setter Property="MinWidth" Value="76" />
-    <Setter Property="MinHeight" Value="24" />
+    <Setter Property="MinHeight" Value="22" />
     <Setter Property="HorizontalContentAlignment" Value="Center" />
     <Setter Property="VerticalContentAlignment" Value="Center" />
   </Style>

@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
+using Avalonia.Media.TextFormatting;
 using Avalonia.Platform;
 using Avalonia.Styling;
 using Avalonia.Threading;
@@ -222,15 +223,6 @@ public static class ThemeManager
 
         var size = font?.Size ?? (OperatingSystem.IsWindows() ? 12 : 13);
         SetResource(resources, FontSizeKey, size);
-        // The fixed heights fit a line of up to 16 px text, 22 px high in Noto Sans; larger text needs that much more.
-        var extra = Math.Max(0, Math.Ceiling(size * 1.36) - 22);
-        foreach (var (key, height) in TextHeights)
-            SetResource(resources, key, height + extra);
-        SetResource(resources, "UiCalendarDayNameHeight", new GridLength(22 + extra));
-        // As high as a button or field gets from its text (Segoe UI's lines are a little lower than Noto Sans's), its
-        // padding and its frame, for the ones without text.
-        SetResource(resources, "UiFieldHeight", Math.Ceiling(size * (OperatingSystem.IsWindows() ? 1.33 : 1.36)) + 8);
-
         if (font?.Family is { } name && AppFontOptions()?.DefaultFamilyName is null)
         {
             // Inter comes first as in Fluent: it's there only if the app added it. The last is for a font that isn't installed.
@@ -240,6 +232,29 @@ public static class ThemeManager
         else
         {
             resources.Remove(FontFamilyKey);
+        }
+
+        // The fixed heights fit a line 22 px high, 16 px text in Noto Sans; larger text needs that much more.
+        var line = Math.Ceiling(LineHeight(resources.TryGetValue(FontFamilyKey, out var used) && used is FontFamily drawn ? drawn : FontFamily.Default, size));
+        var extra = Math.Max(0, line - 22);
+        foreach (var (key, height) in TextHeights)
+            SetResource(resources, key, height + extra);
+        SetResource(resources, "UiCalendarDayNameHeight", new GridLength(22 + extra));
+        // As high as buttons and fields get from a line, their padding and their frame, for the ones without text.
+        SetResource(resources, "UiFieldHeight", Math.Max(22, line + 8));
+    }
+
+    private static double LineHeight(FontFamily family, double size)
+    {
+        try
+        {
+            using var layout = new TextLayout("X", new Typeface(family), size, null);
+            return layout.Height;
+        }
+        catch (InvalidOperationException)
+        {
+            // The app's default family isn't installed: about what most fonts have.
+            return size * 1.36;
         }
     }
 

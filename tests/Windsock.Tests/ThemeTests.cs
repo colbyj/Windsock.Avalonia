@@ -175,9 +175,10 @@ public class ThemeTests(Ui ui)
         window.CaptureRenderedFrame();
         TableViewRow Row(int i) => Assert.IsType<TableViewRow>(table.ContainerFromIndex(i));
         Color Back(int i) => ColorOf(Row(i).GetVisualDescendants().OfType<Border>().First().Background);
-        Assert.InRange(Row(0).Bounds.Height, 21, 22);
+        // A line of text, which depends on the font, and 2 px above and below.
+        Assert.InRange(Row(0).Bounds.Height, 19, 22);
         var header = table.GetVisualDescendants().OfType<TableViewColumnHeadersPresenter>().Single().FindAncestorOfType<Border>()!;
-        Assert.InRange(header.Bounds.Height, 23, 25);
+        Assert.InRange(header.Bounds.Height, 21, 25);
         Assert.Equal(palette.Button, ColorOf(header.Background));
         Assert.Equal(palette.RowAlternate, Back(1));
         Assert.Equal(palette.AccentPressed, Back(2));
