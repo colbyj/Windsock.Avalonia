@@ -18,8 +18,12 @@
   <Style Selector="Button:not(.tool) /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="BoxShadow" Value="{DynamicResource UiButtonShadow}" />
   </Style>
-  <Style Selector="Button:not(.tool):not(.link), ToggleButton:not(.tool)">
+  <Style Selector="Button:not(.tool):not(.link), ToggleButton:not(.tool), DropDownButton">
     <Setter Property="FontWeight" Value="{DynamicResource UiButtonFontWeight}" />
+  </Style>
+  <!-- An expander's header is a toggle button. -->
+  <Style Selector="Expander /template/ ToggleButton">
+    <Setter Property="FontWeight" Value="Normal" />
   </Style>
   <Style Selector="Button:disabled /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="BoxShadow" Value="none" />
@@ -101,7 +105,7 @@
     <Setter Property="TextWrapping" Value="Wrap" />
   </Style>
   <Style Selector="TextBlock.error">
-    <Setter Property="Foreground" Value="{DynamicResource UiNegativeBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource UiNegativeTextBrush}" />
     <Setter Property="TextWrapping" Value="Wrap" />
   </Style>
   <!-- Selected rows: a pale tint, or the selection colour in the list or tree that has the focus. -->
@@ -137,7 +141,7 @@
     <Setter Property="Foreground" Value="{DynamicResource UiNeutralTextBrush}" />
   </Style>
   <Style Selector="TreeViewItem:selected TreeViewItem:not(:selected) TextBlock.error">
-    <Setter Property="Foreground" Value="{DynamicResource UiNegativeBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource UiNegativeTextBrush}" />
   </Style>
   <Style Selector="TextBlock.strong">
     <Setter Property="FontWeight" Value="SemiBold" />
@@ -174,6 +178,54 @@
     <Setter Property="MinHeight" Value="24" />
     <Setter Property="HorizontalContentAlignment" Value="Center" />
     <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+
+  <!-- One as narrow as its text, for beside a field or in a message bar. -->
+  <Style Selector="Button.compact">
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="Padding" Value="8,3" />
+  </Style>
+  <!-- Buttons that delete something: a red label, or with "accent" too, a red face. -->
+  <Style Selector="Button.danger:not(:disabled) /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Foreground" Value="{DynamicResource UiNegativeTextBrush}" />
+  </Style>
+  <Style Selector="Button.danger:not(:disabled):pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="BorderBrush" Value="{DynamicResource UiNegativeBrush}" />
+  </Style>
+  <Style Selector="Button.danger:not(:disabled):pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource UiNegativeTintBrush}" />
+  </Style>
+  <Style Selector="Button.accent.danger:not(:disabled) /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource UiNegativeBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource UiNegativeBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource UiOnNegativeBrush}" />
+  </Style>
+  <Style Selector="Button.accent.danger:not(:disabled):pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource UiNegativeStrongBrush}" />
+  </Style>
+
+  <!-- A message above what it is about: a warning, or with "error", "success" or "info" one of those. -->
+  <Style Selector="Border.message">
+    <Setter Property="Background" Value="{DynamicResource UiNeutralTintBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource UiNeutralBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+    <Setter Property="Padding" Value="9,4,4,4" />
+  </Style>
+  <Style Selector="Border.message.error">
+    <Setter Property="Background" Value="{DynamicResource UiNegativeTintBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource UiNegativeBrush}" />
+  </Style>
+  <Style Selector="Border.message.success">
+    <Setter Property="Background" Value="{DynamicResource UiPositiveTintBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource UiPositiveBrush}" />
+  </Style>
+  <Style Selector="Border.message.info">
+    <Setter Property="Background" Value="{DynamicResource UiAccentTintBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource UiAccentBrush}" />
+  </Style>
+  <Style Selector="Border.message TextBlock">
+    <Setter Property="VerticalAlignment" Value="Center" />
   </Style>
 
   <!-- Header areas (tool bars), as in Plasma's "header" colour. -->

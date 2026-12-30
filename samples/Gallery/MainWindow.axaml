@@ -32,6 +32,9 @@
           <Button Content="Button" />
           <Button Content="Disabled" IsEnabled="False" />
           <Button Classes="accent" Content="Default" />
+          <Button Classes="danger" Content="Delete" />
+          <Button Classes="accent danger" Content="Erase all" />
+          <Button Classes="compact" Content="Compact" />
           <Button Classes="link" Content="Link" />
           <HyperlinkButton Content="Hyperlink" />
           <ToggleButton Content="Toggle" />
@@ -109,6 +112,10 @@
           <Border Classes="group" Width="200"><StackPanel><TextBlock Classes="groupHeader" Text="Group" /><TextBlock Classes="hint" Text="A hint" /></StackPanel></Border>
           <Grid ColumnDefinitions="60,6,60" Height="40"><GridSplitter Grid.Column="1" /></Grid>
           <SelectableTextBlock Text="Selectable text" SelectionStart="0" SelectionEnd="10" />
+          <Border Classes="message" Width="230"><DockPanel><Button DockPanel.Dock="Right" Classes="compact" Content="Show" /><TextBlock Text="A warning message" /></DockPanel></Border>
+          <Border Classes="message error"><TextBlock Text="An error message" /></Border>
+          <Border Classes="message success"><TextBlock Text="Success" /></Border>
+          <Border Classes="message info"><TextBlock Text="Information" /></Border>
           <TextBlock Classes="warning" Text="A warning" />
           <TextBlock Classes="error" Text="An error" />
           <Border Classes="countBadge"><TextBlock Text="3" /></Border>

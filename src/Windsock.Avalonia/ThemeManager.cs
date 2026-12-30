@@ -78,6 +78,12 @@ public static class ThemeManager
         Set(app, "UiSelectionBrush", palette.Selection);
         Set(app, "UiOnSelectionBrush", palette.OnSelection);
         Set(app, "UiNegativeBrush", palette.Negative);
+        Set(app, "UiNegativeTextBrush", palette.NegativeText);
+        Set(app, "UiOnNegativeBrush", palette.OnNegative);
+        Set(app, "UiNegativeStrongBrush", palette.NegativeStrong);
+        Set(app, "UiNeutralTintBrush", palette.NeutralTint);
+        Set(app, "UiNegativeTintBrush", palette.NegativeTint);
+        Set(app, "UiPositiveTintBrush", palette.PositiveTint);
         Set(app, "UiPositiveBrush", palette.Positive);
         Set(app, "UiNeutralBrush", palette.Neutral);
         Set(app, "UiNeutralTextBrush", palette.NeutralText);

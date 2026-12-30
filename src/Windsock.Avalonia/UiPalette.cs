@@ -93,18 +93,28 @@ public sealed record UiPalette
     /// <summary>An accent fill or frame under the pointer, and links.</summary>
     public Color AccentStrong => IsDark ? Mix(Focus, Colors.White, 0.2) : Mix(Focus, Colors.Black, 0.15);
     /// <summary>Warning text: <see cref="Neutral"/>, moved towards the text colour as far as reading it takes.</summary>
-    public Color NeutralText
+    public Color NeutralText => Readable(Neutral);
+    /// <summary>Error text and the labels of destructive buttons, likewise.</summary>
+    public Color NegativeText => Readable(Negative);
+    /// <summary>Text on a <see cref="Negative"/> fill: black or white, whichever stands out more.</summary>
+    public Color OnNegative => Contrast(Colors.White, Negative) >= Contrast(Colors.Black, Negative) ? Colors.White : Colors.Black;
+    /// <summary>A <see cref="Negative"/> fill under the pointer.</summary>
+    public Color NegativeStrong => OnNegative == Colors.White ? Mix(Negative, Colors.Black, 0.12) : Mix(Negative, Colors.White, 0.15);
+    /// <summary>The backgrounds of message bars.</summary>
+    public Color NeutralTint => Mix(View, Neutral, 0.15);
+    public Color NegativeTint => Mix(View, Negative, 0.15);
+    public Color PositiveTint => Mix(View, Positive, 0.15);
+
+    /// <summary>The colour, moved towards the text colour until it reads as text on windows, fields and buttons.</summary>
+    private Color Readable(Color color)
     {
-        get
+        for (var amount = 0.0; amount < 1; amount += 0.05)
         {
-            for (var amount = 0.0; amount < 1; amount += 0.05)
-            {
-                var color = Mix(Neutral, Text, amount);
-                if (Contrast(color, View) >= 4.5 && Contrast(color, Window) >= 4.5)
-                    return color;
-            }
-            return Text;
+            var mixed = Mix(color, Text, amount);
+            if (Contrast(mixed, View) >= 4.5 && Contrast(mixed, Window) >= 4.5 && Contrast(mixed, Button) >= 4.5)
+                return mixed;
         }
+        return Text;
     }
 
     /// <summary>

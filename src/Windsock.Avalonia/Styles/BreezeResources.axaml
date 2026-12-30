@@ -37,6 +37,14 @@
   <SolidColorBrush x:Key="UiSelectionBrush" Color="#BCE2F6" />
   <SolidColorBrush x:Key="UiOnSelectionBrush" Color="#232629" />
   <SolidColorBrush x:Key="UiNegativeBrush" Color="#DA4453" />
+  <!-- For text, darker where the one above is too pale to read; text on it; and it under the pointer. -->
+  <SolidColorBrush x:Key="UiNegativeTextBrush" Color="#C04150" />
+  <SolidColorBrush x:Key="UiOnNegativeBrush" Color="#000000" />
+  <SolidColorBrush x:Key="UiNegativeStrongBrush" Color="#E0606D" />
+  <!-- Message bars. -->
+  <SolidColorBrush x:Key="UiNeutralTintBrush" Color="#FEEAD9" />
+  <SolidColorBrush x:Key="UiNegativeTintBrush" Color="#F9E3E5" />
+  <SolidColorBrush x:Key="UiPositiveTintBrush" Color="#DFF3E7" />
   <SolidColorBrush x:Key="UiPositiveBrush" Color="#27AE60" />
   <SolidColorBrush x:Key="UiNeutralBrush" Color="#F67400" />
   <!-- The warning colour for text, darker where the one above is too pale to read. -->

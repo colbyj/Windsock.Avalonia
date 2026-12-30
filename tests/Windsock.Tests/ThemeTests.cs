@@ -111,7 +111,8 @@ public class ThemeTests(Ui ui)
             Assert.Equal(palette.OnSelection, ColorOf(selectable.SelectionForegroundBrush));
             Assert.True(Contrast(ColorOf(warning.Foreground), palette.View) >= 4.5);
             Assert.True(Contrast(ColorOf(warning.Foreground), palette.Window) >= 4.5);
-            Assert.Equal(palette.Negative, ColorOf(error.Foreground));
+            Assert.True(Contrast(ColorOf(error.Foreground), palette.View) >= 4.5);
+            Assert.True(Contrast(ColorOf(error.Foreground), palette.Window) >= 4.5);
             Assert.Equal(palette.OnAccent, ColorOf(count.Foreground));
             Assert.Equal(palette.AccentPressed, RowColor(selected));
             Assert.Equal(palette.AccentTint, RowColor(hovered));
@@ -161,6 +162,39 @@ public class ThemeTests(Ui ui)
         Assert.True(Row(2).Focus());
         window.CaptureRenderedFrame();
         Assert.Equal(palette.Selection, Back(2));
+        window.Close();
+    });
+
+    [Theory]
+    [MemberData(nameof(Looks))]
+    public async Task Destructive_buttons_and_messages_are_readable_in_every_state(string look) => await ui.Run(() =>
+    {
+        var palette = Palettes[look];
+        ThemeManager.Apply(palette);
+        var plain = new Button { Classes = { "danger" }, Content = "Delete" };
+        var solid = new Button { Classes = { "accent", "danger" }, Content = "Delete" };
+        var messages = new[] { "warning", "error", "success", "info" }.Select(kind => new Border { Classes = { "message", kind }, Child = new TextBlock { Text = "Text" } }).ToList();
+        var panel = new StackPanel { Children = { plain, solid } };
+        panel.Children.AddRange(messages);
+        var window = new Window { Content = panel };
+        window.Show();
+        foreach (var state in new[] { null, ":pointerover", ":pressed" })
+        {
+            foreach (var button in new[] { plain, solid })
+            {
+                if (state is not null)
+                    ((IPseudoClasses)button.Classes).Set(state, true);
+                window.CaptureRenderedFrame();
+                var face = button.GetVisualDescendants().OfType<ContentPresenter>().First();
+                Assert.True(Contrast(ColorOf(face.Foreground), ColorOf(face.Background)) >= 4, $"{look} {state} {string.Join(' ', button.Classes)}");
+                Assert.NotEqual(palette.Text, ColorOf(plain.GetVisualDescendants().OfType<ContentPresenter>().First().Foreground));
+            }
+        }
+        solid.IsEnabled = false;
+        window.CaptureRenderedFrame();
+        Assert.Equal(palette.DisabledText, ColorOf(solid.GetVisualDescendants().OfType<ContentPresenter>().First().Foreground));
+        Assert.Equal(4, messages.Select(m => ColorOf(m.Background)).Distinct().Count());
+        Assert.All(messages, m => Assert.True(Contrast(palette.Text, ColorOf(m.Background)) >= 4.5));
         window.Close();
     });
 

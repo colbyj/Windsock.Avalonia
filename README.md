@@ -1,7 +1,7 @@
 # Windsock
 
 An [Avalonia](https://avaloniaui.net) theme that turns to follow the desktop it runs on. Controls are drawn in the
-style of KDE's Breeze at desktop density, in the desktop's own colours: the active colour scheme on KDE, Adwaita on
+style of KDE's Breeze, a little more compact, in the desktop's own colours: the active colour scheme on KDE, Adwaita on
 GNOME and other GTK desktops, Windows 11's palette and accent on Windows, and Breeze elsewhere. It follows changes
 while the app runs.
 
@@ -39,7 +39,9 @@ Don't call `WithInterFont()`; the theme uses the desktop's font.
 - **Colours:** use the `Ui...Brush` resources in `Styles/BreezeResources.axaml`, such as
   `{DynamicResource UiSeparatorBrush}`, not fixed colours.
 - **Style classes:** `Styles/Breeze.axaml` has classes such as `Button.tool`, `Border.toolBar`, `Border.group`,
-  `TextBlock.secondary`, `TextBlock.hint`, `TextBlock.warning` and `TextBlock.error`. `Button.accent` is the default button.
+  `TextBlock.secondary`, `TextBlock.hint`, `TextBlock.warning` and `TextBlock.error`, `Button.compact`,
+  `Button.danger` (with `accent`, solid), `Border.message` (a warning; with `error`, `success` or `info`, one of those),
+  and `ListBox.framed` and `TreeView.framed`. `Button.accent` is the default button.
 - **A theme setting:** `ThemeManager.Use(ThemeStyle, ThemeMode)`.
 - **Brushes of your own:** recolour them from `ThemeManager.Current` on `ThemeManager.Changed`. Controls that draw
   with them can derive from `ThemedControl`.
