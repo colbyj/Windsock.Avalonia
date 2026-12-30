@@ -17,6 +17,7 @@
        transparent where Windows 11's Mica shows through (WindowBackdrop). Everything else uses the brushes above. -->
   <SolidColorBrush x:Key="UiChromeBrush" Color="#EFF0F1" />
   <SolidColorBrush x:Key="UiChromeHeaderBrush" Color="#DEE0E2" />
+  <SolidColorBrush x:Key="UiChromeHeaderInactiveBrush" Color="#EFF0F1" />
   <SolidColorBrush x:Key="UiViewBrush" Color="#FFFFFF" />
   <SolidColorBrush x:Key="UiTextBrush" Color="#232629" />
   <SolidColorBrush x:Key="UiSecondaryTextBrush" Color="#707D8A" />

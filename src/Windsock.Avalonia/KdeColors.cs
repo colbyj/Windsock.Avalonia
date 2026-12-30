@@ -12,6 +12,8 @@ public sealed record KdeColors
     public required Color WindowText { get; init; }
     public Color? WindowInactiveText { get; init; }
     public Color? HeaderBackground { get; init; }
+    /// <summary>The header in windows that aren't active.</summary>
+    public Color? HeaderInactiveBackground { get; init; }
     public Color? ViewBackground { get; init; }
     public Color? ButtonBackground { get; init; }
     public Color? TooltipBackground { get; init; }
@@ -31,6 +33,7 @@ public sealed record KdeColors
         WindowText = Color.FromRgb(35, 38, 41),
         WindowInactiveText = Color.FromRgb(112, 125, 138),
         HeaderBackground = Color.FromRgb(222, 224, 226),
+        HeaderInactiveBackground = Color.FromRgb(239, 240, 241),
         ViewBackground = Color.FromRgb(255, 255, 255),
         ButtonBackground = Color.FromRgb(252, 252, 252),
         TooltipBackground = Color.FromRgb(247, 247, 247),
@@ -47,6 +50,7 @@ public sealed record KdeColors
         WindowText = Color.FromRgb(252, 252, 252),
         WindowInactiveText = Color.FromRgb(161, 169, 177),
         HeaderBackground = Color.FromRgb(41, 44, 48),
+        HeaderInactiveBackground = Color.FromRgb(32, 35, 38),
         ViewBackground = Color.FromRgb(20, 22, 24),
         ButtonBackground = Color.FromRgb(41, 44, 48),
         TooltipBackground = Color.FromRgb(41, 44, 48),
@@ -101,6 +105,7 @@ public sealed record KdeColors
             WindowText = text,
             WindowInactiveText = Get("Colors:Window", "ForegroundInactive"),
             HeaderBackground = Get("Colors:Header", "BackgroundNormal"),
+            HeaderInactiveBackground = Get("Colors:Header][Inactive", "BackgroundNormal"),
             ViewBackground = Get("Colors:View", "BackgroundNormal"),
             ButtonBackground = Get("Colors:Button", "BackgroundNormal"),
             TooltipBackground = Get("Colors:Tooltip", "BackgroundNormal"),
@@ -118,8 +123,8 @@ public sealed record KdeColors
     }
 
     /// <summary>
-    /// Key/value pairs by group. Groups with a sub-group (such as [Colors:Header][Inactive], the colours of
-    /// inactive windows) are skipped, and so are KConfig's [$e]-style key flags.
+    /// Key/value pairs by group. A group with a sub-group, such as [Colors:Header][Inactive] (the colours of
+    /// inactive windows), is named "Colors:Header][Inactive". KConfig's [$e]-style key flags are skipped.
     /// </summary>
     private static Dictionary<(string Group, string Key), string> ReadIni(string text)
     {
@@ -132,8 +137,7 @@ public sealed record KdeColors
                 continue;
             if (line[0] == '[')
             {
-                var end = line.IndexOf(']');
-                group = end > 0 && end == line.Length - 1 ? line[1..end] : null;
+                group = line[^1] == ']' ? line[1..^1] : null;
                 continue;
             }
             var equals = line.IndexOf('=');

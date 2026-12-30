@@ -5,6 +5,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Headless;
 using Avalonia.Media;
 using Avalonia.Styling;
+using Avalonia.Threading;
 using Avalonia.VisualTree;
 
 namespace Windsock.Tests;
@@ -42,6 +43,7 @@ public class ThemeTests
         Assert.Equal(Color.FromRgb(252, 252, 252), colors.WindowText);
         Assert.Equal(Color.FromRgb(146, 110, 228), colors.Accent);
         Assert.Null(colors.HeaderBackground);
+        Assert.Equal(Color.FromRgb(1, 1, 1), colors.HeaderInactiveBackground);
         Assert.True(UiPalette.FromKde(colors).IsDark);
     }
 
@@ -117,6 +119,34 @@ public class ThemeTests
             Assert.Equal(palette.AccentPressed, RowColor(selected));
             Assert.Equal(palette.AccentTint, RowColor(hovered));
             Assert.True(Contrast(ColorOf(secondary.Foreground), RowColor(selected)) >= 4.5);
+            window.Close();
+        }, CancellationToken.None);
+    }
+
+    [Theory]
+    [MemberData(nameof(Looks))]
+    public async Task The_menu_and_tool_bars_follow_the_title_bar(string look)
+    {
+        var palette = Palettes[look];
+        using var ui = HeadlessUnitTestSession.StartNew(typeof(TestApp));
+        await ui.Dispatch(() =>
+        {
+            var menu = new Menu { Items = { new MenuItem { Header = "File" } } };
+            var toolBar = new Border { Classes = { "toolBar" } };
+            // Shown without the focus: headless windows gain it but never lose it to another.
+            var window = new Window { ShowActivated = false, Content = new StackPanel { Children = { menu, toolBar } } };
+            window.Show();
+            Dispatcher.UIThread.RunJobs();
+            ThemeManager.Apply(palette);
+            Assert.False(window.IsActive);
+            Assert.Equal(palette.HeaderInactive, ColorOf(menu.Background));
+            Assert.Equal(palette.HeaderInactive, ColorOf(toolBar.Background));
+
+            window.Activate();
+            Dispatcher.UIThread.RunJobs();
+            Assert.True(window.IsActive);
+            Assert.Equal(palette.Header, ColorOf(menu.Background));
+            Assert.Equal(palette.Header, ColorOf(toolBar.Background));
             window.Close();
         }, CancellationToken.None);
     }

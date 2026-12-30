@@ -14,6 +14,8 @@ public sealed record UiPalette
     public required Color Window { get; init; }
     /// <summary>Menu bar, tool bar, column headers.</summary>
     public required Color Header { get; init; }
+    /// <summary>The menu bar and tool bars of a window that isn't active, matching its title bar.</summary>
+    public required Color HeaderInactive { get; init; }
     /// <summary>Text fields, lists, group boxes.</summary>
     public required Color View { get; init; }
     public required Color Text { get; init; }
@@ -83,7 +85,7 @@ public sealed record UiPalette
             ? new UiPalette
             {
                 IsDark = true,
-                Window = Rgb(0x202020), Header = Rgb(0x202020), View = Rgb(0x2B2B2B),
+                Window = Rgb(0x202020), Header = Rgb(0x202020), HeaderInactive = Rgb(0x202020), View = Rgb(0x2B2B2B),
                 Text = Rgb(0xFFFFFF), SecondaryText = Rgb(0xC8C8C8), DisabledText = Rgb(0x6E6E6E),
                 Frame = Rgb(0x464646), Separator = Rgb(0x383838), GroupFrame = Rgb(0x2B2B2B),
                 Accent = accent, OnAccent = Rgb(0x000000), Negative = Rgb(0xFF99A4), Positive = Rgb(0x6CCB5F), Neutral = Rgb(0xFCE100), ToolTip = Rgb(0x2C2C2C), TabMark = Colors.Transparent,
@@ -96,7 +98,7 @@ public sealed record UiPalette
             : new UiPalette
             {
                 IsDark = false,
-                Window = Rgb(0xF3F3F3), Header = Rgb(0xF3F3F3), View = Rgb(0xFDFDFD),
+                Window = Rgb(0xF3F3F3), Header = Rgb(0xF3F3F3), HeaderInactive = Rgb(0xF3F3F3), View = Rgb(0xFDFDFD),
                 Text = Rgb(0x1B1B1B), SecondaryText = Rgb(0x5E5E5E), DisabledText = Rgb(0xA0A0A0),
                 Frame = Rgb(0xD1D1D1), Separator = Rgb(0xE3E3E3), GroupFrame = Rgb(0xD1D1D1),
                 Accent = accent, OnAccent = Rgb(0xFFFFFF), Negative = Rgb(0xC42B1C), Positive = Rgb(0x0F7B0F), Neutral = Rgb(0x9D5D00), ToolTip = Rgb(0xF9F9F9), TabMark = Colors.Transparent,
@@ -123,6 +125,7 @@ public sealed record UiPalette
             IsDark = dark,
             Window = window,
             Header = k.HeaderBackground ?? window,
+            HeaderInactive = k.HeaderInactiveBackground ?? k.HeaderBackground ?? window,
             View = k.ViewBackground ?? window,
             Text = text,
             SecondaryText = k.WindowInactiveText ?? Mix(window, text, 0.55),
@@ -185,6 +188,7 @@ public sealed record UiPalette
             IsDark = dark,
             Window = window,
             Header = dark ? Rgb(0x2E2E32) : Rgb(0xFFFFFF),
+            HeaderInactive = window,
             View = dark ? Rgb(0x1D1D20) : Rgb(0xFFFFFF),
             Text = text,
             SecondaryText = Mix(window, text, 0.55),

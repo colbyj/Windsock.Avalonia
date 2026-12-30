@@ -109,6 +109,16 @@
     <Setter Property="BorderThickness" Value="0,0,0,1" />
     <Setter Property="Padding" Value="4,3" />
   </Style>
+  <!-- The menu bar and tool bars continue the title bar, so they change with it when the window loses the focus. -->
+  <Style Selector="Menu">
+    <Setter Property="Background" Value="{DynamicResource UiChromeHeaderBrush}" />
+  </Style>
+  <Style Selector="Window[IsActive=False] Menu">
+    <Setter Property="Background" Value="{DynamicResource UiChromeHeaderInactiveBrush}" />
+  </Style>
+  <Style Selector="Window[IsActive=False] Border.toolBar">
+    <Setter Property="Background" Value="{DynamicResource UiChromeHeaderInactiveBrush}" />
+  </Style>
   <Style Selector="Border.toolBar > WrapPanel > :is(Control)">
     <Setter Property="Margin" Value="1,0" />
   </Style>

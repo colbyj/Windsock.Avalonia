@@ -57,6 +57,7 @@ public static class ThemeManager
         Set(app, "UiHeaderBrush", palette.Header);
         Set(app, "UiChromeBrush", mica ? Colors.Transparent : palette.Window);
         Set(app, "UiChromeHeaderBrush", mica ? Colors.Transparent : palette.Header);
+        Set(app, "UiChromeHeaderInactiveBrush", mica ? Colors.Transparent : palette.HeaderInactive);
         Set(app, "UiViewBrush", palette.View);
         Set(app, "UiTextBrush", palette.Text);
         Set(app, "UiSecondaryTextBrush", palette.SecondaryText);
