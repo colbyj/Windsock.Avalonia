@@ -7,7 +7,7 @@
     puts two large buttons side by side), and calendars and date fields (Fluent's are 40 px touch grids).
   -->
 
-  <!-- Scroll bars: an always-visible track with a thumb inside it and small arrow buttons at the ends. -->
+  <!-- Scroll bars: an always-visible track with a thumb inside it and, in the Windows look, small arrow buttons. -->
   <x:Double x:Key="UiScrollBarSize">14</x:Double>
 
   <ControlTheme x:Key="BreezeScrollBarLineButton" TargetType="RepeatButton">
@@ -46,7 +46,7 @@
     <Setter Property="Background" Value="{DynamicResource UiScrollThumbBrush}" />
     <Setter Property="Template">
       <ControlTemplate>
-        <Border Background="{TemplateBinding Background}" CornerRadius="3" />
+        <Border Background="{TemplateBinding Background}" CornerRadius="4" />
       </ControlTemplate>
     </Setter>
     <Style Selector="^:pointerover">
@@ -67,7 +67,7 @@
         <ControlTemplate>
           <Border Background="{TemplateBinding Background}" BorderBrush="{DynamicResource UiSeparatorBrush}" BorderThickness="1,0,0,0">
             <Grid RowDefinitions="Auto,*,Auto">
-              <RepeatButton Name="PART_LineUpButton" Theme="{StaticResource BreezeScrollBarLineButton}"
+              <RepeatButton Name="PART_LineUpButton" IsVisible="{DynamicResource UiScrollBarArrows}" Theme="{StaticResource BreezeScrollBarLineButton}"
                             Height="{DynamicResource UiScrollBarSize}" AutomationProperties.Name="Line up">
                 <PathIcon Width="7" Height="4" Data="M0,4 L3.5,0 L7,4 Z" />
               </RepeatButton>
@@ -87,9 +87,9 @@
                   <RepeatButton Name="PART_PageDownButton" Classes="largeIncrease" Theme="{StaticResource BreezeScrollBarPageButton}"
                                 AutomationProperties.Name="Page down" />
                 </Track.IncreaseButton>
-                <Thumb Theme="{StaticResource BreezeScrollBarThumb}" Margin="3,0,3,0" MinHeight="20" AutomationProperties.Name="Position" />
+                <Thumb Theme="{StaticResource BreezeScrollBarThumb}" Margin="3,2,2,2" MinHeight="20" AutomationProperties.Name="Position" />
               </Track>
-              <RepeatButton Name="PART_LineDownButton" Grid.Row="2" Theme="{StaticResource BreezeScrollBarLineButton}"
+              <RepeatButton Name="PART_LineDownButton" IsVisible="{DynamicResource UiScrollBarArrows}" Grid.Row="2" Theme="{StaticResource BreezeScrollBarLineButton}"
                             Height="{DynamicResource UiScrollBarSize}" AutomationProperties.Name="Line down">
                 <PathIcon Width="7" Height="4" Data="M0,0 L3.5,4 L7,0 Z" />
               </RepeatButton>
@@ -104,7 +104,7 @@
         <ControlTemplate>
           <Border Background="{TemplateBinding Background}" BorderBrush="{DynamicResource UiSeparatorBrush}" BorderThickness="0,1,0,0">
             <Grid ColumnDefinitions="Auto,*,Auto">
-              <RepeatButton Name="PART_LineUpButton" Theme="{StaticResource BreezeScrollBarLineButton}"
+              <RepeatButton Name="PART_LineUpButton" IsVisible="{DynamicResource UiScrollBarArrows}" Theme="{StaticResource BreezeScrollBarLineButton}"
                             Width="{DynamicResource UiScrollBarSize}" AutomationProperties.Name="Column left">
                 <PathIcon Width="4" Height="7" Data="M4,0 L0,3.5 L4,7 Z" />
               </RepeatButton>
@@ -123,9 +123,9 @@
                   <RepeatButton Name="PART_PageDownButton" Classes="largeIncrease" Theme="{StaticResource BreezeScrollBarPageButton}"
                                 AutomationProperties.Name="Page right" />
                 </Track.IncreaseButton>
-                <Thumb Theme="{StaticResource BreezeScrollBarThumb}" Margin="0,3,0,3" MinWidth="20" AutomationProperties.Name="Position" />
+                <Thumb Theme="{StaticResource BreezeScrollBarThumb}" Margin="2,3,2,2" MinWidth="20" AutomationProperties.Name="Position" />
               </Track>
-              <RepeatButton Name="PART_LineDownButton" Grid.Column="2" Theme="{StaticResource BreezeScrollBarLineButton}"
+              <RepeatButton Name="PART_LineDownButton" IsVisible="{DynamicResource UiScrollBarArrows}" Grid.Column="2" Theme="{StaticResource BreezeScrollBarLineButton}"
                             Width="{DynamicResource UiScrollBarSize}" AutomationProperties.Name="Column right">
                 <PathIcon Width="4" Height="7" Data="M0,0 L4,3.5 L0,7 Z" />
               </RepeatButton>
@@ -147,7 +147,7 @@
     <Setter Property="Background" Value="{DynamicResource UiWindowBrush}" />
     <Setter Property="BorderBrush" Value="{DynamicResource UiFrameBrush}" />
     <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="CornerRadius" Value="0,4,4,4" />
+    <Setter Property="CornerRadius" Value="{DynamicResource UiTabPageCornerRadius}" />
     <Setter Property="Template">
       <ControlTemplate>
         <DockPanel>
@@ -174,11 +174,12 @@
   </ControlTheme>
 
   <ControlTheme x:Key="{x:Type TabItem}" TargetType="TabItem">
-    <Setter Property="Foreground" Value="{DynamicResource UiSecondaryTextBrush}" />
-    <Setter Property="Background" Value="Transparent" />
-    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource UiTextBrush}" />
+    <Setter Property="Background" Value="{DynamicResource UiTabInactiveBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource UiTabInactiveBrush}" />
     <Setter Property="BorderThickness" Value="1,1,1,0" />
-    <Setter Property="CornerRadius" Value="4,4,0,0" />
+    <Setter Property="Margin" Value="0,0,1,0" />
+    <Setter Property="CornerRadius" Value="{DynamicResource UiTabCornerRadius}" />
     <Setter Property="Padding" Value="14,0" />
     <Setter Property="MinHeight" Value="26" />
     <Setter Property="VerticalAlignment" Value="Bottom" />
@@ -190,7 +191,7 @@
                 BorderThickness="{TemplateBinding BorderThickness}"
                 CornerRadius="{TemplateBinding CornerRadius}">
           <Panel>
-            <Border Name="PART_SelectedPipe" Height="2" VerticalAlignment="Top" CornerRadius="3,3,0,0"
+            <Border Name="PART_SelectedPipe" Height="3" Margin="-1,-1,-1,0" VerticalAlignment="Top" CornerRadius="{DynamicResource UiTabCornerRadius}"
                     Background="{DynamicResource UiTabMarkBrush}" IsVisible="False" />
             <ContentPresenter Name="PART_ContentPresenter"
                               Margin="{TemplateBinding Padding}"
@@ -204,14 +205,13 @@
       </ControlTemplate>
     </Setter>
     <Style Selector="^:pointerover">
-      <Setter Property="Foreground" Value="{DynamicResource UiTextBrush}" />
-      <Setter Property="Background" Value="{DynamicResource UiHeaderBrush}" />
+      <Setter Property="Background" Value="{DynamicResource UiTabHoverBrush}" />
     </Style>
     <Style Selector="^:selected">
       <Setter Property="Foreground" Value="{DynamicResource UiTextBrush}" />
       <Setter Property="Background" Value="{DynamicResource UiWindowBrush}" />
       <Setter Property="BorderBrush" Value="{DynamicResource UiFrameBrush}" />
-      <Setter Property="Margin" Value="0,0,0,-1" />
+      <Setter Property="Margin" Value="0,0,1,-1" />
       <Setter Property="MinHeight" Value="28" />
     </Style>
     <Style Selector="^:selected /template/ Border#PART_SelectedPipe">
@@ -224,11 +224,12 @@
 
   <!-- Tab strips: the same tabs, without a page below them. -->
   <ControlTheme x:Key="{x:Type TabStripItem}" TargetType="TabStripItem">
-    <Setter Property="Foreground" Value="{DynamicResource UiSecondaryTextBrush}" />
-    <Setter Property="Background" Value="Transparent" />
-    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource UiTextBrush}" />
+    <Setter Property="Background" Value="{DynamicResource UiTabInactiveBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource UiTabInactiveBrush}" />
     <Setter Property="BorderThickness" Value="1,1,1,0" />
-    <Setter Property="CornerRadius" Value="4,4,0,0" />
+    <Setter Property="Margin" Value="0,0,1,0" />
+    <Setter Property="CornerRadius" Value="{DynamicResource UiTabCornerRadius}" />
     <Setter Property="Padding" Value="14,0" />
     <Setter Property="MinHeight" Value="26" />
     <Setter Property="VerticalAlignment" Value="Bottom" />
@@ -240,7 +241,7 @@
                 BorderThickness="{TemplateBinding BorderThickness}"
                 CornerRadius="{TemplateBinding CornerRadius}">
           <Panel>
-            <Border Name="PART_SelectedPipe" Height="2" VerticalAlignment="Top" CornerRadius="3,3,0,0"
+            <Border Name="PART_SelectedPipe" Height="3" Margin="-1,-1,-1,0" VerticalAlignment="Top" CornerRadius="{DynamicResource UiTabCornerRadius}"
                     Background="{DynamicResource UiTabMarkBrush}" IsVisible="False" />
             <ContentPresenter Name="PART_ContentPresenter"
                               Margin="{TemplateBinding Padding}"
@@ -254,8 +255,7 @@
       </ControlTemplate>
     </Setter>
     <Style Selector="^:pointerover">
-      <Setter Property="Foreground" Value="{DynamicResource UiTextBrush}" />
-      <Setter Property="Background" Value="{DynamicResource UiHeaderBrush}" />
+      <Setter Property="Background" Value="{DynamicResource UiTabHoverBrush}" />
     </Style>
     <Style Selector="^:selected">
       <Setter Property="Foreground" Value="{DynamicResource UiTextBrush}" />
@@ -286,12 +286,12 @@
         <Grid ColumnDefinitions="16,*" Background="{TemplateBinding Background}">
           <!-- The mark centres on the first line of text when the label wraps. -->
           <Panel Height="{DynamicResource CheckBoxMinHeight}" VerticalAlignment="Top">
-            <Border Name="Box" Width="16" Height="16" CornerRadius="3" BorderThickness="1"
+            <Border Name="Box" Width="16" Height="16" CornerRadius="4" BorderThickness="1"
                     Background="{DynamicResource UiViewBrush}" BorderBrush="{DynamicResource UiFrameBrush}" />
-            <Path Name="Mark" Width="12" Height="10" Stretch="None" Stroke="{DynamicResource UiOnAccentBrush}" StrokeThickness="2"
+            <Path Name="Mark" Width="12" Height="10" Stretch="None" Stroke="{DynamicResource UiTextBrush}" StrokeThickness="2"
                   StrokeLineCap="Round" StrokeJoin="Round" Data="M 1.5,5.5 L 4.5,8.5 L 10.5,1.5" IsVisible="False"
                   HorizontalAlignment="Center" VerticalAlignment="Center" />
-            <Border Name="Dash" Width="8" Height="2" CornerRadius="1" Background="{DynamicResource UiOnAccentBrush}" IsVisible="False"
+            <Border Name="Dash" Width="8" Height="2" CornerRadius="1" Background="{DynamicResource UiTextBrush}" IsVisible="False"
                     HorizontalAlignment="Center" VerticalAlignment="Center" />
           </Panel>
           <ContentPresenter Name="PART_ContentPresenter" Grid.Column="1"
@@ -313,11 +313,10 @@
     </Style>
     <Style Selector="^:checked, ^:indeterminate">
       <Style Selector="^ /template/ Border#Box">
-        <Setter Property="Background" Value="{DynamicResource UiAccentBrush}" />
+        <Setter Property="Background" Value="{DynamicResource UiCheckFillBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource UiAccentBrush}" />
       </Style>
       <Style Selector="^:pointerover /template/ Border#Box">
-        <Setter Property="Background" Value="{DynamicResource UiAccentStrongBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource UiAccentStrongBrush}" />
       </Style>
     </Style>
@@ -333,9 +332,11 @@
         <Setter Property="Background" Value="{DynamicResource UiWindowBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource UiSeparatorBrush}" />
       </Style>
-      <Style Selector="^:checked /template/ Border#Box, ^:indeterminate /template/ Border#Box">
+      <Style Selector="^ /template/ Path#Mark">
+        <Setter Property="Stroke" Value="{DynamicResource UiDisabledTextBrush}" />
+      </Style>
+      <Style Selector="^ /template/ Border#Dash">
         <Setter Property="Background" Value="{DynamicResource UiDisabledTextBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource UiDisabledTextBrush}" />
       </Style>
     </Style>
   </ControlTheme>
@@ -355,7 +356,7 @@
           <Panel Height="{DynamicResource RadioButtonMinHeight}" VerticalAlignment="Top">
             <Ellipse Name="Ring" Width="16" Height="16" StrokeThickness="1"
                      Fill="{DynamicResource UiViewBrush}" Stroke="{DynamicResource UiFrameBrush}" />
-            <Ellipse Name="Dot" Width="6" Height="6" Fill="{DynamicResource UiOnAccentBrush}" IsVisible="False" />
+            <Ellipse Name="Dot" Width="6" Height="6" Fill="{DynamicResource UiTextBrush}" IsVisible="False" />
           </Panel>
           <ContentPresenter Name="PART_ContentPresenter" Grid.Column="1"
                             Margin="{TemplateBinding Padding}"
@@ -375,11 +376,10 @@
     </Style>
     <Style Selector="^:checked">
       <Style Selector="^ /template/ Ellipse#Ring">
-        <Setter Property="Fill" Value="{DynamicResource UiAccentBrush}" />
+        <Setter Property="Fill" Value="{DynamicResource UiCheckFillBrush}" />
         <Setter Property="Stroke" Value="{DynamicResource UiAccentBrush}" />
       </Style>
       <Style Selector="^:pointerover /template/ Ellipse#Ring">
-        <Setter Property="Fill" Value="{DynamicResource UiAccentStrongBrush}" />
         <Setter Property="Stroke" Value="{DynamicResource UiAccentStrongBrush}" />
       </Style>
       <Style Selector="^ /template/ Ellipse#Dot">
@@ -392,9 +392,8 @@
         <Setter Property="Fill" Value="{DynamicResource UiWindowBrush}" />
         <Setter Property="Stroke" Value="{DynamicResource UiSeparatorBrush}" />
       </Style>
-      <Style Selector="^:checked /template/ Ellipse#Ring">
+      <Style Selector="^ /template/ Ellipse#Dot">
         <Setter Property="Fill" Value="{DynamicResource UiDisabledTextBrush}" />
-        <Setter Property="Stroke" Value="{DynamicResource UiDisabledTextBrush}" />
       </Style>
     </Style>
   </ControlTheme>

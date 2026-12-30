@@ -120,6 +120,31 @@ public class ThemeTests(Ui ui)
     }
 
     [Theory]
+    [InlineData("Windows light", 4, true)]
+    [InlineData("Breeze light", 5, false)]
+    [InlineData("GTK light", 6, false)]
+    public async Task Each_look_has_its_shapes(string look, double corner, bool arrows) => await ui.Run(() =>
+    {
+        // Another look first: shapes change while the app runs.
+        ThemeManager.Apply(Palettes[look == "GTK light" ? "Windows light" : "GTK light"]);
+        var button = new Button { Content = "OK" };
+        var scrollBar = new ScrollBar { Orientation = Avalonia.Layout.Orientation.Vertical, Visibility = ScrollBarVisibility.Visible, Maximum = 10, Height = 100 };
+        var slider = new Slider();
+        var progress = new ProgressBar();
+        var window = new Window { Content = new StackPanel { Children = { button, scrollBar, slider, progress } } };
+        window.Show();
+        ThemeManager.Apply(Palettes[look]);
+        window.CaptureRenderedFrame();
+        Assert.Equal(new CornerRadius(corner), button.CornerRadius);
+        Assert.Equal(look == "GTK light" ? FontWeight.SemiBold : FontWeight.Normal, button.FontWeight);
+        Assert.Equal(arrows, scrollBar.GetVisualDescendants().OfType<RepeatButton>().Single(b => b.Name == "PART_LineUpButton").IsVisible);
+        Assert.Equal(22, slider.Bounds.Height);
+        Assert.Equal(new Thickness(1), slider.GetVisualDescendants().OfType<Thumb>().Single().BorderThickness);
+        Assert.Equal(6, progress.Bounds.Height);
+        window.Close();
+    });
+
+    [Theory]
     [MemberData(nameof(Looks))]
     public async Task The_menu_and_tool_bars_follow_the_title_bar(string look)
     {

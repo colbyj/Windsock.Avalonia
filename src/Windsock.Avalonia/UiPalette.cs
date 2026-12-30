@@ -14,6 +14,8 @@ public sealed record UiPalette
     public required Color Window { get; init; }
     /// <summary>Menu bar, tool bar, column headers.</summary>
     public required Color Header { get; init; }
+    /// <summary>The line under the tool bars.</summary>
+    public required Color HeaderLine { get; init; }
     /// <summary>The menu bar and tool bars of a window that isn't active, matching its title bar.</summary>
     public required Color HeaderInactive { get; init; }
     /// <summary>Text fields, lists, group boxes.</summary>
@@ -40,18 +42,39 @@ public sealed record UiPalette
     /// <summary>The line along the top of the selected tab (Breeze); transparent for none.</summary>
     public required Color TabMark { get; init; }
 
-    public required Color ButtonTop { get; init; }
-    public required Color ButtonBottom { get; init; }
-    public required Color ButtonFrameTop { get; init; }
-    public required Color ButtonFrameBottom { get; init; }
-    public required Color DefaultButtonTop { get; init; }
-    public required Color DefaultButtonBottom { get; init; }
+    public required Color Button { get; init; }
+    public required Color ButtonFrame { get; init; }
+    public required Color DefaultButton { get; init; }
     public required Color DefaultButtonFrame { get; init; }
     public required Color DefaultButtonText { get; init; }
 
     public required Color ScrollTrack { get; init; }
     public required Color ScrollThumb { get; init; }
 
+    /// <summary>The corners of buttons, fields, menus and tabs.</summary>
+    public double CornerRadius { get; init; } = 4;
+    /// <summary>Whether scroll bars have arrow buttons at their ends.</summary>
+    public bool ScrollArrows { get; init; }
+    /// <summary>Buttons without a shadow and with a bold label, as in Adwaita.</summary>
+    public bool FlatButtons { get; init; }
+
+    /// <summary>A button that is on.</summary>
+    public Color ButtonOn => Mix(Button, Text, 0.14);
+    /// <summary>A checked check box or radio button.</summary>
+    public Color CheckFill => Mix(Button, Accent, 0.33);
+    /// <summary>The highlighted item in a menu.</summary>
+    public Color MenuHighlight => Mix(View, Accent, 0.33);
+    /// <summary>The filled part of sliders and progress bars.</summary>
+    public Color BarFill => Mix(Window, Accent, 0.75);
+    /// <summary>The rest of them.</summary>
+    public Color BarTrack => Mix(Window, Text, 0.22);
+    /// <summary>A slider's handle.</summary>
+    public Color Handle => IsDark ? Button : Colors.White;
+    public Color HandleFrame => Mix(Window, Text, 0.3);
+    /// <summary>Tabs other than the selected one.</summary>
+    public Color TabInactive => Mix(Window, Text, 0.14);
+    /// <summary>One of those under the pointer.</summary>
+    public Color TabHover => Mix(Window, Text, 0.07);
     /// <summary>A frame under the pointer.</summary>
     public Color AccentHover => Mix(View, Accent, 0.55);
     /// <summary>The background of a hovered item.</summary>
@@ -91,11 +114,10 @@ public sealed record UiPalette
                 Text = Rgb(0xFFFFFF), SecondaryText = Rgb(0xC8C8C8), DisabledText = Rgb(0x6E6E6E),
                 Frame = Rgb(0x464646), Separator = Rgb(0x383838), GroupFrame = Rgb(0x2B2B2B),
                 Accent = accent, Focus = accent, OnAccent = Rgb(0x000000), Negative = Rgb(0xFF99A4), Positive = Rgb(0x6CCB5F), Neutral = Rgb(0xFCE100), ToolTip = Rgb(0x2C2C2C), TabMark = Colors.Transparent,
-                ButtonTop = Rgb(0x353535), ButtonBottom = Rgb(0x2E2E2E),
-                ButtonFrameTop = Rgb(0x474747), ButtonFrameBottom = Rgb(0x3A3A3A),
-                DefaultButtonTop = accent, DefaultButtonBottom = Mix(accent, Colors.Black, 0.06),
+                HeaderLine = Rgb(0x383838),
+                Button = Rgb(0x353535), ButtonFrame = Rgb(0x5D5D5D), DefaultButton = accent,
                 DefaultButtonFrame = Mix(accent, Colors.Black, 0.12), DefaultButtonText = Rgb(0x000000),
-                ScrollTrack = Rgb(0x262626), ScrollThumb = Rgb(0x5E5E5E),
+                ScrollTrack = Rgb(0x262626), ScrollThumb = Rgb(0x5E5E5E), ScrollArrows = true,
             }
             : new UiPalette
             {
@@ -104,11 +126,10 @@ public sealed record UiPalette
                 Text = Rgb(0x1B1B1B), SecondaryText = Rgb(0x5E5E5E), DisabledText = Rgb(0xA0A0A0),
                 Frame = Rgb(0xD1D1D1), Separator = Rgb(0xE3E3E3), GroupFrame = Rgb(0xD1D1D1),
                 Accent = accent, Focus = accent, OnAccent = Rgb(0xFFFFFF), Negative = Rgb(0xC42B1C), Positive = Rgb(0x0F7B0F), Neutral = Rgb(0x9D5D00), ToolTip = Rgb(0xF9F9F9), TabMark = Colors.Transparent,
-                ButtonTop = Rgb(0xFDFDFD), ButtonBottom = Rgb(0xF6F6F6),
-                ButtonFrameTop = Rgb(0xDDDDDD), ButtonFrameBottom = Rgb(0xC2C2C2),
-                DefaultButtonTop = Mix(accent, Colors.White, 0.06), DefaultButtonBottom = accent,
+                HeaderLine = Rgb(0xE3E3E3),
+                Button = Rgb(0xFDFDFD), ButtonFrame = Rgb(0xD0D0D0), DefaultButton = accent,
                 DefaultButtonFrame = Mix(accent, Colors.Black, 0.15), DefaultButtonText = Rgb(0xFFFFFF),
-                ScrollTrack = Rgb(0xEEEEEE), ScrollThumb = Rgb(0xA8A8A8),
+                ScrollTrack = Rgb(0xEEEEEE), ScrollThumb = Rgb(0xA8A8A8), ScrollArrows = true,
             };
     }
 
@@ -121,13 +142,16 @@ public sealed record UiPalette
         var window = k.WindowBackground;
         var text = k.WindowText;
         var button = k.ButtonBackground ?? window;
+        var buttonFrame = Mix(button, text, 0.2);
+        var header = k.HeaderBackground ?? window;
         var dark = Luma(window) < 0.5;
         return new UiPalette
         {
             IsDark = dark,
             Window = window,
-            Header = k.HeaderBackground ?? window,
-            HeaderInactive = k.HeaderInactiveBackground ?? k.HeaderBackground ?? window,
+            Header = header,
+            HeaderLine = Mix(header, text, 0.2),
+            HeaderInactive = k.HeaderInactiveBackground ?? header,
             View = k.ViewBackground ?? window,
             Text = text,
             SecondaryText = k.WindowInactiveText ?? Mix(window, text, 0.55),
@@ -143,16 +167,14 @@ public sealed record UiPalette
             Neutral = k.Neutral ?? Rgb(0xF67400),
             ToolTip = k.TooltipBackground ?? k.ViewBackground ?? window,
             TabMark = k.Accent,
-            ButtonTop = dark ? Mix(button, Colors.White, 0.04) : Mix(button, Colors.White, 0.3),
-            ButtonBottom = dark ? Mix(button, Colors.Black, 0.08) : Mix(button, Colors.Black, 0.04),
-            ButtonFrameTop = Mix(window, text, 0.18),
-            ButtonFrameBottom = Mix(window, text, 0.28),
-            DefaultButtonTop = Mix(button, k.Accent, 0.12),
-            DefaultButtonBottom = Mix(button, k.Accent, 0.2),
-            DefaultButtonFrame = k.Accent,
+            Button = button,
+            ButtonFrame = buttonFrame,
+            DefaultButton = Mix(button, k.Accent, 0.2),
+            DefaultButtonFrame = Mix(k.Accent, buttonFrame, 0.5),
             DefaultButtonText = text,
-            ScrollTrack = Mix(window, text, 0.05),
+            ScrollTrack = Colors.Transparent,
             ScrollThumb = Mix(window, text, 0.3),
+            CornerRadius = 5,
         };
     }
 
@@ -176,8 +198,8 @@ public sealed record UiPalette
 
     /// <summary>
     /// GNOME's Adwaita (libadwaita 1.6's named colours), with the desktop's accent (GNOME's default blue without one).
-    /// Adwaita's translucent colours are flattened onto the window colour; its frameless buttons get a faint frame,
-    /// as the app's controls are drawn framed everywhere.
+    /// Adwaita's translucent colours are flattened onto the window colour. Its buttons are flat, but corners are less round
+    /// than its own, and fields keep their frames, as the controls are Breeze's everywhere.
     /// </summary>
     public static UiPalette Adwaita(bool dark, Color? accent = null)
     {
@@ -191,6 +213,7 @@ public sealed record UiPalette
             IsDark = dark,
             Window = window,
             Header = dark ? Rgb(0x2E2E32) : Rgb(0xFFFFFF),
+            HeaderLine = Mix(window, ink, dark ? 0.1 : 0.08),
             HeaderInactive = window,
             View = dark ? Rgb(0x1D1D20) : Rgb(0xFFFFFF),
             Text = text,
@@ -207,16 +230,15 @@ public sealed record UiPalette
             Neutral = dark ? Rgb(0xF8E45C) : Rgb(0xE5A50A),
             ToolTip = dark ? Rgb(0x36363A) : Rgb(0xFFFFFF),
             TabMark = Colors.Transparent,
-            ButtonTop = button,
-            ButtonBottom = button,
-            ButtonFrameTop = Mix(window, ink, 0.12),
-            ButtonFrameBottom = Mix(window, ink, 0.18),
-            DefaultButtonTop = a,
-            DefaultButtonBottom = a,
+            Button = button,
+            ButtonFrame = button,
+            DefaultButton = a,
             DefaultButtonFrame = Mix(a, Colors.Black, 0.12),
             DefaultButtonText = Colors.White,
-            ScrollTrack = Mix(window, ink, 0.04),
+            ScrollTrack = Colors.Transparent,
             ScrollThumb = Mix(window, ink, 0.3),
+            CornerRadius = 6,
+            FlatButtons = true,
         };
     }
 

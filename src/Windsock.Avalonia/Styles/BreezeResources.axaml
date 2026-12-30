@@ -8,7 +8,7 @@
   -->
 
   <!--
-    Palette. ThemeManager recolours these brushes (and the gradients below) to match the OS, in place,
+    Palette. ThemeManager recolours these brushes to match the OS, in place,
     so the aliases below, which resolve once, follow too. The colours here are only what the designer shows.
   -->
   <SolidColorBrush x:Key="UiWindowBrush" Color="#EFF0F1" />
@@ -41,6 +41,18 @@
   <SolidColorBrush x:Key="UiToolTipBrush" Color="#F7F7F7" />
   <SolidColorBrush x:Key="UiScrollTrackBrush" Color="#E9EAEB" />
   <SolidColorBrush x:Key="UiScrollThumbBrush" Color="#B4B7BA" />
+  <SolidColorBrush x:Key="UiHeaderLineBrush" Color="#B9BBBD" />
+  <!-- A button that is on, and a tool button, whose colour lets the bar behind it through. -->
+  <SolidColorBrush x:Key="UiButtonOnBrush" Color="#DEDEDE" />
+  <SolidColorBrush x:Key="UiToolButtonOnBrush" Color="#24232629" />
+  <SolidColorBrush x:Key="UiCheckFillBrush" Color="#BDE2F6" />
+  <SolidColorBrush x:Key="UiMenuHighlightBrush" Color="#BFE4F8" />
+  <SolidColorBrush x:Key="UiBarFillBrush" Color="#6ABFEB" />
+  <SolidColorBrush x:Key="UiBarTrackBrush" Color="#C2C4C5" />
+  <SolidColorBrush x:Key="UiHandleBrush" Color="#FFFFFF" />
+  <SolidColorBrush x:Key="UiHandleFrameBrush" Color="#B2B3B5" />
+  <SolidColorBrush x:Key="UiTabInactiveBrush" Color="#D2D4D5" />
+  <SolidColorBrush x:Key="UiTabHoverBrush" Color="#E1E2E3" />
   <SolidColorBrush x:Key="UiDefaultButtonFrameBrush" Color="#3DAEE9" />
   <SolidColorBrush x:Key="UiDefaultButtonTextBrush" Color="#232629" />
   <StaticResource x:Key="ScrollViewerScrollBarsSeparatorBackground" ResourceKey="UiScrollTrackBrush" />
@@ -52,6 +64,13 @@
   -->
   <CornerRadius x:Key="ControlCornerRadius">4</CornerRadius>
   <CornerRadius x:Key="OverlayCornerRadius">4</CornerRadius>
+  <!-- What ThemeManager sets for each look, with the two corners above. -->
+  <CornerRadius x:Key="UiMenuItemCornerRadius">3</CornerRadius>
+  <CornerRadius x:Key="UiTabCornerRadius">4,4,0,0</CornerRadius>
+  <CornerRadius x:Key="UiTabPageCornerRadius">0,4,4,4</CornerRadius>
+  <x:Boolean x:Key="UiScrollBarArrows">False</x:Boolean>
+  <BoxShadows x:Key="UiButtonShadow">0 1 1 0 #18000000</BoxShadows>
+  <FontWeight x:Key="UiButtonFontWeight">Normal</FontWeight>
   <x:Double x:Key="ControlContentThemeFontSize">12</x:Double>
   <Thickness x:Key="ButtonBorderThemeThickness">1</Thickness>
   <Thickness x:Key="ButtonPadding">10,3</Thickness>
@@ -69,15 +88,9 @@
   <x:Double x:Key="UiCalendarDayHeight">24</x:Double>
   <GridLength x:Key="UiCalendarDayNameHeight">22</GridLength>
 
-  <!-- Buttons: a face that darkens slightly towards the bottom edge, so they read as raised. -->
-  <LinearGradientBrush x:Key="ButtonBackground" StartPoint="0%,0%" EndPoint="0%,100%">
-    <GradientStop Offset="0" Color="#FDFDFD" />
-    <GradientStop Offset="1" Color="#F0F1F2" />
-  </LinearGradientBrush>
-  <LinearGradientBrush x:Key="ButtonBorderBrush" StartPoint="0%,0%" EndPoint="0%,100%">
-    <GradientStop Offset="0" Color="#C4C7CA" />
-    <GradientStop Offset="1" Color="#A9ADB1" />
-  </LinearGradientBrush>
+  <!-- Buttons -->
+  <SolidColorBrush x:Key="ButtonBackground" Color="#FCFCFC" />
+  <SolidColorBrush x:Key="ButtonBorderBrush" Color="#D1D1D2" />
   <StaticResource x:Key="ButtonBackgroundPointerOver" ResourceKey="ButtonBackground" />
   <StaticResource x:Key="ButtonBackgroundPressed" ResourceKey="UiAccentTintBrush" />
   <StaticResource x:Key="ButtonBackgroundDisabled" ResourceKey="UiWindowBrush" />
@@ -97,10 +110,7 @@
 
   <!-- The default button (class "accent"): on KDE Breeze's accent-tinted face in an accent frame with ordinary text,
        on Windows a solid accent face with white (or, on dark, black) text. -->
-  <LinearGradientBrush x:Key="AccentButtonBackground" StartPoint="0%,0%" EndPoint="0%,100%">
-    <GradientStop Offset="0" Color="#E6F4FC" />
-    <GradientStop Offset="1" Color="#D2EAF8" />
-  </LinearGradientBrush>
+  <SolidColorBrush x:Key="AccentButtonBackground" Color="#D6EDF8" />
   <StaticResource x:Key="AccentButtonBackgroundPointerOver" ResourceKey="AccentButtonBackground" />
   <StaticResource x:Key="AccentButtonBackgroundPressed" ResourceKey="AccentButtonBackground" />
   <StaticResource x:Key="AccentButtonForeground" ResourceKey="UiDefaultButtonTextBrush" />
@@ -141,17 +151,24 @@
   <StaticResource x:Key="ComboBoxItemBackgroundSelectedPointerOver" ResourceKey="UiAccentPressedBrush" />
 
   <!-- Slider -->
-  <StaticResource x:Key="SliderTrackValueFill" ResourceKey="UiAccentBrush" />
-  <StaticResource x:Key="SliderTrackValueFillPointerOver" ResourceKey="UiAccentBrush" />
-  <StaticResource x:Key="SliderThumbBackground" ResourceKey="UiAccentBrush" />
-  <StaticResource x:Key="SliderThumbBackgroundPointerOver" ResourceKey="UiAccentBrush" />
-  <StaticResource x:Key="SliderTrackFill" ResourceKey="UiFrameBrush" />
+  <StaticResource x:Key="SliderTrackValueFill" ResourceKey="UiBarFillBrush" />
+  <StaticResource x:Key="SliderTrackValueFillPointerOver" ResourceKey="UiBarFillBrush" />
+  <StaticResource x:Key="SliderTrackValueFillPressed" ResourceKey="UiBarFillBrush" />
+  <StaticResource x:Key="SliderTrackFill" ResourceKey="UiBarTrackBrush" />
+  <StaticResource x:Key="SliderTrackFillPointerOver" ResourceKey="UiBarTrackBrush" />
+  <StaticResource x:Key="SliderTrackFillPressed" ResourceKey="UiBarTrackBrush" />
+  <StaticResource x:Key="SliderThumbBackground" ResourceKey="UiHandleBrush" />
+  <StaticResource x:Key="SliderThumbBackgroundPointerOver" ResourceKey="UiHandleBrush" />
+  <StaticResource x:Key="SliderThumbBackgroundPressed" ResourceKey="UiHandleBrush" />
+  <x:Double x:Key="SliderTrackThemeHeight">6</x:Double>
   <x:Double x:Key="SliderHorizontalHeight">22</x:Double>
-  <GridLength x:Key="SliderPreContentMargin">4</GridLength>
-  <GridLength x:Key="SliderPostContentMargin">4</GridLength>
-  <x:Double x:Key="SliderHorizontalThumbWidth">14</x:Double>
-  <x:Double x:Key="SliderHorizontalThumbHeight">14</x:Double>
-  <CornerRadius x:Key="SliderThumbCornerRadius">7</CornerRadius>
+  <GridLength x:Key="SliderPreContentMargin">3</GridLength>
+  <GridLength x:Key="SliderPostContentMargin">3</GridLength>
+  <x:Double x:Key="SliderHorizontalThumbWidth">16</x:Double>
+  <x:Double x:Key="SliderHorizontalThumbHeight">16</x:Double>
+  <x:Double x:Key="SliderVerticalThumbWidth">16</x:Double>
+  <x:Double x:Key="SliderVerticalThumbHeight">16</x:Double>
+  <CornerRadius x:Key="SliderThumbCornerRadius">8</CornerRadius>
 
   <!-- Toggle switches -->
   <StaticResource x:Key="ToggleSwitchFillOn" ResourceKey="UiAccentBrush" />
@@ -164,7 +181,7 @@
   <StaticResource x:Key="ToggleSwitchKnobFillOnPointerOver" ResourceKey="UiOnAccentBrush" />
   <StaticResource x:Key="ToggleSwitchKnobFillOnPressed" ResourceKey="UiOnAccentBrush" />
 
-  <!-- Toggle and split buttons: push buttons that keep the pressed look while on. -->
+  <!-- Toggle and split buttons: push buttons that turn grey while on. -->
   <StaticResource x:Key="ToggleButtonBackground" ResourceKey="ButtonBackground" />
   <StaticResource x:Key="ToggleButtonBackgroundPointerOver" ResourceKey="ButtonBackground" />
   <StaticResource x:Key="ToggleButtonBackgroundPressed" ResourceKey="UiAccentTintBrush" />
@@ -177,12 +194,12 @@
   <StaticResource x:Key="ToggleButtonForegroundPointerOver" ResourceKey="UiTextBrush" />
   <StaticResource x:Key="ToggleButtonForegroundPressed" ResourceKey="UiTextBrush" />
   <StaticResource x:Key="ToggleButtonForegroundDisabled" ResourceKey="UiDisabledTextBrush" />
-  <StaticResource x:Key="ToggleButtonBackgroundChecked" ResourceKey="UiAccentPressedBrush" />
-  <StaticResource x:Key="ToggleButtonBackgroundCheckedPointerOver" ResourceKey="UiAccentPressedBrush" />
+  <StaticResource x:Key="ToggleButtonBackgroundChecked" ResourceKey="UiButtonOnBrush" />
+  <StaticResource x:Key="ToggleButtonBackgroundCheckedPointerOver" ResourceKey="UiButtonOnBrush" />
   <StaticResource x:Key="ToggleButtonBackgroundCheckedPressed" ResourceKey="UiAccentTintBrush" />
   <StaticResource x:Key="ToggleButtonBackgroundCheckedDisabled" ResourceKey="UiSeparatorBrush" />
-  <StaticResource x:Key="ToggleButtonBorderBrushChecked" ResourceKey="UiAccentBrush" />
-  <StaticResource x:Key="ToggleButtonBorderBrushCheckedPointerOver" ResourceKey="UiAccentStrongBrush" />
+  <StaticResource x:Key="ToggleButtonBorderBrushChecked" ResourceKey="ButtonBorderBrush" />
+  <StaticResource x:Key="ToggleButtonBorderBrushCheckedPointerOver" ResourceKey="UiAccentBrush" />
   <StaticResource x:Key="ToggleButtonBorderBrushCheckedPressed" ResourceKey="UiAccentBrush" />
   <StaticResource x:Key="ToggleButtonBorderBrushCheckedDisabled" ResourceKey="UiSeparatorBrush" />
   <StaticResource x:Key="ToggleButtonForegroundChecked" ResourceKey="UiTextBrush" />
@@ -213,12 +230,12 @@
   <StaticResource x:Key="SplitButtonForegroundPointerOver" ResourceKey="UiTextBrush" />
   <StaticResource x:Key="SplitButtonForegroundPressed" ResourceKey="UiTextBrush" />
   <StaticResource x:Key="SplitButtonForegroundDisabled" ResourceKey="UiDisabledTextBrush" />
-  <StaticResource x:Key="SplitButtonBackgroundChecked" ResourceKey="UiAccentPressedBrush" />
-  <StaticResource x:Key="SplitButtonBackgroundCheckedPointerOver" ResourceKey="UiAccentPressedBrush" />
+  <StaticResource x:Key="SplitButtonBackgroundChecked" ResourceKey="UiButtonOnBrush" />
+  <StaticResource x:Key="SplitButtonBackgroundCheckedPointerOver" ResourceKey="UiButtonOnBrush" />
   <StaticResource x:Key="SplitButtonBackgroundCheckedPressed" ResourceKey="UiAccentTintBrush" />
   <StaticResource x:Key="SplitButtonBackgroundCheckedDisabled" ResourceKey="UiSeparatorBrush" />
-  <StaticResource x:Key="SplitButtonBorderBrushChecked" ResourceKey="UiAccentBrush" />
-  <StaticResource x:Key="SplitButtonBorderBrushCheckedPointerOver" ResourceKey="UiAccentStrongBrush" />
+  <StaticResource x:Key="SplitButtonBorderBrushChecked" ResourceKey="ButtonBorderBrush" />
+  <StaticResource x:Key="SplitButtonBorderBrushCheckedPointerOver" ResourceKey="UiAccentBrush" />
   <StaticResource x:Key="SplitButtonBorderBrushCheckedPressed" ResourceKey="UiAccentBrush" />
   <StaticResource x:Key="SplitButtonBorderBrushCheckedDisabled" ResourceKey="UiSeparatorBrush" />
   <StaticResource x:Key="SplitButtonForegroundChecked" ResourceKey="UiTextBrush" />
@@ -353,12 +370,14 @@
   <!-- Menus, flyouts, tooltips -->
   <x:Double x:Key="MenuBarHeight">26</x:Double>
   <Thickness x:Key="MenuBarItemPadding">8,2</Thickness>
-  <Thickness x:Key="MenuFlyoutItemThemePaddingNarrow">8,4,12,4</Thickness>
+  <!-- Items are inset in the menu, for the highlight's frame. -->
+  <Thickness x:Key="MenuFlyoutScrollerMargin">3</Thickness>
+  <Thickness x:Key="MenuFlyoutItemThemePaddingNarrow">7,3,10,3</Thickness>
   <Thickness x:Key="MenuIconPresenterMargin">0,0,8,0</Thickness>
   <Thickness x:Key="MenuFlyoutSeparatorThemePadding">8,2,8,2</Thickness>
   <StaticResource x:Key="MenuFlyoutPresenterBackground" ResourceKey="UiViewBrush" />
   <StaticResource x:Key="MenuFlyoutPresenterBorderBrush" ResourceKey="UiFrameBrush" />
-  <StaticResource x:Key="MenuFlyoutItemBackgroundPointerOver" ResourceKey="UiAccentTintBrush" />
+  <StaticResource x:Key="MenuFlyoutItemBackgroundPointerOver" ResourceKey="UiMenuHighlightBrush" />
   <StaticResource x:Key="MenuFlyoutItemBackgroundPressed" ResourceKey="UiAccentPressedBrush" />
   <StaticResource x:Key="FlyoutPresenterBackground" ResourceKey="UiViewBrush" />
   <StaticResource x:Key="FlyoutBorderThemeBrush" ResourceKey="UiFrameBrush" />

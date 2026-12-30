@@ -14,9 +14,12 @@
     <Setter Property="ScrollViewer.AllowAutoHide" Value="False" />
   </Style>
 
-  <!-- Raised push buttons: a faint shadow under the gradient face (BreezeResources), none once disabled. -->
+  <!-- Raised push buttons: a faint shadow under the face, none once disabled. In the GTK look, flat with a bold label. -->
   <Style Selector="Button:not(.tool) /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="BoxShadow" Value="0 1 1 0 #18000000" />
+    <Setter Property="BoxShadow" Value="{DynamicResource UiButtonShadow}" />
+  </Style>
+  <Style Selector="Button:not(.tool):not(.link), ToggleButton:not(.tool)">
+    <Setter Property="FontWeight" Value="{DynamicResource UiButtonFontWeight}" />
   </Style>
   <Style Selector="Button:disabled /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="BoxShadow" Value="none" />
@@ -43,6 +46,44 @@
   <Style Selector="NotificationCard">
     <Setter Property="BorderBrush" Value="{DynamicResource UiFrameBrush}" />
     <Setter Property="BorderThickness" Value="1" />
+  </Style>
+  <!-- The handle's frame. The slider's template sets it to none, which only a selector with a condition overrides. -->
+  <Style Selector="Slider:horizontal /template/ Thumb, Slider:vertical /template/ Thumb">
+    <Setter Property="BorderBrush" Value="{DynamicResource UiHandleFrameBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+  <Style Selector="Slider:pointerover /template/ Thumb, Slider:focus-within /template/ Thumb">
+    <Setter Property="BorderBrush" Value="{DynamicResource UiAccentBrush}" />
+  </Style>
+  <Style Selector="Slider:disabled /template/ Thumb">
+    <Setter Property="BorderBrush" Value="{DynamicResource UiSeparatorBrush}" />
+  </Style>
+  <Style Selector="ProgressBar:horizontal">
+    <Setter Property="MinHeight" Value="6" />
+  </Style>
+  <Style Selector="ProgressBar:vertical">
+    <Setter Property="MinWidth" Value="6" />
+  </Style>
+  <Style Selector="ProgressBar">
+    <Setter Property="Foreground" Value="{DynamicResource UiBarFillBrush}" />
+    <Setter Property="Background" Value="{DynamicResource UiBarTrackBrush}" />
+    <Setter Property="CornerRadius" Value="3" />
+  </Style>
+
+  <!-- Menu items: the highlighted one is a rounded tint in an accent frame. The menu bar's have no frame. -->
+  <Style Selector="MenuItem">
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="CornerRadius" Value="{DynamicResource UiMenuItemCornerRadius}" />
+  </Style>
+  <Style Selector="MenuItem:selected /template/ Border#PART_LayoutRoot">
+    <Setter Property="BorderBrush" Value="{DynamicResource UiAccentBrush}" />
+  </Style>
+  <Style Selector="MenuItem:disabled /template/ Border#PART_LayoutRoot">
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+  <Style Selector="Menu > MenuItem">
+    <Setter Property="BorderThickness" Value="0" />
   </Style>
   <Style Selector="HyperlinkButton">
     <Setter Property="Padding" Value="0" />
@@ -105,7 +146,7 @@
   <!-- Header areas (tool bars), as in Plasma's "header" colour. -->
   <Style Selector="Border.toolBar">
     <Setter Property="Background" Value="{DynamicResource UiChromeHeaderBrush}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource UiSeparatorBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource UiHeaderLineBrush}" />
     <Setter Property="BorderThickness" Value="0,0,0,1" />
     <Setter Property="Padding" Value="4,3" />
   </Style>
@@ -126,8 +167,7 @@
     <Setter Property="VerticalAlignment" Value="Center" />
   </Style>
 
-  <!-- Tool buttons (and toggles): flat until hovered, then Breeze's light blue face with a blue frame; a toggle
-       that is on keeps the pressed look. Exclusive choices (Week / Month) are radio buttons drawn as toggles, so
+  <!-- Tool buttons (and toggles): flat until hovered, then with an accent frame; a toggle that is on is grey. Exclusive choices (Week / Month) are radio buttons drawn as toggles, so
        clicking the one that's on leaves it on. -->
   <Style Selector=":is(Button).tool">
     <Setter Property="MinWidth" Value="0" />
@@ -139,13 +179,16 @@
     <Setter Property="VerticalContentAlignment" Value="Center" />
   </Style>
   <Style Selector=":is(Button).tool:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource UiAccentTintBrush}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource UiAccentHoverBrush}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="{DynamicResource UiAccentBrush}" />
   </Style>
   <Style Selector=":is(ToggleButton).tool:checked /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource UiAccentPressedBrush}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource UiAccentBrush}" />
+    <Setter Property="Background" Value="{DynamicResource UiToolButtonOnBrush}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
     <Setter Property="Foreground" Value="{DynamicResource UiTextBrush}" />
+  </Style>
+  <Style Selector=":is(ToggleButton).tool:checked:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="BorderBrush" Value="{DynamicResource UiAccentBrush}" />
   </Style>
   <Style Selector=":is(Button).tool:pressed /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="Background" Value="{DynamicResource UiAccentPressedBrush}" />
@@ -225,7 +268,7 @@
     <Setter Property="Background" Value="{DynamicResource UiViewBrush}" />
     <Setter Property="BorderBrush" Value="{DynamicResource UiGroupFrameBrush}" />
     <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
     <Setter Property="Padding" Value="10,7,10,9" />
   </Style>
   <Style Selector="TextBlock.groupHeader">

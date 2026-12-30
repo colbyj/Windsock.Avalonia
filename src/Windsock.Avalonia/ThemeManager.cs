@@ -84,17 +84,43 @@ public static class ThemeManager
         Set(app, "UiScrollThumbBrush", palette.ScrollThumb);
         Set(app, "UiDefaultButtonFrameBrush", palette.DefaultButtonFrame);
         Set(app, "UiDefaultButtonTextBrush", palette.DefaultButtonText);
-        SetGradient(app, "ButtonBackground", palette.ButtonTop, palette.ButtonBottom);
-        SetGradient(app, "ButtonBorderBrush", palette.ButtonFrameTop, palette.ButtonFrameBottom);
-        SetGradient(app, "AccentButtonBackground", palette.DefaultButtonTop, palette.DefaultButtonBottom);
+        Set(app, "ButtonBackground", palette.Button);
+        Set(app, "ButtonBorderBrush", palette.ButtonFrame);
+        Set(app, "AccentButtonBackground", palette.DefaultButton);
+        Set(app, "UiButtonOnBrush", palette.ButtonOn);
+        Set(app, "UiToolButtonOnBrush", UiPalette.WithAlpha(palette.Text, 0x24));
+        Set(app, "UiHeaderLineBrush", palette.HeaderLine);
+        Set(app, "UiCheckFillBrush", palette.CheckFill);
+        Set(app, "UiMenuHighlightBrush", palette.MenuHighlight);
+        Set(app, "UiBarFillBrush", palette.BarFill);
+        Set(app, "UiBarTrackBrush", palette.BarTrack);
+        Set(app, "UiHandleBrush", palette.Handle);
+        Set(app, "UiHandleFrameBrush", palette.HandleFrame);
+        Set(app, "UiTabInactiveBrush", palette.TabInactive);
+        Set(app, "UiTabHoverBrush", palette.TabHover);
 
         // Whatever the brushes above don't cover, and dark window title bars.
         var theme = app.Styles.OfType<WindsockTheme>().FirstOrDefault()
             ?? throw new InvalidOperationException("WindsockTheme is missing from the app's styles.");
+        ApplyShapes(theme.Resources, palette);
         FluentPalette.Apply(theme.Resources, theme.Fluent, palette);
         app.RequestedThemeVariant = palette.IsDark ? ThemeVariant.Dark : ThemeVariant.Light;
         WindowBackdrop.Use(mica);
         Changed?.Invoke();
+    }
+
+    /// <summary>What differs between the looks besides colours.</summary>
+    private static void ApplyShapes(IResourceDictionary resources, UiPalette palette)
+    {
+        var r = palette.CornerRadius;
+        SetResource(resources, "ControlCornerRadius", new CornerRadius(r));
+        SetResource(resources, "OverlayCornerRadius", new CornerRadius(r));
+        SetResource(resources, "UiMenuItemCornerRadius", new CornerRadius(r - 1));
+        SetResource(resources, "UiTabCornerRadius", new CornerRadius(r, r, 0, 0));
+        SetResource(resources, "UiTabPageCornerRadius", new CornerRadius(0, r, r, r));
+        SetResource(resources, "UiScrollBarArrows", palette.ScrollArrows);
+        SetResource(resources, "UiButtonShadow", palette.FlatButtons ? default : BoxShadows.Parse("0 1 1 0 #18000000"));
+        SetResource(resources, "UiButtonFontWeight", palette.FlatButtons ? FontWeight.SemiBold : FontWeight.Normal);
     }
 
     /// <summary>Uses a chosen look (the desktop's own by default).</summary>
@@ -266,13 +292,6 @@ public static class ThemeManager
     }
 
     private static void Set(Application app, string key, Color color) => Find<SolidColorBrush>(app, key).Color = color;
-
-    private static void SetGradient(Application app, string key, Color top, Color bottom)
-    {
-        var brush = Find<LinearGradientBrush>(app, key);
-        brush.GradientStops[0].Color = top;
-        brush.GradientStops[1].Color = bottom;
-    }
 
     private static T Find<T>(Application app, string key) where T : class =>
         app.TryGetResource(key, null, out var value) && value is T brush
