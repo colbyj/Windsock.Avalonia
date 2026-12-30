@@ -106,8 +106,9 @@ public class ThemeTests(Ui ui)
             window.CaptureRenderedFrame();
 
             Assert.True(Contrast(ColorOf(box.SelectionForegroundBrush ?? box.Foreground), ColorOf(box.SelectionBrush)) >= 4.5);
-            Assert.Equal(palette.AccentPressed, ColorOf(box.SelectionBrush));
-            Assert.Equal(palette.AccentPressed, ColorOf(selectable.SelectionBrush));
+            Assert.Equal(palette.Selection, ColorOf(box.SelectionBrush));
+            Assert.Equal(palette.Selection, ColorOf(selectable.SelectionBrush));
+            Assert.Equal(palette.OnSelection, ColorOf(selectable.SelectionForegroundBrush));
             Assert.True(Contrast(ColorOf(warning.Foreground), palette.View) >= 4.5);
             Assert.True(Contrast(ColorOf(warning.Foreground), palette.Window) >= 4.5);
             Assert.Equal(palette.Negative, ColorOf(error.Foreground));
@@ -115,9 +116,54 @@ public class ThemeTests(Ui ui)
             Assert.Equal(palette.AccentPressed, RowColor(selected));
             Assert.Equal(palette.AccentTint, RowColor(hovered));
             Assert.True(Contrast(ColorOf(secondary.Foreground), RowColor(selected)) >= 4.5);
+
+            // In the list that has the focus.
+            Assert.True(selected.Focus());
+            window.CaptureRenderedFrame();
+            Assert.Equal(palette.Selection, RowColor(selected));
+            Assert.Equal(palette.OnSelection, ColorOf(secondary.Foreground));
+            Assert.True(Contrast(ColorOf(secondary.Foreground), RowColor(selected)) >= 4.5);
             window.Close();
         });
     }
+
+    [Fact]
+    public void The_full_accent_is_the_selection_where_its_text_is_readable()
+    {
+        Assert.Equal(Palettes["Windows light"].Accent, Palettes["Windows light"].Selection);
+        Assert.Equal(Palettes["Windows dark"].Accent, Palettes["Windows dark"].Selection);
+        Assert.Equal(Palettes["Breeze light"].AccentPressed, Palettes["Breeze light"].Selection);
+        Assert.Equal(Palettes["GTK light"].AccentPressed, Palettes["GTK light"].Selection);
+    }
+
+    [Fact]
+    public async Task Only_the_selected_row_of_a_tree_changes_its_text() => await ui.Run(() =>
+    {
+        TextBlock Text() => new() { Classes = { "secondary" }, Text = "Text" };
+        var palette = Palettes["Windows light"];
+        ThemeManager.Apply(palette);
+        var (parentText, childText) = (Text(), Text());
+        var child = new TreeViewItem { Header = childText };
+        var parent = new TreeViewItem { Header = parentText, IsExpanded = true, Items = { child } };
+        var tree = new TreeView { Items = { parent } };
+        var button = new Button();
+        var window = new Window { Content = new StackPanel { Children = { tree, button } } };
+        window.Show();
+        tree.SelectedItem = parent;
+        button.Focus();
+        window.CaptureRenderedFrame();
+        Assert.Equal(palette.Text, ColorOf(parentText.Foreground));
+        Assert.Equal(palette.SecondaryText, ColorOf(childText.Foreground));
+
+        parent.Focus();
+        window.CaptureRenderedFrame();
+        Assert.True(tree.IsKeyboardFocusWithin);
+        var row = parent.GetVisualDescendants().OfType<Border>().First(b => b.Name == "PART_LayoutRoot");
+        Assert.Equal(palette.Accent, ColorOf(row.Background));
+        Assert.Equal(palette.OnAccent, ColorOf(parentText.Foreground));
+        Assert.Equal(palette.SecondaryText, ColorOf(childText.Foreground));
+        window.Close();
+    });
 
     [Theory]
     [InlineData("Windows light", 4, true)]

@@ -75,6 +75,8 @@ public static class ThemeManager
         Set(app, "UiAccentPressedBrush", palette.AccentPressed);
         Set(app, "UiAccentStrongBrush", palette.AccentStrong);
         Set(app, "UiOnAccentBrush", palette.OnAccent);
+        Set(app, "UiSelectionBrush", palette.Selection);
+        Set(app, "UiOnSelectionBrush", palette.OnSelection);
         Set(app, "UiNegativeBrush", palette.Negative);
         Set(app, "UiPositiveBrush", palette.Positive);
         Set(app, "UiNeutralBrush", palette.Neutral);

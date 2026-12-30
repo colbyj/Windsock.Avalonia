@@ -81,6 +81,13 @@ public sealed record UiPalette
     public Color AccentTint => Mix(View, Accent, IsDark ? 0.25 : 0.18);
     /// <summary>The background of a pressed or selected item.</summary>
     public Color AccentPressed => Mix(View, Accent, IsDark ? 0.4 : 0.3);
+    /// <summary>
+    /// Selected text, and selected rows in a list that has the focus: the accent if its text is readable on it, otherwise
+    /// the colour selected rows have elsewhere. Breeze's own white on light blue isn't.
+    /// </summary>
+    public Color Selection => AccentIsReadable ? Accent : AccentPressed;
+    public Color OnSelection => AccentIsReadable ? OnAccent : Text;
+    private bool AccentIsReadable => Contrast(OnAccent, Accent) >= 4.5;
     /// <summary>An accent fill or frame under the pointer, and links.</summary>
     public Color AccentStrong => IsDark ? Mix(Focus, Colors.White, 0.2) : Mix(Focus, Colors.Black, 0.15);
     /// <summary>Warning text: <see cref="Neutral"/>, moved towards the text colour as far as reading it takes.</summary>

@@ -33,6 +33,9 @@
   <SolidColorBrush x:Key="UiAccentPressedBrush" Color="#BCE2F6" />
   <SolidColorBrush x:Key="UiAccentStrongBrush" Color="#2B9AD3" />
   <SolidColorBrush x:Key="UiOnAccentBrush" Color="#FFFFFF" />
+  <!-- Selected text, and selected rows where the focus is. -->
+  <SolidColorBrush x:Key="UiSelectionBrush" Color="#BCE2F6" />
+  <SolidColorBrush x:Key="UiOnSelectionBrush" Color="#232629" />
   <SolidColorBrush x:Key="UiNegativeBrush" Color="#DA4453" />
   <SolidColorBrush x:Key="UiPositiveBrush" Color="#27AE60" />
   <SolidColorBrush x:Key="UiNeutralBrush" Color="#F67400" />

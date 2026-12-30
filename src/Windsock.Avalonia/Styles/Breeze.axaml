@@ -96,10 +96,6 @@
     <Setter Property="Foreground" Value="{DynamicResource UiSecondaryTextBrush}" />
     <Setter Property="TextWrapping" Value="Wrap" />
   </Style>
-  <!-- Too faint on a selected row's colour. -->
-  <Style Selector="ListBoxItem:selected TextBlock.secondary, ListBoxItem:selected TextBlock.hint">
-    <Setter Property="Foreground" Value="{DynamicResource UiTextBrush}" />
-  </Style>
   <Style Selector="TextBlock.warning">
     <Setter Property="Foreground" Value="{DynamicResource UiNeutralTextBrush}" />
     <Setter Property="TextWrapping" Value="Wrap" />
@@ -107,6 +103,37 @@
   <Style Selector="TextBlock.error">
     <Setter Property="Foreground" Value="{DynamicResource UiNegativeBrush}" />
     <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <!-- Selected rows: a pale tint, or the selection colour in the list or tree that has the focus. -->
+  <Style Selector="ListBox:focus-within > ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource UiSelectionBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource UiOnSelectionBrush}" />
+  </Style>
+  <Style Selector="TreeView:focus-within TreeViewItem:selected /template/ Border#PART_LayoutRoot">
+    <Setter Property="Background" Value="{DynamicResource UiSelectionBrush}" />
+  </Style>
+  <Style Selector="TreeView:focus-within TreeViewItem:selected /template/ ContentPresenter#PART_HeaderPresenter">
+    <Setter Property="Foreground" Value="{DynamicResource UiOnSelectionBrush}" />
+  </Style>
+  <Style Selector="TreeView:focus-within TreeViewItem:selected /template/ ToggleButton#PART_ExpandCollapseChevron /template/ Path#ChevronPath">
+    <Setter Property="Fill" Value="{DynamicResource UiOnSelectionBrush}" />
+  </Style>
+  <!-- The text classes' own colours are hard to read on both. A tree's rows are inside their parent's, so the rows below a
+       selected one get theirs back. -->
+  <Style Selector="ListBoxItem:selected TextBlock.secondary, ListBoxItem:selected TextBlock.hint, TreeViewItem:selected TextBlock.secondary, TreeViewItem:selected TextBlock.hint">
+    <Setter Property="Foreground" Value="{DynamicResource UiTextBrush}" />
+  </Style>
+  <Style Selector="ListBox:focus-within > ListBoxItem:selected TextBlock.secondary, ListBox:focus-within > ListBoxItem:selected TextBlock.hint, ListBox:focus-within > ListBoxItem:selected TextBlock.warning, ListBox:focus-within > ListBoxItem:selected TextBlock.error, TreeView:focus-within TreeViewItem:selected TextBlock.secondary, TreeView:focus-within TreeViewItem:selected TextBlock.hint, TreeView:focus-within TreeViewItem:selected TextBlock.warning, TreeView:focus-within TreeViewItem:selected TextBlock.error">
+    <Setter Property="Foreground" Value="{DynamicResource UiOnSelectionBrush}" />
+  </Style>
+  <Style Selector="TreeViewItem:selected TreeViewItem:not(:selected) TextBlock.secondary, TreeViewItem:selected TreeViewItem:not(:selected) TextBlock.hint">
+    <Setter Property="Foreground" Value="{DynamicResource UiSecondaryTextBrush}" />
+  </Style>
+  <Style Selector="TreeViewItem:selected TreeViewItem:not(:selected) TextBlock.warning">
+    <Setter Property="Foreground" Value="{DynamicResource UiNeutralTextBrush}" />
+  </Style>
+  <Style Selector="TreeViewItem:selected TreeViewItem:not(:selected) TextBlock.error">
+    <Setter Property="Foreground" Value="{DynamicResource UiNegativeBrush}" />
   </Style>
   <Style Selector="TextBlock.strong">
     <Setter Property="FontWeight" Value="SemiBold" />
@@ -118,13 +145,15 @@
     <Setter Property="Margin" Value="0,0,10,0" />
   </Style>
 
-  <!-- Selected text keeps its colour, which the full accent would make hard to read. Set here because the resource
-       (TextControlSelectionHighlightColor) also colours the touch selection handles. -->
+  <!-- Selected text. Set here because the resource (TextControlSelectionHighlightColor) also colours the touch selection
+       handles. -->
   <Style Selector="TextBox">
-    <Setter Property="SelectionBrush" Value="{DynamicResource UiAccentPressedBrush}" />
+    <Setter Property="SelectionBrush" Value="{DynamicResource UiSelectionBrush}" />
+    <Setter Property="SelectionForegroundBrush" Value="{DynamicResource UiOnSelectionBrush}" />
   </Style>
   <Style Selector="SelectableTextBlock">
-    <Setter Property="SelectionBrush" Value="{DynamicResource UiAccentPressedBrush}" />
+    <Setter Property="SelectionBrush" Value="{DynamicResource UiSelectionBrush}" />
+    <Setter Property="SelectionForegroundBrush" Value="{DynamicResource UiOnSelectionBrush}" />
   </Style>
 
   <!-- One line of text sits in the middle of a taller box; several start at the top. -->
@@ -321,5 +350,10 @@
     <Setter Property="Foreground" Value="{DynamicResource UiOnAccentBrush}" />
     <Setter Property="FontSize" Value="10" />
     <Setter Property="HorizontalAlignment" Value="Center" />
+  </Style>
+
+  <!-- Links and tool buttons in a selected row where the focus is: last, over their own colours. -->
+  <Style Selector="ListBox:focus-within > ListBoxItem:selected Button.link /template/ ContentPresenter#PART_ContentPresenter, ListBox:focus-within > ListBoxItem:selected :is(Button).tool /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Foreground" Value="{DynamicResource UiOnSelectionBrush}" />
   </Style>
 </Styles>
