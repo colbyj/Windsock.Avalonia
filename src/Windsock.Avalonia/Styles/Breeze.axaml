@@ -362,10 +362,13 @@
     <Setter Property="Margin" Value="0,0,0,6" />
   </Style>
 
-  <!-- Lists and trees in a frame of their own. Without the class they have none, for ones that fill a framed area. -->
-  <Style Selector="ListBox.framed, TreeView.framed, TableView">
-    <Setter Property="BorderBrush" Value="{DynamicResource UiFrameBrush}" />
+  <!-- Lists, trees and tables are framed like fields. One that fills a framed area sets BorderThickness to 0. -->
+  <Style Selector="TreeView">
+    <Setter Property="Background" Value="{DynamicResource UiViewBrush}" />
     <Setter Property="BorderThickness" Value="1" />
+  </Style>
+  <Style Selector="ListBox, TreeView, TableView">
+    <Setter Property="BorderBrush" Value="{DynamicResource UiFrameBrush}" />
     <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
     <Setter Property="ClipToBounds" Value="True" />
   </Style>

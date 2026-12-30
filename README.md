@@ -40,8 +40,8 @@ Don't call `WithInterFont()`; the theme uses the desktop's font.
   `{DynamicResource UiSeparatorBrush}`, not fixed colours.
 - **Style classes:** `Styles/Breeze.axaml` has classes such as `Button.tool`, `Border.toolBar`, `Border.group`,
   `TextBlock.secondary`, `TextBlock.hint`, `TextBlock.warning` and `TextBlock.error`, `Button.compact`,
-  `Button.danger` (with `accent`, solid), `Border.message` (a warning; with `error`, `success` or `info`, one of those),
-  and `ListBox.framed` and `TreeView.framed`. `Button.accent` is the default button.
+  `Button.danger` (with `accent`, solid) and `Border.message` (a warning; with `error`, `success` or `info`, one of those).
+- **Lists, trees and tables** have a frame. Set `BorderThickness="0"` on one that fills an area with a frame of its own. `Button.accent` is the default button.
 - **A theme setting:** `ThemeManager.Use(ThemeStyle, ThemeMode)`.
 - **Brushes of your own:** recolour them from `ThemeManager.Current` on `ThemeManager.Changed`. Controls that draw
   with them can derive from `ThemedControl`.

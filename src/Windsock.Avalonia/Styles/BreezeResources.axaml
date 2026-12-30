@@ -394,6 +394,8 @@
 
   <!-- Lists: hovered rows in the light accent tint, selected ones stronger, as in trees -->
   <Thickness x:Key="ListBoxItemPadding">6,2</Thickness>
+  <!-- Tables too. Trees: Breeze.axaml. -->
+  <Thickness x:Key="ListBoxBorderThemeThickness">1</Thickness>
   <StaticResource x:Key="SystemControlHighlightListLowBrush" ResourceKey="UiAccentTintBrush" />
   <StaticResource x:Key="SystemControlHighlightListMediumBrush" ResourceKey="UiAccentPressedBrush" />
   <StaticResource x:Key="SystemControlHighlightListAccentLowBrush" ResourceKey="UiAccentPressedBrush" />

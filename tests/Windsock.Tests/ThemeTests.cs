@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
 using Avalonia.Headless;
+using Avalonia.LogicalTree;
 using Avalonia.Media;
 using Avalonia.Styling;
 using Avalonia.Threading;
@@ -127,6 +128,27 @@ public class ThemeTests(Ui ui)
             window.Close();
         });
     }
+
+    [Fact]
+    public async Task Lists_are_framed_unless_they_say_not() => await ui.Run(() =>
+    {
+        var framed = new TemplatedControl[] { new ListBox(), new TreeView(), new TableView() };
+        var bare = new TemplatedControl[] { new ListBox { BorderThickness = default }, new TreeView { BorderThickness = default } };
+        var auto = new AutoCompleteBox { ItemsSource = new[] { "One" } };
+        var panel = new StackPanel { Children = { auto } };
+        panel.Children.AddRange(framed);
+        panel.Children.AddRange(bare);
+        var window = new Window { Content = panel };
+        window.Show();
+        window.CaptureRenderedFrame();
+        Assert.All(framed, c => Assert.Equal((new Thickness(1), ThemeManager.Current.Frame), (c.BorderThickness, ColorOf(c.BorderBrush))));
+        Assert.All(bare, c => Assert.Equal(default, c.BorderThickness));
+        // The list in a drop-down, which has a frame already.
+        auto.IsDropDownOpen = true;
+        var popup = auto.GetVisualDescendants().OfType<Popup>().Single();
+        Assert.Equal(default, popup.Child!.GetLogicalDescendants().OfType<ListBox>().Single().BorderThickness);
+        window.Close();
+    });
 
     [Fact]
     public void The_full_accent_is_the_selection_where_its_text_is_readable()

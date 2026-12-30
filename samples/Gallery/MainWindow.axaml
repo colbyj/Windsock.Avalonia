@@ -104,8 +104,8 @@
               </TableViewColumn>
             </TableView.Columns>
           </TableView>
-          <ListBox Classes="framed" Width="150" Height="110" SelectedIndex="0">
-            <ListBoxItem Content="Framed" /><ListBoxItem Content="List" /><ListBoxItem Content="With" /><ListBoxItem Content="Its" /><ListBoxItem Content="Scroll bar" /><ListBoxItem Content="Shown" />
+          <ListBox Width="150" Height="110" SelectedIndex="0">
+            <ListBoxItem Content="A list" /><ListBoxItem Content="With" /><ListBoxItem Content="More rows" /><ListBoxItem Content="Than fit" /><ListBoxItem Content="Scrolls" /><ListBoxItem Content="Last" />
           </ListBox>
         </WrapPanel>
         <WrapPanel Name="Containers">
