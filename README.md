@@ -80,6 +80,13 @@ Don't call `WithInterFont()`; the theme uses the desktop's font.
 - **Panes:** `Border.pane` is a frame without padding, `Border.paneHead` its header strip and `TextBlock.paneTitle` the
   title in it. `Expander.pane` folds up to its header; stack several in a `StackPanel` in a `Border.pane` to share a frame.
 - **Lists, trees and tables** have a frame. Set `BorderThickness="0"` on one that fills an area with a frame of its own. `Button.accent` is the default button.
+- **Sidebars:** `TreeView.sidebar` has no frame and rows from edge to edge, with the header as wide as the row, so a `Grid`
+  in it can put a state at the end. A `Button.rowAction` there shows while its row is selected or under the pointer.
+- **Document tabs:** `TabStrip.documents` holds an icon, a title that is cut short, a state and an empty `Button.tabClose`,
+  which shows on the selected tab and the one under the pointer. Closing, moving and renaming are up to your app.
+- **Icons:** `<windsock:Icon IconName="document-open" />` draws an outline in the text colour, by its freedesktop name.
+  `Icon.Names` lists them. There are shapes for states too, such as `state-working`; the classes `success`, `warning`,
+  `error`, `info` and `secondary` colour them.
 - **A theme setting:** `ThemeManager.Use(ThemeStyle, ThemeMode)`.
 - **Brushes of your own:** recolour them from `ThemeManager.Current` on `ThemeManager.Changed`. Controls that draw
   with them can derive from `ThemedControl`.

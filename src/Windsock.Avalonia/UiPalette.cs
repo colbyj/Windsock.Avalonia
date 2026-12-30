@@ -100,6 +100,10 @@ public sealed record UiPalette
     public Color NeutralText => Readable(Neutral);
     /// <summary>Error text and the labels of destructive buttons, likewise.</summary>
     public Color NegativeText => Readable(Negative);
+    /// <summary>Marks and text in the accent (something under way), likewise.</summary>
+    public Color AccentText => Readable(AccentStrong);
+    /// <summary>Marks and text for success, likewise.</summary>
+    public Color PositiveText => Readable(Positive);
     /// <summary>Text on a <see cref="Negative"/> fill: black or white, whichever stands out more.</summary>
     public Color OnNegative => Contrast(Colors.White, Negative) >= Contrast(Colors.Black, Negative) ? Colors.White : Colors.Black;
     /// <summary>A <see cref="Negative"/> fill under the pointer.</summary>
@@ -109,13 +113,17 @@ public sealed record UiPalette
     public Color NegativeTint => Mix(View, Negative, 0.15);
     public Color PositiveTint => Mix(View, Positive, 0.15);
 
-    /// <summary>The colour, moved towards the text colour until it reads as text on windows, fields and buttons.</summary>
+    /// <summary>
+    /// The colour, moved towards the text colour until it reads as text on windows, fields and buttons, and can be seen as a
+    /// mark in a selected row.
+    /// </summary>
     private Color Readable(Color color)
     {
         for (var amount = 0.0; amount < 1; amount += 0.05)
         {
             var mixed = Mix(color, Text, amount);
-            if (Contrast(mixed, View) >= 4.5 && Contrast(mixed, Window) >= 4.5 && Contrast(mixed, Button) >= 4.5)
+            if (Contrast(mixed, View) >= 4.5 && Contrast(mixed, Window) >= 4.5 && Contrast(mixed, Button) >= 4.5
+                && Contrast(mixed, AccentPressed) >= 3)
                 return mixed;
         }
         return Text;

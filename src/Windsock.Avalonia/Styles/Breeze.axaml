@@ -1,5 +1,6 @@
 <Styles xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:windsock="using:Windsock">
   <!-- Breeze-style layout pieces on top of BreezeResources.axaml. -->
 
   <!-- The font size comes from ControlContentThemeFontSize (Fluent's window theme reads it). -->
@@ -594,5 +595,145 @@
   <!-- Links and tool buttons in a selected row where the focus is: last, over their own colours. -->
   <Style Selector="ListBox:focus-within > ListBoxItem:selected Button.link /template/ ContentPresenter#PART_ContentPresenter, ListBox:focus-within > ListBoxItem:selected :is(Button).tool /template/ ContentPresenter#PART_ContentPresenter, TableView:focus-within TableViewRow:selected Button.link /template/ ContentPresenter#PART_ContentPresenter, TableView:focus-within TableViewRow:selected :is(Button).tool /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="Foreground" Value="{DynamicResource UiOnSelectionBrush}" />
+  </Style>
+
+  <!-- Icons take the text colour around them, or with a class, a state's. -->
+  <Style Selector="windsock|Icon.secondary">
+    <Setter Property="Foreground" Value="{DynamicResource UiSecondaryTextBrush}" />
+  </Style>
+  <Style Selector="windsock|Icon.success">
+    <Setter Property="Foreground" Value="{DynamicResource UiPositiveTextBrush}" />
+  </Style>
+  <Style Selector="windsock|Icon.warning">
+    <Setter Property="Foreground" Value="{DynamicResource UiNeutralTextBrush}" />
+  </Style>
+  <Style Selector="windsock|Icon.error">
+    <Setter Property="Foreground" Value="{DynamicResource UiNegativeTextBrush}" />
+  </Style>
+  <Style Selector="windsock|Icon.info">
+    <Setter Property="Foreground" Value="{DynamicResource UiAccentTextBrush}" />
+  </Style>
+  <Style Selector="ListBox:focus-within > ListBoxItem:selected windsock|Icon.secondary, ListBox:focus-within > ListBoxItem:selected windsock|Icon.success, ListBox:focus-within > ListBoxItem:selected windsock|Icon.warning, ListBox:focus-within > ListBoxItem:selected windsock|Icon.error, ListBox:focus-within > ListBoxItem:selected windsock|Icon.info, TableView:focus-within TableViewRow:selected windsock|Icon.secondary, TableView:focus-within TableViewRow:selected windsock|Icon.success, TableView:focus-within TableViewRow:selected windsock|Icon.warning, TableView:focus-within TableViewRow:selected windsock|Icon.error, TableView:focus-within TableViewRow:selected windsock|Icon.info">
+    <Setter Property="Foreground" Value="{DynamicResource UiOnSelectionBrush}" />
+  </Style>
+
+  <!-- Buttons of an icon's size in a row or a tab. They keep their space while they don't show, so nothing moves, and aren't
+       stops for the Tab key. "tabClose" draws its own cross and needs no content. -->
+  <Style Selector="Button.rowAction, Button.tabClose">
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Width" Value="20" />
+    <Setter Property="Height" Value="20" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource UiTextBrush}" />
+    <Setter Property="Opacity" Value="0" />
+    <Setter Property="IsHitTestVisible" Value="False" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}" CornerRadius="3">
+          <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                            Padding="{TemplateBinding Padding}" Foreground="{TemplateBinding Foreground}"
+                            HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="Button.tabClose">
+    <Setter Property="AutomationProperties.Name" Value="Close" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}" CornerRadius="3">
+          <windsock:Icon IconName="window-close" Foreground="{TemplateBinding Foreground}" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="TreeView.sidebar Button.rowAction[(windsock|SidebarRow.State)=PointerOver], TreeView.sidebar Button.rowAction[(windsock|SidebarRow.State)=Selected], TreeView.sidebar Button.rowAction[(windsock|SidebarRow.State)=SelectedFocused], TabStripItem:pointerover Button.tabClose, TabStripItem:selected Button.tabClose">
+    <Setter Property="Opacity" Value="1" />
+    <Setter Property="IsHitTestVisible" Value="True" />
+  </Style>
+  <Style Selector="TreeView.sidebar Button.rowAction[(windsock|SidebarRow.State)=SelectedFocused]">
+    <Setter Property="Foreground" Value="{DynamicResource UiOnSelectionBrush}" />
+  </Style>
+  <Style Selector="Button.rowAction:pointerover, Button.tabClose:pointerover">
+    <Setter Property="Background" Value="{DynamicResource UiAccentHoverBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource UiTextBrush}" />
+  </Style>
+  <Style Selector="Button.rowAction:pressed, Button.tabClose:pressed">
+    <Setter Property="Background" Value="{DynamicResource UiAccentBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource UiOnAccentBrush}" />
+  </Style>
+  <Style Selector="Button.rowAction:disabled, Button.tabClose:disabled">
+    <Setter Property="Foreground" Value="{DynamicResource UiDisabledTextBrush}" />
+  </Style>
+
+  <!-- A tree that fills a side of the window: no frame, and rows from edge to edge (BreezeSidebarRow). Text that doesn't fit
+       is cut short, so what is at the end of a row stays in sight. -->
+  <Style Selector="TreeView.sidebar">
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="0" />
+    <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+  </Style>
+  <Style Selector="TreeView.sidebar TreeViewItem">
+    <Setter Property="Theme" Value="{StaticResource BreezeSidebarRow}" />
+  </Style>
+  <Style Selector="TreeView.sidebar TreeViewItem TextBlock">
+    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="TreeView.sidebar:focus-within TreeViewItem:selected /template/ Border#PART_LayoutRoot">
+    <Setter Property="Background" Value="{DynamicResource UiSelectionBrush}" />
+    <Setter Property="TextElement.Foreground" Value="{DynamicResource UiOnSelectionBrush}" />
+    <Setter Property="windsock:SidebarRow.State" Value="SelectedFocused" />
+  </Style>
+  <!-- Every state again, over the rules for trees above, which go by the TreeViewItem and so reach the rows below too. -->
+  <Style Selector="TreeView.sidebar TextBlock.secondary, TreeView.sidebar TextBlock.hint">
+    <Setter Property="Foreground" Value="{DynamicResource UiSecondaryTextBrush}" />
+  </Style>
+  <Style Selector="TreeView.sidebar TextBlock.warning">
+    <Setter Property="Foreground" Value="{DynamicResource UiNeutralTextBrush}" />
+  </Style>
+  <Style Selector="TreeView.sidebar TextBlock.error">
+    <Setter Property="Foreground" Value="{DynamicResource UiNegativeTextBrush}" />
+  </Style>
+  <Style Selector="TreeView.sidebar :is(Control).secondary[(windsock|SidebarRow.State)=Selected], TreeView.sidebar TextBlock.hint[(windsock|SidebarRow.State)=Selected]">
+    <Setter Property="TextElement.Foreground" Value="{DynamicResource UiTextBrush}" />
+  </Style>
+  <Style Selector="TreeView.sidebar TextBlock.secondary[(windsock|SidebarRow.State)=SelectedFocused], TreeView.sidebar TextBlock.hint[(windsock|SidebarRow.State)=SelectedFocused], TreeView.sidebar TextBlock.warning[(windsock|SidebarRow.State)=SelectedFocused], TreeView.sidebar TextBlock.error[(windsock|SidebarRow.State)=SelectedFocused], TreeView.sidebar windsock|Icon.secondary[(windsock|SidebarRow.State)=SelectedFocused], TreeView.sidebar windsock|Icon.success[(windsock|SidebarRow.State)=SelectedFocused], TreeView.sidebar windsock|Icon.warning[(windsock|SidebarRow.State)=SelectedFocused], TreeView.sidebar windsock|Icon.error[(windsock|SidebarRow.State)=SelectedFocused], TreeView.sidebar windsock|Icon.info[(windsock|SidebarRow.State)=SelectedFocused]">
+    <Setter Property="TextElement.Foreground" Value="{DynamicResource UiOnSelectionBrush}" />
+  </Style>
+
+  <!-- Tabs for open documents, each with an icon, a title, a state and a "tabClose". The line below them is the strip's, and
+       the selected tab covers it to join the page. -->
+  <Style Selector="TabStrip.documents">
+    <Setter Property="Background" Value="{DynamicResource UiWindowBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource UiFrameBrush}" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+    <Setter Property="Padding" Value="4,3,4,0" />
+    <Setter Property="ItemsPanel">
+      <ItemsPanelTemplate>
+        <StackPanel Orientation="Horizontal" />
+      </ItemsPanelTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="TabStrip.documents > TabStripItem">
+    <Setter Property="MinHeight" Value="{DynamicResource UiDocumentTabHeight}" />
+    <Setter Property="MinWidth" Value="90" />
+    <Setter Property="MaxWidth" Value="230" />
+    <Setter Property="Padding" Value="8,0,4,0" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+  </Style>
+  <Style Selector="TabStrip.documents > TabStripItem:selected">
+    <Setter Property="MinHeight" Value="{DynamicResource UiSelectedDocumentTabHeight}" />
+    <Setter Property="Background" Value="{DynamicResource UiViewBrush}" />
+    <Setter Property="Margin" Value="0,0,1,-1" />
+    <Setter Property="Padding" Value="8,0,4,1" />
+  </Style>
+  <Style Selector="TabStrip.documents TabStripItem TextBlock">
+    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    <Setter Property="VerticalAlignment" Value="Center" />
   </Style>
 </Styles>

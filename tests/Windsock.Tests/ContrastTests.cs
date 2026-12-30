@@ -25,8 +25,12 @@ public class ContrastTests
                 nameof(UiPalette.MenuHighlight), nameof(UiPalette.AccentTint), nameof(UiPalette.AccentPressed),
                 nameof(UiPalette.NeutralTint), nameof(UiPalette.NegativeTint), nameof(UiPalette.PositiveTint)], Words),
         ([nameof(UiPalette.SecondaryText)], [nameof(UiPalette.Window), nameof(UiPalette.View), nameof(UiPalette.RowAlternate), nameof(UiPalette.Header)], Words),
-        ([nameof(UiPalette.Link), nameof(UiPalette.NeutralText), nameof(UiPalette.NegativeText)],
+        ([nameof(UiPalette.Link), nameof(UiPalette.AccentText), nameof(UiPalette.PositiveText), nameof(UiPalette.NeutralText), nameof(UiPalette.NegativeText)],
             [nameof(UiPalette.Window), nameof(UiPalette.View), nameof(UiPalette.Button)], Words),
+        // The state of a row or a tab, and the cross of one under the pointer.
+        ([nameof(UiPalette.AccentText), nameof(UiPalette.PositiveText), nameof(UiPalette.NeutralText), nameof(UiPalette.NegativeText)],
+            [nameof(UiPalette.AccentTint), nameof(UiPalette.AccentPressed), nameof(UiPalette.TabInactive), nameof(UiPalette.TabHover)], Marks),
+        ([nameof(UiPalette.Text)], [nameof(UiPalette.AccentHover)], Marks),
         ([nameof(UiPalette.OnSelection)], [nameof(UiPalette.Selection)], Words),
         ([nameof(UiPalette.OnNegative)], [nameof(UiPalette.Negative), nameof(UiPalette.NegativeStrong)], Words),
         ([nameof(UiPalette.DefaultButtonText)], [nameof(UiPalette.DefaultButton)], Words),

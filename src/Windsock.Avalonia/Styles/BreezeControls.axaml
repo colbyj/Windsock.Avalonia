@@ -1,5 +1,7 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:converters="using:Avalonia.Controls.Converters"
+                    xmlns:windsock="using:Windsock">
   <!--
     Desktop templates for the controls whose Fluent templates are touch-shaped beyond what resources can change:
     scroll bars (Fluent's are thin overlays that only appear on hover), tabs (Fluent's are text with an underline),
@@ -233,6 +235,7 @@
     <Setter Property="Padding" Value="14,0" />
     <Setter Property="MinHeight" Value="26" />
     <Setter Property="VerticalAlignment" Value="Bottom" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
     <Setter Property="Template">
       <ControlTemplate>
         <Border Name="PART_LayoutRoot"
@@ -245,7 +248,7 @@
                     Background="{DynamicResource UiTabMarkBrush}" IsVisible="False" />
             <ContentPresenter Name="PART_ContentPresenter"
                               Margin="{TemplateBinding Padding}"
-                              HorizontalAlignment="Center"
+                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                               VerticalAlignment="Center"
                               Content="{TemplateBinding Content}"
                               ContentTemplate="{TemplateBinding ContentTemplate}"
@@ -523,13 +526,82 @@
     </Style>
   </ControlTheme>
 
+  <StreamGeometry x:Key="BreezeChevronDown">M1939 486L2029 576L1024 1581L19 576L109 486L1024 1401L1939 486Z</StreamGeometry>
+
+  <!-- The rows of a tree that fills a side of the window (TreeView.sidebar in Breeze.axaml): highlighted from edge to edge,
+       with the header as wide as the row. Each row sets SidebarRow.State on itself for what is in its header. -->
+  <ControlTheme x:Key="BreezeSidebarArrow" TargetType="ToggleButton">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="Transparent">
+          <PathIcon Name="Arrow" Width="8" Height="8" Foreground="{TemplateBinding Foreground}"
+                    Data="{StaticResource BreezeChevronDown}" RenderTransform="rotate(-90deg)" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:checked /template/ PathIcon#Arrow">
+      <Setter Property="RenderTransform" Value="none" />
+    </Style>
+  </ControlTheme>
+  <ControlTheme x:Key="BreezeSidebarRow" TargetType="TreeViewItem">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource UiTextBrush}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Padding" Value="0,0,5,0" />
+    <Setter Property="MinHeight" Value="{DynamicResource UiSidebarRowHeight}" />
+    <!-- The row's own frame shows the focus. -->
+    <Setter Property="FocusAdorner" Value="{x:Null}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <StackPanel>
+          <Border Name="PART_LayoutRoot" Focusable="True" TemplatedControl.IsTemplateFocusTarget="True"
+                  Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}" MinHeight="{TemplateBinding MinHeight}"
+                  TextElement.Foreground="{TemplateBinding Foreground}">
+            <Grid Name="PART_Header" ColumnDefinitions="20,*">
+              <Grid.Margin>
+                <MultiBinding Converter="{x:Static converters:TreeViewItemIndentConverter.Instance}">
+                  <Binding Path="Level" RelativeSource="{RelativeSource TemplatedParent}" />
+                  <DynamicResource ResourceKey="UiSidebarIndent" />
+                </MultiBinding>
+              </Grid.Margin>
+              <ToggleButton Name="PART_ExpandCollapseChevron" Theme="{StaticResource BreezeSidebarArrow}" Focusable="False"
+                            Foreground="{Binding $parent[Border].(TextElement.Foreground)}"
+                            IsChecked="{TemplateBinding IsExpanded, Mode=TwoWay}" />
+              <ContentPresenter Name="PART_HeaderPresenter" Grid.Column="1" Focusable="False" Background="Transparent"
+                                Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                Padding="{TemplateBinding Padding}" VerticalContentAlignment="Center" />
+            </Grid>
+          </Border>
+          <ItemsPresenter Name="PART_ItemsPresenter" IsVisible="{TemplateBinding IsExpanded}" ItemsPanel="{TemplateBinding ItemsPanel}" />
+        </StackPanel>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^ /template/ Border#PART_LayoutRoot:pointerover">
+      <Setter Property="Background" Value="{DynamicResource UiAccentTintBrush}" />
+      <Setter Property="windsock:SidebarRow.State" Value="PointerOver" />
+    </Style>
+    <Style Selector="^:selected /template/ Border#PART_LayoutRoot">
+      <Setter Property="Background" Value="{DynamicResource UiAccentPressedBrush}" />
+      <Setter Property="windsock:SidebarRow.State" Value="Selected" />
+    </Style>
+    <Style Selector="^:focus-visible /template/ Border#PART_LayoutRoot">
+      <Setter Property="BorderBrush" Value="{DynamicResource UiFocusBrush}" />
+    </Style>
+    <Style Selector="^:disabled /template/ Border#PART_LayoutRoot">
+      <Setter Property="TextElement.Foreground" Value="{DynamicResource UiDisabledTextBrush}" />
+    </Style>
+    <Style Selector="^:empty /template/ ToggleButton#PART_ExpandCollapseChevron">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+  </ControlTheme>
+
   <!--
     Calendars: a small month grid in a framed view, the month above it with arrows to step (Fluent's is a 300 px
     touch grid of framed squares). Today is framed in the accent, the chosen day has the selection tint, other
     months' days are dimmed and days that can't be picked are greyed out.
   -->
-  <StreamGeometry x:Key="BreezeChevronDown">M1939 486L2029 576L1024 1581L19 576L109 486L1024 1401L1939 486Z</StreamGeometry>
-
   <!-- The header of a pane that folds (Expander.pane in Breeze.axaml): a strip with an arrow before its title. -->
   <ControlTheme x:Key="BreezePaneHeader" TargetType="ToggleButton">
     <Setter Property="Background" Value="{DynamicResource UiHeaderBrush}" />

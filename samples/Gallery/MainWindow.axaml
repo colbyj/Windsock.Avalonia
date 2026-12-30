@@ -160,6 +160,86 @@
             </windsock:PaneDock>
           </Border>
         </WrapPanel>
+        <WrapPanel Name="Sidebars">
+          <Border Classes="pane" Width="280">
+            <TreeView Classes="sidebar" Name="Sidebar">
+              <TreeViewItem IsExpanded="True">
+                <TreeViewItem.Header>
+                  <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="7">
+                    <windsock:Icon IconName="folder" />
+                    <TextBlock Grid.Column="1" Classes="strong" Text="Harbour survey" />
+                    <TextBlock Grid.Column="2" Classes="secondary" Text="main" />
+                    <Button Grid.Column="3" Classes="rowAction" ToolTip.Tip="New tab"><windsock:Icon IconName="tab-new" /></Button>
+                  </Grid>
+                </TreeViewItem.Header>
+                <TreeViewItem IsSelected="True" IsExpanded="True">
+                  <TreeViewItem.Header>
+                    <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto" ColumnSpacing="7">
+                      <windsock:Icon IconName="dialog-messages" />
+                      <TextBlock Grid.Column="1" Text="Soundings" />
+                      <TextBlock Grid.Column="2" Classes="secondary" Text="2 files" />
+                      <windsock:Icon Grid.Column="3" Classes="warning" IconName="state-attention" />
+                      <Button Grid.Column="4" Classes="rowAction" ToolTip.Tip="Close"><windsock:Icon IconName="window-close" /></Button>
+                    </Grid>
+                  </TreeViewItem.Header>
+                  <TreeViewItem>
+                    <TreeViewItem.Header>
+                      <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="7">
+                        <windsock:Icon IconName="text-x-generic" />
+                        <TextBlock Grid.Column="1" Text="A plan with a name too long for the row" />
+                        <TextBlock Grid.Column="2" Classes="secondary" Text="Changed" />
+                        <Button Grid.Column="3" Classes="rowAction" ToolTip.Tip="Close"><windsock:Icon IconName="window-close" /></Button>
+                      </Grid>
+                    </TreeViewItem.Header>
+                  </TreeViewItem>
+                </TreeViewItem>
+                <TreeViewItem>
+                  <TreeViewItem.Header>
+                    <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="7">
+                      <windsock:Icon IconName="utilities-terminal" />
+                      <TextBlock Grid.Column="1" Text="Terminal" />
+                      <windsock:Icon Grid.Column="2" Classes="info" IconName="state-working" />
+                      <Button Grid.Column="3" Classes="rowAction" ToolTip.Tip="Close"><windsock:Icon IconName="window-close" /></Button>
+                    </Grid>
+                  </TreeViewItem.Header>
+                </TreeViewItem>
+              </TreeViewItem>
+              <TreeViewItem Header="Dry dock"><TreeViewItem Header="Inspection" /></TreeViewItem>
+              <TreeViewItem Header="Unavailable" IsEnabled="False" />
+            </TreeView>
+          </Border>
+          <Border Classes="pane" Width="560" Height="110">
+            <DockPanel>
+              <TabStrip DockPanel.Dock="Top" Classes="documents" Name="Documents" SelectedIndex="0">
+                <TabStripItem>
+                  <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="6">
+                    <windsock:Icon IconName="dialog-messages" />
+                    <TextBlock Grid.Column="1" Text="Soundings" />
+                    <windsock:Icon Grid.Column="2" Classes="warning" IconName="state-attention" />
+                    <Button Grid.Column="3" Classes="tabClose" />
+                  </Grid>
+                </TabStripItem>
+                <TabStripItem>
+                  <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="6">
+                    <windsock:Icon IconName="utilities-terminal" />
+                    <TextBlock Grid.Column="1" Text="bash" />
+                    <Button Grid.Column="2" Classes="tabClose" />
+                  </Grid>
+                </TabStripItem>
+                <TabStripItem>
+                  <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="6">
+                    <windsock:Icon IconName="text-x-generic" />
+                    <TextBlock Grid.Column="1" Text="A document whose name is too long for its tab" />
+                    <windsock:Icon Grid.Column="2" Classes="success" IconName="state-done" />
+                    <Button Grid.Column="3" Classes="tabClose" />
+                  </Grid>
+                </TabStripItem>
+              </TabStrip>
+              <TextBlock Margin="8" Text="The page of the selected tab" />
+            </DockPanel>
+          </Border>
+        </WrapPanel>
+        <WrapPanel Name="Icons" />
       </StackPanel>
     </ScrollViewer>
   </DockPanel>

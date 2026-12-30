@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Headless;
 using Avalonia.Layout;
 using Avalonia.Media;
@@ -115,16 +116,18 @@ public class FontTests(Ui ui)
         var tool = new Button { Classes = { "tool" }, Content = "Tool" };
         var header = new Grid { Classes = { "gridHeader" }, Children = { new TextBlock { Text = "Name" } } };
         var calendar = new Calendar();
-        var window = new Window { Content = new StackPanel { Children = { menu, tool, header, calendar } } };
+        var tree = new TreeView { Classes = { "sidebar" }, Items = { new TreeViewItem { Header = new TextBlock { Text = "Row" } } } };
+        var tabs = new TabStrip { Classes = { "documents" }, Items = { new TabStripItem { Content = new TextBlock { Text = "Tab" } } } };
+        var window = new Window { Content = new StackPanel { Children = { menu, tool, header, calendar, tree, tabs } } };
         window.Show();
         window.CaptureRenderedFrame();
         if (size <= 16)
-            Assert.Equal((26, 26, 22), (menu.Bounds.Height, tool.Bounds.Height, header.Bounds.Height));
-        foreach (var control in new Control[] { menu, tool, header, calendar })
+            Assert.Equal((26, 26, 22, 26, 32), (menu.Bounds.Height, tool.Bounds.Height, header.Bounds.Height, tree.Bounds.Height, tabs.Bounds.Height));
+        foreach (var control in new Control[] { menu, tool, header, calendar, tree, tabs })
         {
             foreach (var text in control.GetVisualDescendants().OfType<TextBlock>())
             {
-                var parent = text.GetVisualAncestors().OfType<Control>().First(a => a.Bounds.Height > 0 && a is Button or Grid or MenuItem);
+                var parent = text.GetVisualAncestors().OfType<Control>().First(a => a.Bounds.Height > 0 && a is Button or Grid or MenuItem or TabStripItem);
                 Assert.True(text.TextLayout.Height <= parent.Bounds.Height, $"{text.Text} in {parent}: {text.TextLayout.Height} > {parent.Bounds.Height}");
             }
         }

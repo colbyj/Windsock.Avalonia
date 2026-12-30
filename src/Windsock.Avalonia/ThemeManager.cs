@@ -75,6 +75,7 @@ public static class ThemeManager
         Set(app, "UiAccentTintBrush", palette.AccentTint);
         Set(app, "UiAccentPressedBrush", palette.AccentPressed);
         Set(app, "UiAccentStrongBrush", palette.AccentStrong);
+        Set(app, "UiAccentTextBrush", palette.AccentText);
         Set(app, "UiLinkBrush", palette.Link);
         Set(app, "UiOnAccentBrush", palette.OnAccent);
         Set(app, "UiSelectionBrush", palette.Selection);
@@ -87,6 +88,7 @@ public static class ThemeManager
         Set(app, "UiNegativeTintBrush", palette.NegativeTint);
         Set(app, "UiPositiveTintBrush", palette.PositiveTint);
         Set(app, "UiPositiveBrush", palette.Positive);
+        Set(app, "UiPositiveTextBrush", palette.PositiveText);
         Set(app, "UiNeutralBrush", palette.Neutral);
         Set(app, "UiNeutralTextBrush", palette.NeutralText);
         Set(app, "UiToolTipBrush", palette.ToolTip);
@@ -262,7 +264,9 @@ public static class ThemeManager
     /// <summary>The heights in the resources that hold a line of text, as they are for ordinary font sizes.</summary>
     private static readonly (string Key, double Height)[] TextHeights =
     [
-        ("MenuBarHeight", 26), ("UiToolButtonHeight", 26), ("UiGridHeaderHeight", 22), ("UiPaneHeadHeight", 29), ("UiCalendarDayHeight", 24),
+        ("MenuBarHeight", 26), ("UiToolButtonHeight", 26), ("UiGridHeaderHeight", 22), ("UiPaneHeadHeight", 29),
+        ("UiSidebarRowHeight", 26), ("UiDocumentTabHeight", 28), ("UiSelectedDocumentTabHeight", 29),
+        ("UiCalendarDayHeight", 24),
         ("CheckBoxMinHeight", 22), ("RadioButtonMinHeight", 22),
         ("DatePickerFlyoutPresenterHighlightHeight", 26), ("DatePickerFlyoutPresenterItemHeight", 26),
         ("TimePickerFlyoutPresenterHighlightHeight", 26), ("TimePickerFlyoutPresenterItemHeight", 26),

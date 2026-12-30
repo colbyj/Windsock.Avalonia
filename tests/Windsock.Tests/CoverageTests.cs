@@ -70,6 +70,7 @@ public class CoverageTests(Ui ui)
         ContentPresenter p => [("background", p.Background), ("border", p.BorderThickness == default ? null : p.BorderBrush)],
         Panel p => [("background", p.Background)],
         TextBlock t => [("background", t.Background), ("text", t.Foreground)],
+        Icon i => [("icon", i.Foreground)],
         Shape s => [("fill", s.Fill), ("stroke", s.Stroke)],
         _ => [],
     };

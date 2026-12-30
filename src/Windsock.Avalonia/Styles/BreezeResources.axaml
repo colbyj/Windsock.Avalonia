@@ -50,6 +50,9 @@
   <SolidColorBrush x:Key="UiNeutralBrush" Color="#F67400" />
   <!-- The warning colour for text, darker where the one above is too pale to read. -->
   <SolidColorBrush x:Key="UiNeutralTextBrush" Color="#A14F10" />
+  <!-- The accent and the success colour for text and small marks, likewise. -->
+  <SolidColorBrush x:Key="UiAccentTextBrush" Color="#2A7AA5" />
+  <SolidColorBrush x:Key="UiPositiveTextBrush" Color="#257F4B" />
   <SolidColorBrush x:Key="UiToolTipBrush" Color="#F7F7F7" />
   <SolidColorBrush x:Key="UiScrollTrackBrush" Color="#E9EAEB" />
   <SolidColorBrush x:Key="UiScrollThumbBrush" Color="#B4B7BA" />
@@ -103,6 +106,9 @@
   <x:Double x:Key="UiToolButtonHeight">26</x:Double>
   <x:Double x:Key="UiGridHeaderHeight">22</x:Double>
   <x:Double x:Key="UiPaneHeadHeight">29</x:Double>
+  <x:Double x:Key="UiSidebarRowHeight">26</x:Double>
+  <x:Double x:Key="UiDocumentTabHeight">28</x:Double>
+  <x:Double x:Key="UiSelectedDocumentTabHeight">29</x:Double>
   <x:Double x:Key="UiFieldHeight">26</x:Double>
   <x:Double x:Key="UiCalendarDayHeight">24</x:Double>
   <GridLength x:Key="UiCalendarDayNameHeight">22</GridLength>
@@ -369,6 +375,8 @@
   <StaticResource x:Key="TreeViewItemBackgroundSelectedPressed" ResourceKey="UiAccentPressedBrush" />
   <StaticResource x:Key="TreeViewItemBackgroundSelectedDisabled" ResourceKey="UiSeparatorBrush" />
   <x:Double x:Key="TreeViewItemMinHeight">24</x:Double>
+  <!-- How far a sidebar's rows are indented below their parent: as wide as its arrow, so icons line up with it. -->
+  <x:Double x:Key="UiSidebarIndent">20</x:Double>
 
   <!-- Notifications -->
   <StaticResource x:Key="NotificationCardBackgroundBrush" ResourceKey="UiViewBrush" />
