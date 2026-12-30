@@ -75,6 +75,8 @@ public sealed record UiPalette
     public Color TabInactive => Mix(Window, Text, 0.14);
     /// <summary>One of those under the pointer.</summary>
     public Color TabHover => Mix(Window, Text, 0.07);
+    /// <summary>Every other row of a table.</summary>
+    public Color RowAlternate => Mix(View, Text, 0.035);
     /// <summary>A frame under the pointer.</summary>
     public Color AccentHover => Mix(View, Accent, 0.55);
     /// <summary>The background of a hovered item.</summary>

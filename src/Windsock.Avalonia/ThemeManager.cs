@@ -100,6 +100,7 @@ public static class ThemeManager
         Set(app, "UiHandleFrameBrush", palette.HandleFrame);
         Set(app, "UiTabInactiveBrush", palette.TabInactive);
         Set(app, "UiTabHoverBrush", palette.TabHover);
+        Set(app, "UiRowAlternateBrush", palette.RowAlternate);
 
         // Whatever the brushes above don't cover, and dark window title bars.
         var theme = app.Styles.OfType<WindsockTheme>().FirstOrDefault()

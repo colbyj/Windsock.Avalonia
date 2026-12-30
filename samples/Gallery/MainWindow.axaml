@@ -1,5 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Gallery"
         x:Class="Gallery.MainWindow"
         Title="Windsock gallery" Width="1100" Height="900">
   <Window.Styles>
@@ -84,6 +85,22 @@
           <TabControl Width="240" Height="110"><TabItem Header="First">Content</TabItem><TabItem Header="Second" /><TabItem Header="Off" IsEnabled="False" /></TabControl>
           <TabStrip SelectedIndex="0"><TabStripItem Content="Strip one" /><TabStripItem Content="Strip two" /></TabStrip>
           <Calendar />
+        </WrapPanel>
+        <WrapPanel Name="Tables">
+          <TableView Name="Table" Width="520" Height="160" SelectedIndex="1" x:DataType="local:Entry">
+            <TableView.Columns>
+              <TableViewColumn Header="Project" Width="*" Binding="{Binding Project}" />
+              <TableViewColumn Header="Task" Width="*" Binding="{Binding Task}" />
+              <TableViewColumn Header="Hours" Width="80">
+                <TableViewColumn.CellTemplate>
+                  <DataTemplate x:DataType="local:Entry"><TextBlock Classes="secondary" Text="{Binding Hours}" /></DataTemplate>
+                </TableViewColumn.CellTemplate>
+              </TableViewColumn>
+            </TableView.Columns>
+          </TableView>
+          <ListBox Classes="framed" Width="150" Height="110" SelectedIndex="0">
+            <ListBoxItem Content="Framed" /><ListBoxItem Content="List" /><ListBoxItem Content="With" /><ListBoxItem Content="Its" /><ListBoxItem Content="Scroll bar" /><ListBoxItem Content="Shown" />
+          </ListBox>
         </WrapPanel>
         <WrapPanel Name="Containers">
           <Expander Header="Expander" IsExpanded="True" Width="240">Content</Expander>

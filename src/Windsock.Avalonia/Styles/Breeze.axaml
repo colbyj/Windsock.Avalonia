@@ -10,7 +10,7 @@
 
   <!-- Scroll bars stay visible and take their own space beside the content, instead of appearing over it on hover.
        List boxes, text boxes and tree views hand their own (attached) setting to the scroll viewer inside them. -->
-  <Style Selector="ScrollViewer, ListBox, TextBox, TreeView">
+  <Style Selector="ScrollViewer, ListBox, TextBox, TreeView, TableView">
     <Setter Property="ScrollViewer.AllowAutoHide" Value="False" />
   </Style>
 
@@ -118,12 +118,16 @@
   <Style Selector="TreeView:focus-within TreeViewItem:selected /template/ ToggleButton#PART_ExpandCollapseChevron /template/ Path#ChevronPath">
     <Setter Property="Fill" Value="{DynamicResource UiOnSelectionBrush}" />
   </Style>
+  <Style Selector="TableView:focus-within TableViewRow:selected /template/ Border#Border">
+    <Setter Property="Background" Value="{DynamicResource UiSelectionBrush}" />
+    <Setter Property="TextElement.Foreground" Value="{DynamicResource UiOnSelectionBrush}" />
+  </Style>
   <!-- The text classes' own colours are hard to read on both. A tree's rows are inside their parent's, so the rows below a
        selected one get theirs back. -->
-  <Style Selector="ListBoxItem:selected TextBlock.secondary, ListBoxItem:selected TextBlock.hint, TreeViewItem:selected TextBlock.secondary, TreeViewItem:selected TextBlock.hint">
+  <Style Selector="ListBoxItem:selected TextBlock.secondary, ListBoxItem:selected TextBlock.hint, TableViewRow:selected TextBlock.secondary, TableViewRow:selected TextBlock.hint, TreeViewItem:selected TextBlock.secondary, TreeViewItem:selected TextBlock.hint">
     <Setter Property="Foreground" Value="{DynamicResource UiTextBrush}" />
   </Style>
-  <Style Selector="ListBox:focus-within > ListBoxItem:selected TextBlock.secondary, ListBox:focus-within > ListBoxItem:selected TextBlock.hint, ListBox:focus-within > ListBoxItem:selected TextBlock.warning, ListBox:focus-within > ListBoxItem:selected TextBlock.error, TreeView:focus-within TreeViewItem:selected TextBlock.secondary, TreeView:focus-within TreeViewItem:selected TextBlock.hint, TreeView:focus-within TreeViewItem:selected TextBlock.warning, TreeView:focus-within TreeViewItem:selected TextBlock.error">
+  <Style Selector="ListBox:focus-within > ListBoxItem:selected TextBlock.secondary, ListBox:focus-within > ListBoxItem:selected TextBlock.hint, ListBox:focus-within > ListBoxItem:selected TextBlock.warning, ListBox:focus-within > ListBoxItem:selected TextBlock.error, TableView:focus-within TableViewRow:selected TextBlock.secondary, TableView:focus-within TableViewRow:selected TextBlock.hint, TableView:focus-within TableViewRow:selected TextBlock.warning, TableView:focus-within TableViewRow:selected TextBlock.error, TreeView:focus-within TreeViewItem:selected TextBlock.secondary, TreeView:focus-within TreeViewItem:selected TextBlock.hint, TreeView:focus-within TreeViewItem:selected TextBlock.warning, TreeView:focus-within TreeViewItem:selected TextBlock.error">
     <Setter Property="Foreground" Value="{DynamicResource UiOnSelectionBrush}" />
   </Style>
   <Style Selector="TreeViewItem:selected TreeViewItem:not(:selected) TextBlock.secondary, TreeViewItem:selected TreeViewItem:not(:selected) TextBlock.hint">
@@ -305,6 +309,29 @@
     <Setter Property="Margin" Value="0,0,0,6" />
   </Style>
 
+  <!-- Lists and trees in a frame of their own. Without the class they have none, for ones that fill a framed area. -->
+  <Style Selector="ListBox.framed, TreeView.framed, TableView">
+    <Setter Property="BorderBrush" Value="{DynamicResource UiFrameBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+    <Setter Property="ClipToBounds" Value="True" />
+  </Style>
+
+  <!-- Tables: a header like a button's face over rows shaded in turn. The template sets the header's colour and padding,
+       which only a selector with a condition overrides; this one always holds. -->
+  <Style Selector="TableView[IsVisible=True] /template/ ScrollViewer#PART_ScrollViewer /template/ DockPanel#ContentPanel > Border">
+    <Setter Property="Background" Value="{DynamicResource ButtonBackground}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource UiFrameBrush}" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+    <Setter Property="Padding" Value="0,3,0,2" />
+  </Style>
+  <Style Selector="TableViewColumnHeader">
+    <Setter Property="FontWeight" Value="Normal" />
+  </Style>
+  <Style Selector="TableViewRow:nth-child(2n)">
+    <Setter Property="Background" Value="{DynamicResource UiRowAlternateBrush}" />
+  </Style>
+
   <!-- Grids (Day review's side panel, the Timesheet): a header row, then dense rows with a hairline between them. -->
   <Style Selector="Grid.gridHeader">
     <Setter Property="Background" Value="{DynamicResource UiHeaderBrush}" />
@@ -353,7 +380,7 @@
   </Style>
 
   <!-- Links and tool buttons in a selected row where the focus is: last, over their own colours. -->
-  <Style Selector="ListBox:focus-within > ListBoxItem:selected Button.link /template/ ContentPresenter#PART_ContentPresenter, ListBox:focus-within > ListBoxItem:selected :is(Button).tool /template/ ContentPresenter#PART_ContentPresenter">
+  <Style Selector="ListBox:focus-within > ListBoxItem:selected Button.link /template/ ContentPresenter#PART_ContentPresenter, ListBox:focus-within > ListBoxItem:selected :is(Button).tool /template/ ContentPresenter#PART_ContentPresenter, TableView:focus-within TableViewRow:selected Button.link /template/ ContentPresenter#PART_ContentPresenter, TableView:focus-within TableViewRow:selected :is(Button).tool /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="Foreground" Value="{DynamicResource UiOnSelectionBrush}" />
   </Style>
 </Styles>

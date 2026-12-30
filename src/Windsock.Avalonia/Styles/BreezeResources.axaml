@@ -56,6 +56,7 @@
   <SolidColorBrush x:Key="UiHandleFrameBrush" Color="#B2B3B5" />
   <SolidColorBrush x:Key="UiTabInactiveBrush" Color="#D2D4D5" />
   <SolidColorBrush x:Key="UiTabHoverBrush" Color="#E1E2E3" />
+  <SolidColorBrush x:Key="UiRowAlternateBrush" Color="#F7F7F8" />
   <SolidColorBrush x:Key="UiDefaultButtonFrameBrush" Color="#3DAEE9" />
   <SolidColorBrush x:Key="UiDefaultButtonTextBrush" Color="#232629" />
   <StaticResource x:Key="ScrollViewerScrollBarsSeparatorBackground" ResourceKey="UiScrollTrackBrush" />
@@ -395,6 +396,24 @@
   <StaticResource x:Key="SystemControlHighlightListAccentLowBrush" ResourceKey="UiAccentPressedBrush" />
   <StaticResource x:Key="SystemControlHighlightListAccentMediumBrush" ResourceKey="UiAccentPressedBrush" />
   <StaticResource x:Key="SystemControlHighlightListAccentHighBrush" ResourceKey="UiAccentPressedBrush" />
+
+  <!-- Tables: rows the height of a list's, with cells padded alike in them and in the header (Breeze.axaml). -->
+  <Thickness x:Key="TableViewRowPadding">0,2</Thickness>
+  <Thickness x:Key="TableViewCellPadding">8,0</Thickness>
+  <x:Double x:Key="TableViewColumnResizerWidth">9</x:Double>
+  <Thickness x:Key="TableViewColumnResizerMargin">0,0,-4,0</Thickness>
+  <StaticResource x:Key="TableViewColumnHeaderSeparatorBackground" ResourceKey="UiFrameBrush" />
+  <StaticResource x:Key="TableViewRowBackgroundPointerOver" ResourceKey="UiAccentTintBrush" />
+  <StaticResource x:Key="TableViewRowBackgroundPressed" ResourceKey="UiAccentPressedBrush" />
+  <StaticResource x:Key="TableViewRowBackgroundSelected" ResourceKey="UiAccentPressedBrush" />
+  <StaticResource x:Key="TableViewRowBackgroundSelectedPointerOver" ResourceKey="UiAccentPressedBrush" />
+  <StaticResource x:Key="TableViewRowBackgroundSelectedPressed" ResourceKey="UiAccentPressedBrush" />
+  <StaticResource x:Key="TableViewRowForegroundPointerOver" ResourceKey="UiTextBrush" />
+  <StaticResource x:Key="TableViewRowForegroundPressed" ResourceKey="UiTextBrush" />
+  <StaticResource x:Key="TableViewRowForegroundSelected" ResourceKey="UiTextBrush" />
+  <StaticResource x:Key="TableViewRowForegroundSelectedPointerOver" ResourceKey="UiTextBrush" />
+  <StaticResource x:Key="TableViewRowForegroundSelectedPressed" ResourceKey="UiTextBrush" />
+  <StaticResource x:Key="TableViewRowForegroundDisabled" ResourceKey="UiDisabledTextBrush" />
 
   <!-- Keyboard focus: Breeze's blue outline -->
   <StaticResource x:Key="SystemControlFocusVisualPrimaryBrush" ResourceKey="UiFocusBrush" />

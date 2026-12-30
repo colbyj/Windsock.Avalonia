@@ -136,6 +136,34 @@ public class ThemeTests(Ui ui)
         Assert.Equal(Palettes["GTK light"].AccentPressed, Palettes["GTK light"].Selection);
     }
 
+    [Theory]
+    [MemberData(nameof(Looks))]
+    public async Task Tables_are_compact_and_follow_the_palette(string look) => await ui.Run(() =>
+    {
+        var palette = Palettes[look];
+        ThemeManager.Apply(palette);
+        var table = new TableView
+        {
+            Columns = { new TableViewColumn { Header = "Name", Width = new GridLength(100) } },
+            ItemsSource = new[] { "One", "Two", "Three" }, SelectedIndex = 2,
+        };
+        var window = new Window { Content = table };
+        window.Show();
+        window.CaptureRenderedFrame();
+        TableViewRow Row(int i) => Assert.IsType<TableViewRow>(table.ContainerFromIndex(i));
+        Color Back(int i) => ColorOf(Row(i).GetVisualDescendants().OfType<Border>().First().Background);
+        Assert.InRange(Row(0).Bounds.Height, 21, 22);
+        var header = table.GetVisualDescendants().OfType<TableViewColumnHeadersPresenter>().Single().FindAncestorOfType<Border>()!;
+        Assert.InRange(header.Bounds.Height, 23, 25);
+        Assert.Equal(palette.Button, ColorOf(header.Background));
+        Assert.Equal(palette.RowAlternate, Back(1));
+        Assert.Equal(palette.AccentPressed, Back(2));
+        Assert.True(Row(2).Focus());
+        window.CaptureRenderedFrame();
+        Assert.Equal(palette.Selection, Back(2));
+        window.Close();
+    });
+
     [Fact]
     public async Task Only_the_selected_row_of_a_tree_changes_its_text() => await ui.Run(() =>
     {
