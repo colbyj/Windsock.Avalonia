@@ -10,11 +10,17 @@ A windsock swings round to whichever way the breeze is blowing. This one does it
 the style of KDE's *Breeze*, and they take on the colours, accent and font of whatever desktop they find themselves on.
 When the user changes their colour scheme or switches to dark, the app turns with it while it runs.
 
-| | Light | Dark |
-|---|---|---|
-| **KDE** | ![KDE, light](https://raw.githubusercontent.com/colbyj/Windsock.Avalonia/main/docs/kde-light.png) | ![KDE, dark](https://raw.githubusercontent.com/colbyj/Windsock.Avalonia/main/docs/kde-dark.png) |
-| **Windows** | ![Windows, light](https://raw.githubusercontent.com/colbyj/Windsock.Avalonia/main/docs/windows-light.png) | ![Windows, dark](https://raw.githubusercontent.com/colbyj/Windsock.Avalonia/main/docs/windows-dark.png) |
-| **GNOME** | ![GNOME, light](https://raw.githubusercontent.com/colbyj/Windsock.Avalonia/main/docs/gnome-light.png) | ![GNOME, dark](https://raw.githubusercontent.com/colbyj/Windsock.Avalonia/main/docs/gnome-dark.png) |
+**KDE**
+
+![KDE, light and dark](https://raw.githubusercontent.com/colbyj/Windsock.Avalonia/main/docs/kde.png)
+
+**Windows**
+
+![Windows, light and dark](https://raw.githubusercontent.com/colbyj/Windsock.Avalonia/main/docs/windows.png)
+
+**GNOME**
+
+![GNOME, light and dark](https://raw.githubusercontent.com/colbyj/Windsock.Avalonia/main/docs/gnome.png)
 
 *The same window in each look, drawn with one font. In use, each has its desktop's own.*
 

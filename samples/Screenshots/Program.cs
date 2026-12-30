@@ -6,7 +6,7 @@ using Windsock;
 
 namespace Screenshots;
 
-/// <summary>Draws the README's screenshots, one window in every look: dotnet run --project samples/Screenshots -- docs</summary>
+/// <summary>Draws the README's screenshots, one window in every look, light and dark: dotnet run --project samples/Screenshots -- docs</summary>
 public sealed class App : Application
 {
     public static void Main(string[] args)
@@ -15,19 +15,41 @@ public sealed class App : Application
         AppBuilder.Configure<App>().UseSkia().UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false }).SetupWithoutStarting();
         var window = new SampleWindow();
         window.Show();
-        window.SetRenderScaling(1.5);
-        foreach (var (name, palette) in new[]
-                 {
-                     ("kde-light", UiPalette.Breeze(false)), ("kde-dark", UiPalette.Breeze(true)),
-                     ("windows-light", UiPalette.Windows11(false, Color.Parse("#0067C0"))), ("windows-dark", UiPalette.Windows11(true, Color.Parse("#4CC2FF"))),
-                     ("gnome-light", UiPalette.Adwaita(false)), ("gnome-dark", UiPalette.Adwaita(true)),
-                 })
+        window.SetRenderScaling(Scale);
+        Save("kde", UiPalette.Breeze(false), UiPalette.Breeze(true));
+        Save("windows", UiPalette.Windows11(false, Color.Parse("#0067C0")), UiPalette.Windows11(true, Color.Parse("#4CC2FF")));
+        Save("gnome", UiPalette.Adwaita(false), UiPalette.Adwaita(true));
+
+        void Save(string name, UiPalette light, UiPalette dark)
+        {
+            using var picture = Split(Draw(light), Draw(dark));
+            picture.Save(Path.Combine(folder, name + ".png"), new PngBitmapEncoderOptions());
+        }
+
+        Bitmap Draw(UiPalette palette)
         {
             ThemeManager.Apply(palette);
             window.CaptureRenderedFrame();
-            using var frame = window.CaptureRenderedFrame()!;
-            frame.Save(Path.Combine(folder, name + ".png"), new PngBitmapEncoderOptions());
+            return window.CaptureRenderedFrame()!;
         }
+    }
+
+    /// <summary>Twice the size it is shown at, so it stays sharp on scaled displays.</summary>
+    private const double Scale = 2;
+
+    /// <summary>One picture of both, the light one left of a slanted line and the dark one right of it.</summary>
+    private static RenderTargetBitmap Split(Bitmap light, Bitmap dark)
+    {
+        var (width, height) = (light.PixelSize.Width, light.PixelSize.Height);
+        var (top, bottom) = (new Point(width * 0.62, 0), new Point(width * 0.42, height));
+        var all = new Rect(0, 0, width, height);
+        var picture = new RenderTargetBitmap(light.PixelSize);
+        using var context = picture.CreateDrawingContext();
+        context.DrawImage(light, all, all);
+        using (context.PushGeometryClip(new PolylineGeometry([top, new Point(width, 0), new Point(width, height), bottom], true)))
+            context.DrawImage(dark, all, all);
+        context.DrawLine(new Pen(Brushes.Gray, Scale), top, bottom);
+        return picture;
     }
 
     public override void Initialize()
