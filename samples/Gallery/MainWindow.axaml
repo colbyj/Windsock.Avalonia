@@ -55,6 +55,8 @@
           <TextBox Width="130" Text="Text" />
           <TextBox Width="130" PlaceholderText="Placeholder" />
           <TextBox Width="130" Text="Disabled" IsEnabled="False" />
+          <TextBox Width="130" Height="44" Text="Tall" />
+          <TextBox Width="130" Height="44" Text="Several lines" AcceptsReturn="True" />
           <MaskedTextBox Width="130" Mask="000-000" />
           <AutoCompleteBox Width="130" PlaceholderText="Autocomplete" />
           <NumericUpDown Width="110" Value="5" />
@@ -90,6 +92,9 @@
           <Border Classes="group" Width="200"><StackPanel><TextBlock Classes="groupHeader" Text="Group" /><TextBlock Classes="hint" Text="A hint" /></StackPanel></Border>
           <Grid ColumnDefinitions="60,6,60" Height="40"><GridSplitter Grid.Column="1" /></Grid>
           <SelectableTextBlock Text="Selectable text" SelectionStart="0" SelectionEnd="10" />
+          <TextBlock Classes="warning" Text="A warning" />
+          <TextBlock Classes="error" Text="An error" />
+          <Border Classes="countBadge"><TextBlock Text="3" /></Border>
           <Label Content="Label" />
           <Separator Width="100" />
           <NotificationCard Width="260" NotificationType="Information" Content="A notification" />

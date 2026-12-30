@@ -34,6 +34,8 @@
   <SolidColorBrush x:Key="UiNegativeBrush" Color="#DA4453" />
   <SolidColorBrush x:Key="UiPositiveBrush" Color="#27AE60" />
   <SolidColorBrush x:Key="UiNeutralBrush" Color="#F67400" />
+  <!-- The warning colour for text, darker where the one above is too pale to read. -->
+  <SolidColorBrush x:Key="UiNeutralTextBrush" Color="#A14F10" />
   <SolidColorBrush x:Key="UiToolTipBrush" Color="#F7F7F7" />
   <SolidColorBrush x:Key="UiScrollTrackBrush" Color="#E9EAEB" />
   <SolidColorBrush x:Key="UiScrollThumbBrush" Color="#B4B7BA" />
@@ -357,11 +359,11 @@
   <StaticResource x:Key="ToolTipForeground" ResourceKey="UiTextBrush" />
   <StaticResource x:Key="ToolTipBorderBrush" ResourceKey="UiFrameBrush" />
 
-  <!-- Lists: rows highlighted in the light accent tint, as in Breeze views -->
+  <!-- Lists: hovered rows in the light accent tint, selected ones stronger, as in trees -->
   <Thickness x:Key="ListBoxItemPadding">6,2</Thickness>
   <StaticResource x:Key="SystemControlHighlightListLowBrush" ResourceKey="UiAccentTintBrush" />
   <StaticResource x:Key="SystemControlHighlightListMediumBrush" ResourceKey="UiAccentPressedBrush" />
-  <StaticResource x:Key="SystemControlHighlightListAccentLowBrush" ResourceKey="UiAccentTintBrush" />
+  <StaticResource x:Key="SystemControlHighlightListAccentLowBrush" ResourceKey="UiAccentPressedBrush" />
   <StaticResource x:Key="SystemControlHighlightListAccentMediumBrush" ResourceKey="UiAccentPressedBrush" />
   <StaticResource x:Key="SystemControlHighlightListAccentHighBrush" ResourceKey="UiAccentPressedBrush" />
 

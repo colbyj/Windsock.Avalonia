@@ -55,7 +55,15 @@
     <Setter Property="Foreground" Value="{DynamicResource UiSecondaryTextBrush}" />
     <Setter Property="TextWrapping" Value="Wrap" />
   </Style>
+  <!-- Too faint on a selected row's colour. -->
+  <Style Selector="ListBoxItem:selected TextBlock.secondary, ListBoxItem:selected TextBlock.hint">
+    <Setter Property="Foreground" Value="{DynamicResource UiTextBrush}" />
+  </Style>
   <Style Selector="TextBlock.warning">
+    <Setter Property="Foreground" Value="{DynamicResource UiNeutralTextBrush}" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <Style Selector="TextBlock.error">
     <Setter Property="Foreground" Value="{DynamicResource UiNegativeBrush}" />
     <Setter Property="TextWrapping" Value="Wrap" />
   </Style>
@@ -67,6 +75,23 @@
     <Setter Property="HorizontalAlignment" Value="Right" />
     <Setter Property="VerticalAlignment" Value="Center" />
     <Setter Property="Margin" Value="0,0,10,0" />
+  </Style>
+
+  <!-- Selected text keeps its colour, which the full accent would make hard to read. Set here because the resource
+       (TextControlSelectionHighlightColor) also colours the touch selection handles. -->
+  <Style Selector="TextBox">
+    <Setter Property="SelectionBrush" Value="{DynamicResource UiAccentPressedBrush}" />
+  </Style>
+  <Style Selector="SelectableTextBlock">
+    <Setter Property="SelectionBrush" Value="{DynamicResource UiAccentPressedBrush}" />
+  </Style>
+
+  <!-- One line of text sits in the middle of a taller box; several start at the top. -->
+  <Style Selector="TextBox">
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="TextBox[AcceptsReturn=True]">
+    <Setter Property="VerticalContentAlignment" Value="Stretch" />
   </Style>
 
   <!-- Push buttons: Breeze keeps them at their text width with comfortable padding. -->
@@ -240,7 +265,7 @@
     <Setter Property="Padding" Value="4,0" />
   </Style>
   <Style Selector="Border.countBadge > TextBlock">
-    <Setter Property="Foreground" Value="White" />
+    <Setter Property="Foreground" Value="{DynamicResource UiOnAccentBrush}" />
     <Setter Property="FontSize" Value="10" />
     <Setter Property="HorizontalAlignment" Value="Center" />
   </Style>

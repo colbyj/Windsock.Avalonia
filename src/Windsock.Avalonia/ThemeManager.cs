@@ -74,6 +74,7 @@ public static class ThemeManager
         Set(app, "UiNegativeBrush", palette.Negative);
         Set(app, "UiPositiveBrush", palette.Positive);
         Set(app, "UiNeutralBrush", palette.Neutral);
+        Set(app, "UiNeutralTextBrush", palette.NeutralText);
         Set(app, "UiToolTipBrush", palette.ToolTip);
         Set(app, "UiScrollTrackBrush", palette.ScrollTrack);
         Set(app, "UiScrollThumbBrush", palette.ScrollThumb);

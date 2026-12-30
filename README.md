@@ -34,7 +34,7 @@ Don't call `WithInterFont()`; the theme uses the system's font.
 - **Colours:** use the `Ui...Brush` resources in `Styles/BreezeResources.axaml`, such as
   `{DynamicResource UiSeparatorBrush}`, not fixed colours.
 - **Style classes:** `Styles/Breeze.axaml` has classes such as `Button.tool`, `Border.toolBar`, `Border.group`,
-  `TextBlock.secondary` and `TextBlock.hint`. `Button.accent` is the default button.
+  `TextBlock.secondary`, `TextBlock.hint`, `TextBlock.warning` and `TextBlock.error`. `Button.accent` is the default button.
 - **A theme setting:** `ThemeManager.Use(ThemeStyle, ThemeMode)`.
 - **Brushes of your own:** recolour them from `ThemeManager.Current` on `ThemeManager.Changed`. Controls that draw
   with them can derive from `ThemedControl`.

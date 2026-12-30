@@ -56,6 +56,20 @@ public sealed record UiPalette
     public Color AccentPressed => Mix(View, Accent, IsDark ? 0.4 : 0.3);
     /// <summary>An accent fill or frame under the pointer.</summary>
     public Color AccentStrong => IsDark ? Mix(Accent, Colors.White, 0.2) : Mix(Accent, Colors.Black, 0.15);
+    /// <summary>Warning text: <see cref="Neutral"/>, moved towards the text colour as far as reading it takes.</summary>
+    public Color NeutralText
+    {
+        get
+        {
+            for (var amount = 0.0; amount < 1; amount += 0.05)
+            {
+                var color = Mix(Neutral, Text, amount);
+                if (Contrast(color, View) >= 4.5 && Contrast(color, Window) >= 4.5)
+                    return color;
+            }
+            return Text;
+        }
+    }
 
     /// <summary>
     /// Windows 11's own colours (its Fluent design tokens, with frames a little stronger so controls stay visible).
@@ -117,7 +131,7 @@ public sealed record UiPalette
             Separator = Mix(window, text, 0.12),
             GroupFrame = Mix(window, text, 0.2),
             Accent = k.Accent,
-            OnAccent = k.SelectionText ?? Colors.White,
+            OnAccent = OnKdeAccent(k),
             Negative = k.Negative ?? Rgb(0xDA4453),
             Positive = k.Positive ?? Rgb(0x27AE60),
             Neutral = k.Neutral ?? Rgb(0xF67400),
@@ -134,6 +148,17 @@ public sealed record UiPalette
             ScrollTrack = Mix(window, text, 0.05),
             ScrollThumb = Mix(window, text, 0.3),
         };
+    }
+
+    /// <summary>
+    /// The scheme's selection text is chosen for its selection background. A custom accent can be another shade
+    /// (Plasma lightens it for selections), so on one, black or white, whichever stands out more.
+    /// </summary>
+    private static Color OnKdeAccent(KdeColors k)
+    {
+        if (k.SelectionBackground is { } selection && selection != k.Accent)
+            return Contrast(Colors.White, k.Accent) >= Contrast(Colors.Black, k.Accent) ? Colors.White : Colors.Black;
+        return k.SelectionText ?? Colors.White;
     }
 
     /// <summary>Plasma 6's Breeze Light or Breeze Dark, optionally with another accent.</summary>
@@ -198,6 +223,19 @@ public sealed record UiPalette
 
     private static double Luma(Color c) => (0.2126 * c.R + 0.7152 * c.G + 0.0722 * c.B) / 255;
 
+    /// <summary>The WCAG contrast ratio, from 1 to 21.</summary>
+    private static double Contrast(Color a, Color b)
+    {
+        var (x, y) = (Luminance(a), Luminance(b));
+        return (Math.Max(x, y) + 0.05) / (Math.Min(x, y) + 0.05);
+
+        static double Luminance(Color c) => 0.2126 * Linear(c.R) + 0.7152 * Linear(c.G) + 0.0722 * Linear(c.B);
+        static double Linear(byte channel)
+        {
+            var v = channel / 255.0;
+            return v <= 0.04045 ? v / 12.92 : Math.Pow((v + 0.055) / 1.055, 2.4);
+        }
+    }
 
     private static Color Rgb(uint rgb) => Color.FromUInt32(0xFF000000 | rgb);
 }

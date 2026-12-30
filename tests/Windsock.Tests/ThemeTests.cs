@@ -1,9 +1,11 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
 using Avalonia.Headless;
 using Avalonia.Media;
 using Avalonia.Styling;
+using Avalonia.VisualTree;
 
 namespace Windsock.Tests;
 
@@ -45,6 +47,116 @@ public class ThemeTests
 
     [Fact]
     public void A_file_without_a_scheme_gives_none() => Assert.Null(KdeColors.Parse("[General]\nAccentColor=1,2,3\n"));
+
+    [Theory]
+    [InlineData("0,128,128", "76,166,166", "#FFFFFF")] // Plasma's lighter selection has black text
+    [InlineData("250,220,60", "120,100,20", "#000000")]
+    [InlineData("76,166,166", "76,166,166", "#010203")] // the scheme's own pairing is kept
+    public void Marks_stand_out_on_a_custom_accent(string accent, string selection, string expected)
+    {
+        var colors = KdeColors.Parse($"""
+            [Colors:Window]
+            BackgroundNormal=239,240,241
+            ForegroundNormal=35,38,41
+            [Colors:Selection]
+            BackgroundNormal={selection}
+            ForegroundNormal={(expected == "#010203" ? "1,2,3" : expected == "#FFFFFF" ? "0,0,0" : "255,255,255")}
+            [General]
+            AccentColor={accent}
+            """);
+        Assert.Equal(Color.Parse(expected), UiPalette.FromKde(colors!).OnAccent);
+    }
+
+    public static TheoryData<string> Looks => [.. Palettes.Keys];
+
+    private static readonly Dictionary<string, UiPalette> Palettes = new()
+    {
+        ["Windows light"] = UiPalette.Windows11(false, Color.Parse("#0067C0")),
+        ["Windows dark"] = UiPalette.Windows11(true, Color.Parse("#4CC2FF")),
+        ["Breeze light"] = UiPalette.Breeze(false),
+        ["Breeze dark"] = UiPalette.Breeze(true),
+        ["GTK light"] = UiPalette.Adwaita(false),
+        ["GTK dark"] = UiPalette.Adwaita(true),
+    };
+
+    [Theory]
+    [MemberData(nameof(Looks))]
+    public async Task Text_is_readable(string look)
+    {
+        var palette = Palettes[look];
+        using var ui = HeadlessUnitTestSession.StartNew(typeof(TestApp));
+        await ui.Dispatch(() =>
+        {
+            var box = new TextBox { Text = "Text" };
+            var selectable = new SelectableTextBlock { Text = "Text" };
+            var warning = new TextBlock { Classes = { "warning" }, Text = "Warning" };
+            var error = new TextBlock { Classes = { "error" }, Text = "Error" };
+            var count = new TextBlock { Text = "3" };
+            var secondary = new TextBlock { Classes = { "secondary" }, Text = "Selected" };
+            var selected = new ListBoxItem { Content = secondary, IsSelected = true };
+            var hovered = new ListBoxItem { Content = "Hovered" };
+            var window = new Window
+            {
+                Content = new StackPanel
+                {
+                    Children = { box, selectable, warning, error, new Border { Classes = { "countBadge" }, Child = count }, new ListBox { Items = { selected, hovered } } },
+                },
+            };
+            window.Show();
+            ThemeManager.Apply(palette);
+            ((IPseudoClasses)hovered.Classes).Set(":pointerover", true);
+            window.CaptureRenderedFrame();
+
+            Assert.True(Contrast(ColorOf(box.SelectionForegroundBrush ?? box.Foreground), ColorOf(box.SelectionBrush)) >= 4.5);
+            Assert.Equal(palette.AccentPressed, ColorOf(box.SelectionBrush));
+            Assert.Equal(palette.AccentPressed, ColorOf(selectable.SelectionBrush));
+            Assert.True(Contrast(ColorOf(warning.Foreground), palette.View) >= 4.5);
+            Assert.True(Contrast(ColorOf(warning.Foreground), palette.Window) >= 4.5);
+            Assert.Equal(palette.Negative, ColorOf(error.Foreground));
+            Assert.Equal(palette.OnAccent, ColorOf(count.Foreground));
+            Assert.Equal(palette.AccentPressed, RowColor(selected));
+            Assert.Equal(palette.AccentTint, RowColor(hovered));
+            Assert.True(Contrast(ColorOf(secondary.Foreground), RowColor(selected)) >= 4.5);
+            window.Close();
+        }, CancellationToken.None);
+    }
+
+    [Fact]
+    public async Task One_line_of_text_is_centred_and_several_start_at_the_top()
+    {
+        using var ui = HeadlessUnitTestSession.StartNew(typeof(TestApp));
+        await ui.Dispatch(() =>
+        {
+            var one = new TextBox { Text = "Text", Height = 80 };
+            var several = new TextBox { Text = "Text", Height = 80, AcceptsReturn = true };
+            var window = new Window { Content = new StackPanel { Children = { one, several } } };
+            window.Show();
+            window.CaptureRenderedFrame();
+            Assert.InRange(TextMiddle(one), 37, 43);
+            Assert.InRange(TextMiddle(several), 0, 25);
+            window.Close();
+        }, CancellationToken.None);
+
+        static double TextMiddle(TextBox box)
+        {
+            var presenter = box.GetVisualDescendants().OfType<TextPresenter>().Single();
+            return presenter.TranslatePoint(default, box)!.Value.Y + presenter.TextLayout.Height / 2;
+        }
+    }
+
+    private static Color ColorOf(IBrush? brush) => Assert.IsAssignableFrom<ISolidColorBrush>(brush).Color;
+
+    private static Color RowColor(ListBoxItem row) => ColorOf(row.GetVisualDescendants().OfType<ContentPresenter>().First().Background);
+
+    /// <summary>The WCAG contrast ratio: 4.5 is enough for ordinary text.</summary>
+    private static double Contrast(Color a, Color b)
+    {
+        var (x, y) = (Luminance(a), Luminance(b));
+        return (Math.Max(x, y) + 0.05) / (Math.Min(x, y) + 0.05);
+
+        static double Luminance(Color c) => 0.2126 * Linear(c.R) + 0.7152 * Linear(c.G) + 0.0722 * Linear(c.B);
+        static double Linear(byte channel) => channel <= 10 ? channel / 255.0 / 12.92 : Math.Pow((channel / 255.0 + 0.055) / 1.055, 2.4);
+    }
 
     [Fact]
     public async Task Every_look_recolours_the_controls()

@@ -15,6 +15,7 @@ public sealed record KdeColors
     public Color? ViewBackground { get; init; }
     public Color? ButtonBackground { get; init; }
     public Color? TooltipBackground { get; init; }
+    public Color? SelectionBackground { get; init; }
     public Color? SelectionText { get; init; }
     public Color? Negative { get; init; }
     public Color? Positive { get; init; }
@@ -33,6 +34,7 @@ public sealed record KdeColors
         ViewBackground = Color.FromRgb(255, 255, 255),
         ButtonBackground = Color.FromRgb(252, 252, 252),
         TooltipBackground = Color.FromRgb(247, 247, 247),
+        SelectionBackground = BreezeBlue,
         SelectionText = Colors.White,
         Negative = Color.FromRgb(218, 68, 83),
         Accent = BreezeBlue,
@@ -48,6 +50,7 @@ public sealed record KdeColors
         ViewBackground = Color.FromRgb(20, 22, 24),
         ButtonBackground = Color.FromRgb(41, 44, 48),
         TooltipBackground = Color.FromRgb(41, 44, 48),
+        SelectionBackground = BreezeBlue,
         SelectionText = Colors.White,
         Negative = Color.FromRgb(218, 68, 83),
         Accent = BreezeBlue,
@@ -101,6 +104,7 @@ public sealed record KdeColors
             ViewBackground = Get("Colors:View", "BackgroundNormal"),
             ButtonBackground = Get("Colors:Button", "BackgroundNormal"),
             TooltipBackground = Get("Colors:Tooltip", "BackgroundNormal"),
+            SelectionBackground = Get("Colors:Selection", "BackgroundNormal"),
             SelectionText = Get("Colors:Selection", "ForegroundNormal"),
             Negative = Get("Colors:View", "ForegroundNegative"),
             Positive = Get("Colors:View", "ForegroundPositive"),
