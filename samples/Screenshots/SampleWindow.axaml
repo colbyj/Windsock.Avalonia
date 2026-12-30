@@ -1,0 +1,79 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:windsock="using:Windsock"
+        xmlns:local="using:Screenshots"
+        x:Class="Screenshots.SampleWindow"
+        Title="Harbour log" Width="720" Height="480">
+  <DockPanel>
+    <Menu DockPanel.Dock="Top">
+      <MenuItem Header="File" /><MenuItem Header="Edit" /><MenuItem Header="View" /><MenuItem Header="Help" />
+    </Menu>
+    <Border DockPanel.Dock="Top" Classes="toolBar">
+      <DockPanel>
+        <TextBox DockPanel.Dock="Right" Width="150" PlaceholderText="Search" />
+        <WrapPanel>
+          <Button Classes="tool" Content="New" />
+          <Button Classes="tool" Content="Print" />
+          <Border Classes="separator" />
+          <RadioButton Classes="tool" Content="List" IsChecked="True" />
+          <RadioButton Classes="tool" Content="Chart" />
+        </WrapPanel>
+      </DockPanel>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Classes="statusBar" Padding="8,3">
+      <DockPanel>
+        <ProgressBar DockPanel.Dock="Right" Width="110" Value="60" VerticalAlignment="Center" />
+        <TextBlock Classes="secondary" Text="5 jobs, 1 selected" VerticalAlignment="Center" />
+      </DockPanel>
+    </Border>
+    <Grid ColumnDefinitions="165,10,*" Margin="10">
+      <TreeView>
+        <TreeViewItem Header="Harbour" IsExpanded="True">
+          <TreeViewItem Header="This month" IsSelected="True" />
+          <TreeViewItem Header="Next month" />
+          <TreeViewItem Header="Finished" />
+        </TreeViewItem>
+        <TreeViewItem Header="Coast" IsExpanded="True">
+          <TreeViewItem Header="Beacons" />
+          <TreeViewItem Header="Tide gauges" />
+        </TreeViewItem>
+      </TreeView>
+      <Border Grid.Column="2" Classes="pane">
+        <windsock:PaneDock PaneSize="184" PaneHeader="Old lighthouse">
+          <windsock:PaneDock.Pane>
+            <DockPanel Margin="10">
+              <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+                <Button Classes="danger" Content="Delete" />
+                <Button Content="Revert" />
+                <Button Classes="accent" Content="Save" />
+              </StackPanel>
+              <Grid ColumnDefinitions="Auto,*,Auto,*" RowDefinitions="Auto,Auto,Auto" RowSpacing="8">
+                <TextBlock Classes="label" Text="Work" />
+                <TextBox Grid.Column="1" Text="Lamp service" />
+                <TextBlock Grid.Column="2" Classes="label" Text="By" Margin="16,0,10,0" />
+                <ComboBox Grid.Column="3" SelectedIndex="0" HorizontalAlignment="Stretch"><ComboBoxItem Content="Tobias" /><ComboBoxItem Content="Mara" /></ComboBox>
+                <TextBlock Grid.Row="1" Classes="label" Text="Hours" />
+                <NumericUpDown Grid.Row="1" Grid.Column="1" Value="4" />
+                <TextBlock Grid.Row="1" Grid.Column="2" Classes="label" Text="State" Margin="16,0,10,0" />
+                <StackPanel Grid.Row="1" Grid.Column="3" Orientation="Horizontal" Spacing="6">
+                  <Border Classes="badge success"><TextBlock Text="Booked" /></Border>
+                  <Border Classes="badge warning"><TextBlock Text="Parts due" /></Border>
+                </StackPanel>
+                <CheckBox Grid.Row="2" Grid.Column="1" Content="Needs a boat" IsChecked="True" />
+                <CheckBox Grid.Row="2" Grid.Column="3" Content="Low tide only" />
+              </Grid>
+            </DockPanel>
+          </windsock:PaneDock.Pane>
+          <TableView Name="Table" BorderThickness="0" x:DataType="local:Survey">
+            <TableView.Columns>
+              <TableViewColumn Header="Place" Width="*" Binding="{Binding Place}" />
+              <TableViewColumn Header="Work" Width="*" Binding="{Binding Work}" />
+              <TableViewColumn Header="By" Width="80" Binding="{Binding By}" />
+              <TableViewColumn Header="Due" Width="80" Binding="{Binding Due}" />
+            </TableView.Columns>
+          </TableView>
+        </windsock:PaneDock>
+      </Border>
+    </Grid>
+  </DockPanel>
+</Window>

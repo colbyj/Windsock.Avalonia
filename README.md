@@ -1,9 +1,34 @@
 # Windsock
 
-An [Avalonia](https://avaloniaui.net) theme that turns to follow the desktop it runs on. Controls are drawn in the
-style of KDE's Breeze, a little more compact, in the desktop's own colours: the active colour scheme on KDE, Adwaita on
-GNOME and other GTK desktops, Windows 11's palette and accent on Windows, and Breeze elsewhere. It follows changes
-while the app runs.
+[![NuGet](https://img.shields.io/nuget/v/Windsock.Avalonia?label=Windsock.Avalonia)](https://www.nuget.org/packages/Windsock.Avalonia)
+[![NuGet](https://img.shields.io/nuget/v/Windsock.Avalonia.ColorPicker?label=ColorPicker)](https://www.nuget.org/packages/Windsock.Avalonia.ColorPicker)
+[![NuGet](https://img.shields.io/nuget/v/Windsock.Avalonia.Dock?label=Dock)](https://www.nuget.org/packages/Windsock.Avalonia.Dock)
+
+**An [Avalonia](https://avaloniaui.net) theme that turns to follow the desktop it runs on.**
+
+A windsock swings round to whichever way the breeze is blowing. This one does it for your app: the controls are drawn in
+the style of KDE's *Breeze*, and they take on the colours, accent and font of whatever desktop they find themselves on.
+When the user changes their colour scheme or switches to dark, the app turns with it while it runs.
+
+| | Light | Dark |
+|---|---|---|
+| **KDE** | ![KDE, light](https://raw.githubusercontent.com/colbyj/Windsock.Avalonia/main/docs/kde-light.png) | ![KDE, dark](https://raw.githubusercontent.com/colbyj/Windsock.Avalonia/main/docs/kde-dark.png) |
+| **Windows** | ![Windows, light](https://raw.githubusercontent.com/colbyj/Windsock.Avalonia/main/docs/windows-light.png) | ![Windows, dark](https://raw.githubusercontent.com/colbyj/Windsock.Avalonia/main/docs/windows-dark.png) |
+| **GNOME** | ![GNOME, light](https://raw.githubusercontent.com/colbyj/Windsock.Avalonia/main/docs/gnome-light.png) | ![GNOME, dark](https://raw.githubusercontent.com/colbyj/Windsock.Avalonia/main/docs/gnome-dark.png) |
+
+*The same window in each look, drawn with one font. In use, each has its desktop's own.*
+
+## Why Windsock
+
+- **Made for the desktop.** Rows, fields and buttons are compact, scroll bars stay put, and nothing is sized for a thumb.
+- **At home on each desktop, without a copy of each.** On KDE it reads the active colour scheme, on Windows 11 it takes the
+  system palette and accent, and on GNOME and other GTK desktops it uses Adwaita's colours. Anywhere else you get Breeze.
+- **One set of controls.** Shapes and sizes hardly change between desktops, so a layout that works on one works on all.
+- **Readable.** Tests check the contrast of text in every look. The few exceptions are the desktops' own colours.
+- **More than the basics.** There are styles for tool bars, status bars, panes, message bars, badges and destructive
+  buttons, and a docked pane in a package of its own.
+
+It leans towards the classic desktop on purpose. For an exact copy of WinUI or libadwaita, look elsewhere.
 
 Windsock is an independent project. It is not affiliated with KDE, GNOME or Microsoft.
 
@@ -55,6 +80,7 @@ Don't call `WithInterFont()`; the theme uses the desktop's font.
 - **Mica on Windows 11:** `WindowBackdrop.Attach(window)`, with `UiChromeBrush` as the window's background.
 
 `dotnet run --project samples/Gallery` shows the controls.
+`dotnet run --project samples/Screenshots -- docs` draws the pictures above again.
 
 ## Releases
 
