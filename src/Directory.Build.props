@@ -2,7 +2,7 @@
   <Import Project="../Directory.Build.props" />
   <PropertyGroup>
     <!-- The major version is Avalonia's. A release takes its version from the tag (.github/workflows/publish.yml). -->
-    <Version>12.1.0</Version>
+    <Version>12.2.0</Version>
     <Authors>colbyj</Authors>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageProjectUrl>https://github.com/colbyj/Windsock.Avalonia</PackageProjectUrl>
