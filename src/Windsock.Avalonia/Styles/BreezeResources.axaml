@@ -32,6 +32,7 @@
   <SolidColorBrush x:Key="UiAccentTintBrush" Color="#D8EEFA" />
   <SolidColorBrush x:Key="UiAccentPressedBrush" Color="#BCE2F6" />
   <SolidColorBrush x:Key="UiAccentStrongBrush" Color="#2B9AD3" />
+  <SolidColorBrush x:Key="UiLinkBrush" Color="#287CB3" />
   <SolidColorBrush x:Key="UiOnAccentBrush" Color="#FFFFFF" />
   <!-- Selected text, and selected rows where the focus is. -->
   <SolidColorBrush x:Key="UiSelectionBrush" Color="#BCE2F6" />
@@ -101,6 +102,7 @@
   <!-- ThemeManager raises these, and other heights that hold a line of text, for fonts over 16 px. -->
   <x:Double x:Key="UiToolButtonHeight">26</x:Double>
   <x:Double x:Key="UiGridHeaderHeight">22</x:Double>
+  <x:Double x:Key="UiPaneHeadHeight">29</x:Double>
   <x:Double x:Key="UiFieldHeight">26</x:Double>
   <x:Double x:Key="UiCalendarDayHeight">24</x:Double>
   <GridLength x:Key="UiCalendarDayNameHeight">22</GridLength>
@@ -261,9 +263,9 @@
   <x:Double x:Key="SplitButtonSecondaryButtonSize">24</x:Double>
 
   <!-- Links -->
-  <StaticResource x:Key="HyperlinkButtonForeground" ResourceKey="UiAccentStrongBrush" />
-  <StaticResource x:Key="HyperlinkButtonForegroundPointerOver" ResourceKey="UiAccentStrongBrush" />
-  <StaticResource x:Key="HyperlinkButtonForegroundPressed" ResourceKey="UiAccentBrush" />
+  <StaticResource x:Key="HyperlinkButtonForeground" ResourceKey="UiLinkBrush" />
+  <StaticResource x:Key="HyperlinkButtonForegroundPointerOver" ResourceKey="UiLinkBrush" />
+  <StaticResource x:Key="HyperlinkButtonForegroundPressed" ResourceKey="UiLinkBrush" />
   <StaticResource x:Key="HyperlinkButtonForegroundVisited" ResourceKey="UiSecondaryTextBrush" />
   <StaticResource x:Key="HyperlinkButtonForegroundVisitedPointerOver" ResourceKey="UiSecondaryTextBrush" />
   <StaticResource x:Key="HyperlinkButtonForegroundVisitedPressed" ResourceKey="UiSecondaryTextBrush" />

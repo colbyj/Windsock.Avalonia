@@ -530,6 +530,44 @@
   -->
   <StreamGeometry x:Key="BreezeChevronDown">M1939 486L2029 576L1024 1581L19 576L109 486L1024 1401L1939 486Z</StreamGeometry>
 
+  <!-- The header of a pane that folds (Expander.pane in Breeze.axaml): a strip with an arrow before its title. -->
+  <ControlTheme x:Key="BreezePaneHeader" TargetType="ToggleButton">
+    <Setter Property="Background" Value="{DynamicResource UiHeaderBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource UiTextBrush}" />
+    <Setter Property="MinHeight" Value="{DynamicResource UiPaneHeadHeight}" />
+    <Setter Property="Padding" Value="0,1,2,1" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <!-- The line under it is there when folded too, unseen, so the height stays the same. -->
+        <Border Name="Strip" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding Background}" BorderThickness="0,0,0,1">
+          <DockPanel>
+            <PathIcon Name="Arrow" Width="8" Height="8" Margin="8,0,6,0" Foreground="{TemplateBinding Foreground}"
+                      Data="{StaticResource BreezeChevronDown}" RenderTransform="rotate(-90deg)" />
+            <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                              Padding="{TemplateBinding Padding}" Foreground="{TemplateBinding Foreground}" FontWeight="SemiBold"
+                              HorizontalContentAlignment="Stretch" VerticalContentAlignment="Center" />
+          </DockPanel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:checked /template/ Border#Strip">
+      <Setter Property="BorderBrush" Value="{DynamicResource UiSeparatorBrush}" />
+    </Style>
+    <Style Selector="^:checked /template/ PathIcon#Arrow">
+      <Setter Property="RenderTransform" Value="none" />
+    </Style>
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource UiAccentTintBrush}" />
+    </Style>
+    <Style Selector="^:pressed">
+      <Setter Property="Background" Value="{DynamicResource UiAccentPressedBrush}" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Foreground" Value="{DynamicResource UiDisabledTextBrush}" />
+    </Style>
+  </ControlTheme>
+
   <ControlTheme x:Key="{x:Type Calendar}" TargetType="Calendar">
     <Setter Property="Foreground" Value="{DynamicResource UiTextBrush}" />
     <Setter Property="Background" Value="{DynamicResource UiViewBrush}" />

@@ -41,6 +41,10 @@ Don't call `WithInterFont()`; the theme uses the desktop's font.
 - **Style classes:** `Styles/Breeze.axaml` has classes such as `Button.tool`, `Border.toolBar`, `Border.group`,
   `TextBlock.secondary`, `TextBlock.hint`, `TextBlock.warning` and `TextBlock.error`, `Button.compact`,
   `Button.danger` (with `accent`, solid) and `Border.message` (a warning; with `error`, `success` or `info`, one of those).
+- **Badges and tags:** `Border.badge` and `Border.tag` around a `TextBlock`, grey or with `success`, `warning`, `error` or
+  `info`. For a tag that can be removed, put the text and an empty `Button.remove` in a `StackPanel`.
+- **Panes:** `Border.pane` is a frame without padding, `Border.paneHead` its header strip and `TextBlock.paneTitle` the
+  title in it. `Expander.pane` folds up to its header; stack several in a `StackPanel` in a `Border.pane` to share a frame.
 - **Lists, trees and tables** have a frame. Set `BorderThickness="0"` on one that fills an area with a frame of its own. `Button.accent` is the default button.
 - **A theme setting:** `ThemeManager.Use(ThemeStyle, ThemeMode)`.
 - **Brushes of your own:** recolour them from `ThemeManager.Current` on `ThemeManager.Changed`. Controls that draw

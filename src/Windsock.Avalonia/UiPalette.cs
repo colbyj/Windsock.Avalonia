@@ -90,8 +90,12 @@ public sealed record UiPalette
     public Color Selection => AccentIsReadable ? Accent : AccentPressed;
     public Color OnSelection => AccentIsReadable ? OnAccent : Text;
     private bool AccentIsReadable => Contrast(OnAccent, Accent) >= 4.5;
-    /// <summary>An accent fill or frame under the pointer, and links.</summary>
+    /// <summary>An accent fill or frame under the pointer.</summary>
     public Color AccentStrong => IsDark ? Mix(Focus, Colors.White, 0.2) : Mix(Focus, Colors.Black, 0.15);
+    /// <summary>The desktop's own colour for links, if it has one apart from the accent (KDE).</summary>
+    public Color? DesktopLink { get; init; }
+    /// <summary>Links: the desktop's colour for them or a stronger accent, moved towards the text colour as far as reading it takes.</summary>
+    public Color Link => Readable(DesktopLink ?? AccentStrong);
     /// <summary>Warning text: <see cref="Neutral"/>, moved towards the text colour as far as reading it takes.</summary>
     public Color NeutralText => Readable(Neutral);
     /// <summary>Error text and the labels of destructive buttons, likewise.</summary>
@@ -180,6 +184,7 @@ public sealed record UiPalette
             GroupFrame = Mix(window, text, 0.2),
             Accent = k.Accent,
             Focus = k.Focus ?? k.Accent,
+            DesktopLink = k.Link,
             OnAccent = OnKdeAccent(k),
             Negative = k.Negative ?? Rgb(0xDA4453),
             Positive = k.Positive ?? Rgb(0x27AE60),
@@ -236,7 +241,7 @@ public sealed record UiPalette
             HeaderInactive = window,
             View = dark ? Rgb(0x1D1D20) : Rgb(0xFFFFFF),
             Text = text,
-            SecondaryText = Mix(window, text, 0.55),
+            SecondaryText = Mix(window, text, dark ? 0.55 : 0.7),
             DisabledText = Mix(window, text, 0.45),
             Frame = Mix(window, ink, 0.15),
             Separator = Mix(window, ink, dark ? 0.1 : 0.08),

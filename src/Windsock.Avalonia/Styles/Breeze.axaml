@@ -47,6 +47,25 @@
   </Style>
   <Style Selector="GridSplitter">
     <Setter Property="Background" Value="{DynamicResource UiSeparatorBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource UiSecondaryTextBrush}" />
+    <!-- The limits make the grip a short line along the splitter, whichever way it runs; the margin leaves none on a
+         splitter that is only a line itself. -->
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+          <Border Name="Grip" Background="{TemplateBinding Foreground}" CornerRadius="1" Margin="2" MaxWidth="28" MaxHeight="28" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="GridSplitter:pointerover">
+    <Setter Property="Background" Value="{DynamicResource UiAccentHoverBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource UiTextBrush}" />
+  </Style>
+  <Style Selector="GridSplitter:pressed">
+    <Setter Property="Background" Value="{DynamicResource UiAccentBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource UiOnAccentBrush}" />
   </Style>
   <Style Selector="NotificationCard">
     <Setter Property="BorderBrush" Value="{DynamicResource UiFrameBrush}" />
@@ -173,6 +192,15 @@
     <Setter Property="VerticalContentAlignment" Value="Stretch" />
   </Style>
 
+  <!-- Fields to read and copy from but not change: the window's colour like disabled ones, with ordinary text and frame.
+       "cell" has no face of its own. -->
+  <Style Selector="TextBox[IsReadOnly=True]:not(.cell):not(:disabled) /template/ Border#PART_BorderElement">
+    <Setter Property="Background" Value="{DynamicResource UiWindowBrush}" />
+  </Style>
+  <Style Selector="NumericUpDown[IsReadOnly=True] /template/ ButtonSpinner">
+    <Setter Property="Background" Value="{DynamicResource UiWindowBrush}" />
+  </Style>
+
   <!-- Push buttons: Breeze keeps them at their text width with comfortable padding. -->
   <Style Selector="Button">
     <Setter Property="MinWidth" Value="76" />
@@ -253,7 +281,7 @@
     <Setter Property="VerticalAlignment" Value="Center" />
   </Style>
 
-  <!-- Tool buttons (and toggles): flat until hovered, then with an accent frame; a toggle that is on is grey. Exclusive choices (Week / Month) are radio buttons drawn as toggles, so
+  <!-- Tool buttons (and toggles): flat until hovered, then with an accent frame; a toggle that is on is grey. Exclusive choices are radio buttons drawn as toggles, so
        clicking the one that's on leaves it on. -->
   <Style Selector=":is(Button).tool">
     <Setter Property="MinWidth" Value="0" />
@@ -294,14 +322,14 @@
     <Setter Property="Spacing" Value="5" />
   </Style>
 
-  <!-- Links: accent text, underlined under the pointer (a date in the Timesheet that opens the day). -->
+  <!-- Links: underlined under the pointer. -->
   <Style Selector="Button.link">
     <Setter Property="MinWidth" Value="0" />
     <Setter Property="MinHeight" Value="0" />
     <Setter Property="Padding" Value="0" />
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderThickness" Value="0" />
-    <Setter Property="Foreground" Value="{DynamicResource UiAccentStrongBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource UiLinkBrush}" />
     <Setter Property="Cursor" Value="Hand" />
     <Setter Property="VerticalAlignment" Value="Center" />
   </Style>
@@ -309,13 +337,13 @@
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderBrush" Value="Transparent" />
     <Setter Property="BoxShadow" Value="none" />
-    <Setter Property="Foreground" Value="{DynamicResource UiAccentStrongBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource UiLinkBrush}" />
   </Style>
   <Style Selector="Button.link:pointerover TextBlock">
     <Setter Property="TextDecorations" Value="Underline" />
   </Style>
 
-  <!-- A calendar dropping down from a button (Day review's day): the flyout's frame is the calendar's. -->
+  <!-- A calendar dropping down from a button: the flyout's frame is the calendar's. -->
   <Style Selector="FlyoutPresenter.calendar">
     <Setter Property="Padding" Value="0" />
     <Setter Property="MinWidth" Value="0" />
@@ -362,6 +390,67 @@
     <Setter Property="Margin" Value="0,0,0,6" />
   </Style>
 
+  <!-- Panes: a framed area whose parts reach its edges, with a header strip ("paneHead") for a title and tool buttons. -->
+  <Style Selector="Border.pane">
+    <Setter Property="Background" Value="{DynamicResource UiViewBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource UiGroupFrameBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+    <Setter Property="ClipToBounds" Value="True" />
+  </Style>
+  <Style Selector="Border.paneHead">
+    <Setter Property="Background" Value="{DynamicResource UiHeaderBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource UiSeparatorBrush}" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+    <Setter Property="Padding" Value="8,1,2,1" />
+    <Setter Property="MinHeight" Value="{DynamicResource UiPaneHeadHeight}" />
+  </Style>
+  <Style Selector="Border.paneHead TextBlock">
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="TextBlock.paneTitle">
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <!-- A pane that folds up to its header (it always opens downwards). Several stacked in a Border.pane share its frame. -->
+  <Style Selector="Expander.pane">
+    <Setter Property="Background" Value="{DynamicResource UiViewBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource UiGroupFrameBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+    <Setter Property="Padding" Value="8" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" ClipToBounds="True">
+          <DockPanel>
+            <!-- Not "ExpanderHeader": Fluent's expander gives a part of that name its own look. -->
+            <ToggleButton Name="PaneHeader" DockPanel.Dock="Top" Theme="{StaticResource BreezePaneHeader}"
+                          IsEnabled="{TemplateBinding IsEnabled}" Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}"
+                          IsChecked="{TemplateBinding IsExpanded, Mode=TwoWay}" />
+            <ContentPresenter Name="PART_ContentPresenter" IsVisible="{TemplateBinding IsExpanded}"
+                              Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                              Padding="{TemplateBinding Padding}" Foreground="{TemplateBinding Foreground}"
+                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+          </DockPanel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="Border.pane Expander.pane">
+    <Setter Property="BorderBrush" Value="{DynamicResource UiSeparatorBrush}" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+    <Setter Property="CornerRadius" Value="0" />
+  </Style>
+  <Style Selector="Border.pane > StackPanel > Expander.pane:nth-last-child(1)">
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+
   <!-- Lists, trees and tables are framed like fields. One that fills a framed area sets BorderThickness to 0. -->
   <Style Selector="TreeView">
     <Setter Property="Background" Value="{DynamicResource UiViewBrush}" />
@@ -388,7 +477,7 @@
     <Setter Property="Background" Value="{DynamicResource UiRowAlternateBrush}" />
   </Style>
 
-  <!-- Grids (Day review's side panel, the Timesheet): a header row, then dense rows with a hairline between them. -->
+  <!-- Grids laid out by hand: a header row, then dense rows with a hairline between them. -->
   <Style Selector="Grid.gridHeader">
     <Setter Property="Background" Value="{DynamicResource UiHeaderBrush}" />
     <Setter Property="Height" Value="{DynamicResource UiGridHeaderHeight}" />
@@ -422,7 +511,7 @@
     <Setter Property="VerticalContentAlignment" Value="Center" />
   </Style>
 
-  <!-- A small count in the accent colour: open suggestions beside the Suggestions tab, and on the Overview's month days. -->
+  <!-- A small count in the accent colour, beside a tab's title for example. -->
   <Style Selector="Border.countBadge">
     <Setter Property="Background" Value="{DynamicResource UiAccentBrush}" />
     <Setter Property="CornerRadius" Value="7" />
@@ -433,6 +522,73 @@
     <Setter Property="Foreground" Value="{DynamicResource UiOnAccentBrush}" />
     <Setter Property="FontSize" Value="10" />
     <Setter Property="HorizontalAlignment" Value="Center" />
+  </Style>
+
+  <!-- A word or two about what it is beside: grey, or with "success", "warning", "error" or "info" one of those. A tag is a
+       badge the user put there, usually with a "remove" button in it. -->
+  <Style Selector="Border.badge, Border.tag">
+    <Setter Property="Background" Value="{DynamicResource UiButtonOnBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource UiFrameBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="3" />
+    <Setter Property="Padding" Value="5,0" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Border.badge.success, Border.tag.success">
+    <Setter Property="Background" Value="{DynamicResource UiPositiveTintBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource UiPositiveBrush}" />
+  </Style>
+  <Style Selector="Border.badge.warning, Border.tag.warning">
+    <Setter Property="Background" Value="{DynamicResource UiNeutralTintBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource UiNeutralBrush}" />
+  </Style>
+  <Style Selector="Border.badge.error, Border.tag.error">
+    <Setter Property="Background" Value="{DynamicResource UiNegativeTintBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource UiNegativeBrush}" />
+  </Style>
+  <Style Selector="Border.badge.info, Border.tag.info">
+    <Setter Property="Background" Value="{DynamicResource UiAccentTintBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource UiAccentBrush}" />
+  </Style>
+  <!-- On its own face, so in a selected row too. -->
+  <Style Selector="Border.badge TextBlock, Border.tag TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource UiTextBrush}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Border.tag > StackPanel">
+    <Setter Property="Orientation" Value="Horizontal" />
+    <Setter Property="Spacing" Value="3" />
+  </Style>
+  <!-- The cross that takes a tag away. It draws itself and needs no content. -->
+  <Style Selector="Button.remove">
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Width" Value="14" />
+    <Setter Property="Height" Value="14" />
+    <Setter Property="Margin" Value="0,0,-3,0" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource UiTextBrush}" />
+    <Setter Property="AutomationProperties.Name" Value="Remove" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}" CornerRadius="2">
+          <Path Data="M0,0 L6,6 M6,0 L0,6" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.2"
+                HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="Button.remove:pointerover">
+    <Setter Property="Background" Value="{DynamicResource UiAccentHoverBrush}" />
+  </Style>
+  <Style Selector="Button.remove:pressed">
+    <Setter Property="Background" Value="{DynamicResource UiAccentBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource UiOnAccentBrush}" />
+  </Style>
+  <Style Selector="Button.remove:disabled">
+    <Setter Property="Foreground" Value="{DynamicResource UiDisabledTextBrush}" />
   </Style>
 
   <!-- Links and tool buttons in a selected row where the focus is: last, over their own colours. -->

@@ -26,6 +26,8 @@ public sealed record KdeColors
     public required Color Accent { get; init; }
     /// <summary>The frame of a focused or hovered field; the accent without one.</summary>
     public Color? Focus { get; init; }
+    /// <summary>Links in text.</summary>
+    public Color? Link { get; init; }
 
     private static readonly Color BreezeBlue = Color.FromRgb(61, 174, 233);
 
@@ -44,6 +46,7 @@ public sealed record KdeColors
         SelectionText = Colors.White,
         Negative = Color.FromRgb(218, 68, 83),
         Accent = BreezeBlue,
+        Link = Color.FromRgb(41, 128, 185),
     };
 
     /// <summary>Plasma 6's Breeze Dark.</summary>
@@ -61,6 +64,7 @@ public sealed record KdeColors
         SelectionText = Colors.White,
         Negative = Color.FromRgb(218, 68, 83),
         Accent = BreezeBlue,
+        Link = Color.FromRgb(29, 153, 243),
     };
 
     /// <summary>kdeglobals in the user's config folder ($XDG_CONFIG_HOME, normally ~/.config).</summary>
@@ -128,6 +132,7 @@ public sealed record KdeColors
                      ?? Get("Colors:View", "DecorationFocus")
                      ?? BreezeBlue,
             Focus = Get("Colors:View", "DecorationFocus"),
+            Link = Get("Colors:View", "ForegroundLink"),
         };
     }
 
