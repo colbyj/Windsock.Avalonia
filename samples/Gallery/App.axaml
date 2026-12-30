@@ -5,5 +5,6 @@
   <Application.Styles>
     <windsock:WindsockTheme />
     <windsock:WindsockColorPickerTheme />
+    <windsock:WindsockDockTheme />
   </Application.Styles>
 </Application>

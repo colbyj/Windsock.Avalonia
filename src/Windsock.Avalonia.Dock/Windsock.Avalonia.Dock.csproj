@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>A docked pane for Avalonia in Windsock's style: resized by dragging, minimized to its header or maximized.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Windsock.Tests" />
+    <ProjectReference Include="../Windsock.Avalonia/Windsock.Avalonia.csproj" />
+  </ItemGroup>
+</Project>

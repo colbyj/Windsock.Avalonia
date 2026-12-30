@@ -9,5 +9,6 @@
     <PackageReference Include="Avalonia.Desktop" Version="12.1.5" />
     <ProjectReference Include="../../src/Windsock.Avalonia/Windsock.Avalonia.csproj" />
     <ProjectReference Include="../../src/Windsock.Avalonia.ColorPicker/Windsock.Avalonia.ColorPicker.csproj" />
+    <ProjectReference Include="../../src/Windsock.Avalonia.Dock/Windsock.Avalonia.Dock.csproj" />
   </ItemGroup>
 </Project>

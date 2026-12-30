@@ -1,6 +1,7 @@
 <Solution>
   <Project Path="samples/Gallery/Gallery.csproj" />
   <Project Path="src/Windsock.Avalonia.ColorPicker/Windsock.Avalonia.ColorPicker.csproj" />
+  <Project Path="src/Windsock.Avalonia.Dock/Windsock.Avalonia.Dock.csproj" />
   <Project Path="src/Windsock.Avalonia/Windsock.Avalonia.csproj" />
   <Project Path="tests/Windsock.Tests/Windsock.Tests.csproj" />
 </Solution>

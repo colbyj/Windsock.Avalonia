@@ -1,0 +1,94 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:windsock="using:Windsock"
+        x:Class="Windsock.WindsockDockTheme">
+  <Styles.Resources>
+    <ResourceDictionary>
+      <!-- The bar between the content and the pane, like a GridSplitter. -->
+      <ControlTheme x:Key="WindsockDockSplitter" TargetType="Thumb">
+        <Setter Property="Background" Value="{DynamicResource UiSeparatorBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource UiSecondaryTextBrush}" />
+        <Setter Property="Cursor" Value="SizeNorthSouth" />
+        <Setter Property="Focusable" Value="True" />
+        <Setter Property="Template">
+          <ControlTemplate>
+            <Border Background="{TemplateBinding Background}">
+              <Border Background="{TemplateBinding Foreground}" CornerRadius="1" Margin="2" MaxWidth="28" />
+            </Border>
+          </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover">
+          <Setter Property="Background" Value="{DynamicResource UiAccentHoverBrush}" />
+          <Setter Property="Foreground" Value="{DynamicResource UiTextBrush}" />
+        </Style>
+        <Style Selector="^:pressed">
+          <Setter Property="Background" Value="{DynamicResource UiAccentBrush}" />
+          <Setter Property="Foreground" Value="{DynamicResource UiOnAccentBrush}" />
+        </Style>
+      </ControlTheme>
+
+      <ControlTheme x:Key="{x:Type windsock:PaneDock}" TargetType="windsock:PaneDock">
+        <Setter Property="Background" Value="{DynamicResource UiViewBrush}" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        <Setter Property="Template">
+          <ControlTemplate>
+            <Grid Name="PART_Layout" RowDefinitions="*,Auto,Auto">
+              <ContentPresenter Name="PART_ContentPresenter" ClipToBounds="True"
+                                Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                                Padding="{TemplateBinding Padding}"
+                                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+              <Thumb Name="PART_Splitter" Grid.Row="1" Height="6" Theme="{StaticResource WindsockDockSplitter}"
+                     AutomationProperties.Name="Resize pane" />
+              <DockPanel Grid.Row="2" Background="{TemplateBinding Background}" ClipToBounds="True">
+                <Border Name="PART_Header" DockPanel.Dock="Top" Classes="paneHead">
+                  <DockPanel>
+                    <Button Name="PART_MaximizeButton" DockPanel.Dock="Right" Classes="tool" IsVisible="{TemplateBinding CanMaximize}"
+                            AutomationProperties.Name="Maximize pane">
+                      <Path Name="MaximizeIcon" Width="10" Height="10" Data="M0.5,0.5 H9.5 V9.5 H0.5 Z" StrokeThickness="1"
+                            Stroke="{Binding $parent[Button].Foreground}" />
+                    </Button>
+                    <Button Name="PART_MinimizeButton" DockPanel.Dock="Right" Classes="tool" AutomationProperties.Name="Minimize pane">
+                      <Path Name="MinimizeIcon" Width="10" Height="10" Data="M0.5,3 L5,7.5 L9.5,3" StrokeThickness="1"
+                            Stroke="{Binding $parent[Button].Foreground}" />
+                    </Button>
+                    <ContentPresenter Name="PART_HeaderPresenter" FontWeight="SemiBold" VerticalContentAlignment="Center"
+                                      Content="{TemplateBinding PaneHeader}" ContentTemplate="{TemplateBinding PaneHeaderTemplate}" />
+                  </DockPanel>
+                </Border>
+                <ContentPresenter Name="PART_PanePresenter" Content="{TemplateBinding Pane}" ContentTemplate="{TemplateBinding PaneTemplate}"
+                                  HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+              </DockPanel>
+            </Grid>
+          </ControlTemplate>
+        </Setter>
+        <Style Selector="^:minimized">
+          <Style Selector="^ /template/ ContentPresenter#PART_PanePresenter">
+            <Setter Property="IsVisible" Value="False" />
+          </Style>
+          <Style Selector="^ /template/ Path#MinimizeIcon">
+            <Setter Property="Data" Value="M0.5,7 L5,2.5 L9.5,7" />
+          </Style>
+          <Style Selector="^ /template/ Button#PART_MinimizeButton">
+            <Setter Property="AutomationProperties.Name" Value="Open pane" />
+          </Style>
+        </Style>
+        <Style Selector="^:maximized">
+          <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="IsVisible" Value="False" />
+          </Style>
+          <Style Selector="^ /template/ Thumb#PART_Splitter">
+            <Setter Property="IsVisible" Value="False" />
+          </Style>
+          <Style Selector="^ /template/ Path#MaximizeIcon">
+            <Setter Property="Data" Value="M0.5,2.5 H7.5 V9.5 H0.5 Z M2.5,2.5 V0.5 H9.5 V7.5 H7.5" />
+          </Style>
+          <Style Selector="^ /template/ Button#PART_MaximizeButton">
+            <Setter Property="AutomationProperties.Name" Value="Restore pane" />
+          </Style>
+        </Style>
+      </ControlTheme>
+    </ResourceDictionary>
+  </Styles.Resources>
+</Styles>

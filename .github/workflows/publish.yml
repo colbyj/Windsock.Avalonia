@@ -1,4 +1,4 @@
-# Publishes both packages to nuget.org when a version tag such as v12.0.0 is pushed. It signs in with NuGet's trusted
+# Publishes the packages to nuget.org when a version tag such as v12.0.0 is pushed. It signs in with NuGet's trusted
 # publishing, so no API key is stored: on nuget.org (your name > Trusted Publishing) add a policy for this repository and
 # publish.yml, and here add a repository variable NUGET_USER with your nuget.org profile name.
 name: Publish
@@ -20,6 +20,7 @@ jobs:
       - run: |
           dotnet pack src/Windsock.Avalonia -c Release -o packages -p:Version="${GITHUB_REF_NAME#v}"
           dotnet pack src/Windsock.Avalonia.ColorPicker -c Release -o packages -p:Version="${GITHUB_REF_NAME#v}"
+          dotnet pack src/Windsock.Avalonia.Dock -c Release -o packages -p:Version="${GITHUB_REF_NAME#v}"
       - uses: NuGet/login@v1
         id: login
         with:

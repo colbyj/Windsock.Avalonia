@@ -31,6 +31,9 @@ Don't call `WithInterFont()`; the theme uses the desktop's font.
 
 - **Colour picker:** for Avalonia's `ColorPicker`, add the package `Windsock.Avalonia.ColorPicker` and
   `<windsock:WindsockColorPickerTheme />` after the theme.
+- **Docked pane:** for `PaneDock`, a pane below other content that is resized by dragging, minimized to its header or
+  maximized, add the package `Windsock.Avalonia.Dock` and `<windsock:WindsockDockTheme />` after the theme. Its content is
+  what the pane is docked to; set `Pane` and `PaneHeader`, and bind `PaneSize` and `Mode` to remember them.
 - **Font:** the family and size are the desktop's UI font: KDE's general font (changes apply while the app runs), the
   interface font on GNOME, Budgie, Pantheon and Unity (read at start), otherwise the system's default at 9 pt on Windows
   and 10 pt elsewhere. For a font of your own, set `ControlContentThemeFontSize` and `ContentControlThemeFontFamily` in
@@ -55,7 +58,7 @@ Don't call `WithInterFont()`; the theme uses the desktop's font.
 
 ## Releases
 
-The major version is Avalonia's. Pushing a tag such as `v12.0.0` publishes both packages with that version; see
+The major version is Avalonia's. Pushing a tag such as `v12.0.0` publishes the packages with that version; see
 `.github/workflows/publish.yml` for the one-time setup.
 
 ## License
