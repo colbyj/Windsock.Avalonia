@@ -21,8 +21,9 @@
   <Style Selector="Button:not(.tool):not(.link), ToggleButton:not(.tool), DropDownButton">
     <Setter Property="FontWeight" Value="{DynamicResource UiButtonFontWeight}" />
   </Style>
-  <!-- An expander's header is a toggle button. -->
-  <Style Selector="Expander /template/ ToggleButton">
+  <!-- Buttons inside other controls: an expander's header, a date's or time's field. The condition always holds; without
+       one, the style above would win. -->
+  <Style Selector="Expander[IsVisible=True] /template/ ToggleButton, DatePicker[IsVisible=True] /template/ Button, TimePicker[IsVisible=True] /template/ Button">
     <Setter Property="FontWeight" Value="Normal" />
   </Style>
   <Style Selector="Button:disabled /template/ ContentPresenter#PART_ContentPresenter">

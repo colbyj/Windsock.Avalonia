@@ -239,12 +239,16 @@ public class ThemeTests(Ui ui)
         var scrollBar = new ScrollBar { Orientation = Avalonia.Layout.Orientation.Vertical, Visibility = ScrollBarVisibility.Visible, Maximum = 10, Height = 100 };
         var slider = new Slider();
         var progress = new ProgressBar();
-        var window = new Window { Content = new StackPanel { Children = { button, scrollBar, slider, progress } } };
+        var others = new Control[] { new Expander { Header = "More" }, new DatePicker(), new TimePicker() };
+        var panel = new StackPanel { Children = { button, scrollBar, slider, progress } };
+        panel.Children.AddRange(others);
+        var window = new Window { Content = panel };
         window.Show();
         ThemeManager.Apply(Palettes[look]);
         window.CaptureRenderedFrame();
         Assert.Equal(new CornerRadius(corner), button.CornerRadius);
         Assert.Equal(look == "GTK light" ? FontWeight.SemiBold : FontWeight.Normal, button.FontWeight);
+        Assert.All(others.SelectMany(c => c.GetVisualDescendants().OfType<Button>()), b => Assert.Equal(FontWeight.Normal, b.FontWeight));
         Assert.Equal(arrows, scrollBar.GetVisualDescendants().OfType<RepeatButton>().Single(b => b.Name == "PART_LineUpButton").IsVisible);
         Assert.Equal(22, slider.Bounds.Height);
         Assert.Equal(new Thickness(1), slider.GetVisualDescendants().OfType<Thumb>().Single().BorderThickness);
