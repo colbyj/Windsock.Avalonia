@@ -186,20 +186,39 @@ public static class ThemeManager
             return;
 
         var size = font?.Size ?? (OperatingSystem.IsWindows() ? 12 : 13);
-        if (!resources.TryGetValue(FontSizeKey, out var oldSize) || !size.Equals(oldSize))
-            resources[FontSizeKey] = size;
+        SetResource(resources, FontSizeKey, size);
+        // The fixed heights fit a line of up to 16 px text, 22 px high in Noto Sans; larger text needs that much more.
+        var extra = Math.Max(0, Math.Ceiling(size * 1.36) - 22);
+        foreach (var (key, height) in TextHeights)
+            SetResource(resources, key, height + extra);
+        SetResource(resources, "UiCalendarDayNameHeight", new GridLength(22 + extra));
 
         if (font?.Family is { } name && AppFontOptions()?.DefaultFamilyName is null)
         {
             // Inter comes first as in Fluent: it's there only if the app added it. The last is for a font that isn't installed.
             var family = new FontFamily($"fonts:Inter#Inter, {name}, {FontFamily.DefaultFontFamilyName}");
-            if (!resources.TryGetValue(FontFamilyKey, out var oldFamily) || !family.Equals(oldFamily))
-                resources[FontFamilyKey] = family;
+            SetResource(resources, FontFamilyKey, family);
         }
         else
         {
             resources.Remove(FontFamilyKey);
         }
+    }
+
+    /// <summary>The heights in the resources that hold a line of text, as they are for ordinary font sizes.</summary>
+    private static readonly (string Key, double Height)[] TextHeights =
+    [
+        ("MenuBarHeight", 26), ("UiToolButtonHeight", 26), ("UiGridHeaderHeight", 22), ("UiCalendarDayHeight", 24),
+        ("CheckBoxMinHeight", 22), ("RadioButtonMinHeight", 22),
+        ("DatePickerFlyoutPresenterHighlightHeight", 26), ("DatePickerFlyoutPresenterItemHeight", 26),
+        ("TimePickerFlyoutPresenterHighlightHeight", 26), ("TimePickerFlyoutPresenterItemHeight", 26),
+    ];
+
+    /// <summary>Each change makes the whole app look its resources up again, so only when it is one.</summary>
+    private static void SetResource(IResourceDictionary resources, string key, object value)
+    {
+        if (!resources.TryGetValue(key, out var old) || !value.Equals(old))
+            resources[key] = value;
     }
 
     /// <summary>

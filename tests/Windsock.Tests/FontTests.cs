@@ -5,6 +5,7 @@ using Avalonia.Headless;
 using Avalonia.Media;
 using Avalonia.Styling;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 
 namespace Windsock.Tests;
 
@@ -100,6 +101,34 @@ public class FontTests(Ui ui)
             window.Close();
         });
     }
+
+    [Theory]
+    [InlineData(13)]
+    [InlineData(16)]
+    [InlineData(20)]
+    [InlineData(27)]
+    public async Task Fixed_heights_fit_the_font(int size) => await ui.Run(() =>
+    {
+        ThemeManager.ApplyFont(new DesktopFont("Noto Sans", size));
+        var menu = new Menu { Items = { new MenuItem { Header = "File" } } };
+        var tool = new Button { Classes = { "tool" }, Content = "Tool" };
+        var header = new Grid { Classes = { "gridHeader" }, Children = { new TextBlock { Text = "Name" } } };
+        var calendar = new Calendar();
+        var window = new Window { Content = new StackPanel { Children = { menu, tool, header, calendar } } };
+        window.Show();
+        window.CaptureRenderedFrame();
+        if (size <= 16)
+            Assert.Equal((26, 26, 22), (menu.Bounds.Height, tool.Bounds.Height, header.Bounds.Height));
+        foreach (var control in new Control[] { menu, tool, header, calendar })
+        {
+            foreach (var text in control.GetVisualDescendants().OfType<TextBlock>())
+            {
+                var parent = text.GetVisualAncestors().OfType<Control>().First(a => a.Bounds.Height > 0 && a is Button or Grid or MenuItem);
+                Assert.True(text.TextLayout.Height <= parent.Bounds.Height, $"{text.Text} in {parent}: {text.TextLayout.Height} > {parent.Bounds.Height}");
+            }
+        }
+        window.Close();
+    });
 
     [Theory]
     [InlineData(true)]

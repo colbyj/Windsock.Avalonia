@@ -132,7 +132,7 @@
   <Style Selector=":is(Button).tool">
     <Setter Property="MinWidth" Value="0" />
     <Setter Property="MinHeight" Value="0" />
-    <Setter Property="Height" Value="26" />
+    <Setter Property="Height" Value="{DynamicResource UiToolButtonHeight}" />
     <Setter Property="Padding" Value="5,0" />
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderBrush" Value="Transparent" />
@@ -236,7 +236,7 @@
   <!-- Grids (Day review's side panel, the Timesheet): a header row, then dense rows with a hairline between them. -->
   <Style Selector="Grid.gridHeader">
     <Setter Property="Background" Value="{DynamicResource UiHeaderBrush}" />
-    <Setter Property="Height" Value="22" />
+    <Setter Property="Height" Value="{DynamicResource UiGridHeaderHeight}" />
   </Style>
   <Style Selector="Grid.gridHeader > TextBlock">
     <Setter Property="Foreground" Value="{DynamicResource UiSecondaryTextBrush}" />
