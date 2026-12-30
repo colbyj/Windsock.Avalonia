@@ -11,6 +11,9 @@
     <Style Selector="WrapPanel > :is(Control)">
       <Setter Property="VerticalAlignment" Value="Top" />
     </Style>
+    <Style Selector="WrapPanel#Buttons > :is(Control), WrapPanel#Ranges > :is(Control)">
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
   </Window.Styles>
   <DockPanel>
     <Menu DockPanel.Dock="Top">
@@ -59,7 +62,7 @@
           <TextBox Width="130" Text="Text" />
           <TextBox Width="130" PlaceholderText="Placeholder" />
           <TextBox Width="130" Text="Disabled" IsEnabled="False" />
-          <TextBox Width="130" Height="44" Text="Tall" />
+          <TextBox Width="130" Height="44" Text="Taller, centred" />
           <TextBox Width="130" Height="44" Text="Several lines" AcceptsReturn="True" />
           <MaskedTextBox Width="130" Mask="000-000" />
           <AutoCompleteBox Width="130" PlaceholderText="Autocomplete" />

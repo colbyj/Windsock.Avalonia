@@ -90,13 +90,15 @@
   <Thickness x:Key="TextControlBorderThemeThicknessFocused">1</Thickness>
   <Thickness x:Key="TextControlThemePadding">6,3</Thickness>
   <Thickness x:Key="ComboBoxBorderThemeThickness">1</Thickness>
-  <Thickness x:Key="ComboBoxPadding">8,1,0,2</Thickness>
+  <!-- With the frame, which its template does not leave room for. -->
+  <Thickness x:Key="ComboBoxPadding">8,4,0,4</Thickness>
   <Thickness x:Key="ComboBoxItemThemePadding">8,3,8,4</Thickness>
   <x:Double x:Key="CheckBoxMinHeight">22</x:Double>
   <x:Double x:Key="RadioButtonMinHeight">22</x:Double>
   <!-- ThemeManager raises these, and other heights that hold a line of text, for fonts over 16 px. -->
   <x:Double x:Key="UiToolButtonHeight">26</x:Double>
   <x:Double x:Key="UiGridHeaderHeight">22</x:Double>
+  <x:Double x:Key="UiFieldHeight">26</x:Double>
   <x:Double x:Key="UiCalendarDayHeight">24</x:Double>
   <GridLength x:Key="UiCalendarDayNameHeight">22</GridLength>
 
@@ -113,12 +115,6 @@
   <StaticResource x:Key="ButtonBorderBrushPointerOver" ResourceKey="UiAccentBrush" />
   <StaticResource x:Key="ButtonBorderBrushPressed" ResourceKey="UiAccentBrush" />
   <StaticResource x:Key="ButtonBorderBrushDisabled" ResourceKey="UiSeparatorBrush" />
-
-  <StaticResource x:Key="RepeatButtonBackground" ResourceKey="UiViewBrush" />
-  <StaticResource x:Key="RepeatButtonBackgroundPointerOver" ResourceKey="UiAccentTintBrush" />
-  <StaticResource x:Key="RepeatButtonBackgroundPressed" ResourceKey="UiAccentPressedBrush" />
-  <StaticResource x:Key="RepeatButtonBorderBrush" ResourceKey="UiFrameBrush" />
-  <StaticResource x:Key="RepeatButtonBorderBrushPointerOver" ResourceKey="UiAccentBrush" />
 
   <!-- The default button (class "accent"): on KDE Breeze's accent-tinted face in an accent frame with ordinary text,
        on Windows a solid accent face with white (or, on dark, black) text. -->
@@ -182,7 +178,9 @@
   <x:Double x:Key="SliderVerticalThumbHeight">16</x:Double>
   <CornerRadius x:Key="SliderThumbCornerRadius">8</CornerRadius>
 
-  <!-- Toggle switches -->
+  <!-- Toggle switches: as high as check boxes. -->
+  <GridLength x:Key="ToggleSwitchPreContentMargin">1</GridLength>
+  <GridLength x:Key="ToggleSwitchPostContentMargin">1</GridLength>
   <StaticResource x:Key="ToggleSwitchFillOn" ResourceKey="UiAccentBrush" />
   <StaticResource x:Key="ToggleSwitchFillOnPointerOver" ResourceKey="UiAccentStrongBrush" />
   <StaticResource x:Key="ToggleSwitchFillOnPressed" ResourceKey="UiAccentStrongBrush" />
@@ -258,9 +256,6 @@
   <x:Double x:Key="SplitButtonMinHeight">24</x:Double>
   <x:Double x:Key="SplitButtonPrimaryButtonSize">24</x:Double>
   <x:Double x:Key="SplitButtonSecondaryButtonSize">24</x:Double>
-  <StaticResource x:Key="RepeatButtonBackgroundDisabled" ResourceKey="UiWindowBrush" />
-  <StaticResource x:Key="RepeatButtonBorderBrushPressed" ResourceKey="UiAccentBrush" />
-  <StaticResource x:Key="RepeatButtonBorderBrushDisabled" ResourceKey="UiSeparatorBrush" />
 
   <!-- Links -->
   <StaticResource x:Key="HyperlinkButtonForeground" ResourceKey="UiAccentStrongBrush" />
@@ -328,9 +323,9 @@
   <x:Double x:Key="TimePickerFlyoutPresenterAcceptDismissHostGridHeight">30</x:Double>
   <x:Double x:Key="DatePickerThemeMinWidth">220</x:Double>
   <x:Double x:Key="TimePickerThemeMinWidth">160</x:Double>
-  <Thickness x:Key="DatePickerHostPadding">6,3,6,4</Thickness>
-  <Thickness x:Key="DatePickerHostMonthPadding">8,3,6,4</Thickness>
-  <Thickness x:Key="TimePickerHostPadding">6,3,6,4</Thickness>
+  <Thickness x:Key="DatePickerHostPadding">6,3</Thickness>
+  <Thickness x:Key="DatePickerHostMonthPadding">8,3,6,3</Thickness>
+  <Thickness x:Key="TimePickerHostPadding">6,3</Thickness>
   <Thickness x:Key="DatePickerFlyoutPresenterItemPadding">0,2,0,3</Thickness>
   <Thickness x:Key="DatePickerFlyoutPresenterMonthPadding">8,2,0,3</Thickness>
   <Thickness x:Key="TimePickerFlyoutPresenterItemPadding">0,2,0,3</Thickness>

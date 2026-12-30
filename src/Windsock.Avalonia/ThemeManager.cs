@@ -227,6 +227,9 @@ public static class ThemeManager
         foreach (var (key, height) in TextHeights)
             SetResource(resources, key, height + extra);
         SetResource(resources, "UiCalendarDayNameHeight", new GridLength(22 + extra));
+        // As high as a button or field gets from its text (Segoe UI's lines are a little lower than Noto Sans's), its
+        // padding and its frame, for the ones without text.
+        SetResource(resources, "UiFieldHeight", Math.Ceiling(size * (OperatingSystem.IsWindows() ? 1.33 : 1.36)) + 8);
 
         if (font?.Family is { } name && AppFontOptions()?.DefaultFamilyName is null)
         {

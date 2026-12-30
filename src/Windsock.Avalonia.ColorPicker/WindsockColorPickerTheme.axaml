@@ -10,4 +10,8 @@
     </ResourceDictionary>
   </Styles.Resources>
   <StyleInclude Source="avares://Avalonia.Controls.ColorPicker/Themes/Fluent/Fluent.xaml" />
+  <!-- As high as the other fields. -->
+  <Style Selector="ColorPicker">
+    <Setter Property="Height" Value="{DynamicResource UiFieldHeight}" />
+  </Style>
 </Styles>

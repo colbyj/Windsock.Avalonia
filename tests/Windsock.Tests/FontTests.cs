@@ -2,6 +2,7 @@ using System.Diagnostics;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
+using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Styling;
 using Avalonia.Threading;
@@ -127,6 +128,25 @@ public class FontTests(Ui ui)
                 Assert.True(text.TextLayout.Height <= parent.Bounds.Height, $"{text.Text} in {parent}: {text.TextLayout.Height} > {parent.Bounds.Height}");
             }
         }
+        window.Close();
+    });
+
+    [Theory]
+    [InlineData(12)]
+    [InlineData(13)]
+    [InlineData(20)]
+    public async Task Buttons_and_fields_are_equally_high(int size) => await ui.Run<Gallery.App>(() =>
+    {
+        ThemeManager.ApplyFont(new DesktopFont("Noto Sans", size));
+        var window = new Gallery.MainWindow();
+        window.Show();
+        window.CaptureRenderedFrame();
+        var controls = new[] { "Buttons", "Fields" }.SelectMany(name => window.FindControl<WrapPanel>(name)!.Children)
+            .Where(c => c is not HyperlinkButton && !c.Classes.Contains("link") && !(c is TextBox && c.IsSet(Layoutable.HeightProperty))).ToList();
+        Assert.True(controls.Count > 20);
+        var expected = controls[0].Bounds.Height;
+        Assert.Empty(controls.Where(c => c.Bounds.Height != expected).Select(c => $"{c.GetType().Name}: {c.Bounds.Height}, not {expected}"));
+        Assert.Single(window.FindControl<WrapPanel>("Choices")!.Children.Select(c => c.Bounds.Height).Distinct());
         window.Close();
     });
 
