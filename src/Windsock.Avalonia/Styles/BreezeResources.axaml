@@ -46,8 +46,8 @@
 
   <!--
     Metrics. FluentTheme runs in its Compact density (24 px fields, lists and menus); these tighten it further
-    towards desktop sizes. The font is 9 pt (12 px), Windows' UI size; ThemeManager.Start raises it to KDE's 10 pt
-    elsewhere.
+    towards desktop sizes. The font is 9 pt (12 px), Windows' UI size; ThemeManager.Start sets the desktop's
+    own elsewhere.
   -->
   <CornerRadius x:Key="ControlCornerRadius">4</CornerRadius>
   <CornerRadius x:Key="OverlayCornerRadius">4</CornerRadius>

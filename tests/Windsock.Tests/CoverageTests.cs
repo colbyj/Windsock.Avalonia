@@ -9,14 +9,9 @@ using Avalonia.VisualTree;
 
 namespace Windsock.Tests;
 
-public static class GalleryApp
-{
-    public static AppBuilder BuildAvaloniaApp() => AppBuilder.Configure<Gallery.App>().UseSkia()
-        .UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false });
-}
-
 /// <summary>Every control in the gallery may only use colours that come from the desktop's palette.</summary>
-public class CoverageTests
+[Collection(nameof(Ui))]
+public class CoverageTests(Ui ui)
 {
     // Colours no other look has, so anything left over from Fluent stands out.
     private static readonly UiPalette Odd = UiPalette.FromKde(new KdeColors
@@ -33,8 +28,7 @@ public class CoverageTests
     [InlineData(":pressed")]
     public async Task Every_colour_comes_from_the_palette(string? state)
     {
-        using var ui = HeadlessUnitTestSession.StartNew(typeof(GalleryApp));
-        var leftovers = await ui.Dispatch(async () =>
+        var leftovers = await ui.Run<Gallery.App, List<string>>(async () =>
         {
             var window = new Gallery.MainWindow();
             window.Show();
@@ -48,7 +42,7 @@ public class CoverageTests
             await Task.Delay(600); // colour transitions
             window.CaptureRenderedFrame();
             return Leftovers(window);
-        }, CancellationToken.None);
+        });
         Assert.Empty(leftovers);
     }
 

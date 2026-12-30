@@ -19,6 +19,10 @@ public static class ThemeManager
     /// <summary>Windows' default blue, which Avalonia also reports as the accent when a desktop doesn't name one.</summary>
     private static readonly Color WindowsDefaultAccent = Color.FromRgb(0, 120, 215);
 
+    // Fluent's keys, which its window and popup themes read.
+    private const string FontSizeKey = "ControlContentThemeFontSize";
+    private const string FontFamilyKey = "ContentControlThemeFontFamily";
+
     private static Application? _app;
     private static FileSystemWatcher? _kdeWatcher;
     private static DispatcherTimer? _kdeDebounce;
@@ -31,19 +35,17 @@ public static class ThemeManager
     public static event Action? Changed;
 
     /// <summary>
-    /// Applies the OS's colours, and again whenever they change. Call it once the app's XAML, which has to include
-    /// <see cref="WindsockTheme"/>, is loaded.
+    /// Applies the OS's colours and UI font, and again whenever they change (GNOME's font is read once).
+    /// Call it once the app's XAML, which has to include <see cref="WindsockTheme"/>, is loaded.
     /// </summary>
     public static void Start(Application app)
     {
         _app = app;
-        // The desktop's own UI font size: 9 pt Segoe UI on Windows (the resources' 12 px), 10 pt Noto Sans on KDE.
-        if (!OperatingSystem.IsWindows())
-            app.Resources["ControlContentThemeFontSize"] = 13.0;
         if (app.PlatformSettings is { } platform)
             platform.ColorValuesChanged += (_, _) => Dispatcher.UIThread.Post(Update);
         if (IsKde)
             WatchKdeGlobals();
+        ApplyFont(DesktopUiFont());
         Update();
     }
 
@@ -160,7 +162,58 @@ public static class ThemeManager
         Apply(For(_app?.PlatformSettings?.GetColorValues(), _style, _mode), Resolve(_style) == ThemeStyle.Windows && WindowBackdrop.IsSupported);
 
     /// <summary>
-    /// Plasma rewrites kdeglobals when the colour scheme or accent changes; a change between two light (or two
+    /// The UI font of the desktop the app runs on, whatever look was chosen; null if it isn't known. Cinnamon, MATE and
+    /// Xfce keep theirs elsewhere, so GNOME's setting would be the wrong one there.
+    /// </summary>
+    private static DesktopFont? DesktopUiFont() =>
+        OperatingSystem.IsWindows() ? null
+        : IsKde ? DesktopFont.LoadKde(KdeColors.KdeGlobalsPath)
+        : GnomeSettingsDesktops.Any(IsDesktop) ? DesktopFont.LoadGnome()
+        : null;
+
+    /// <summary>The desktops whose own settings are GNOME's org.gnome.desktop.interface.</summary>
+    private static readonly string[] GnomeSettingsDesktops = ["GNOME", "Budgie", "Pantheon", "Unity"];
+
+    /// <summary>
+    /// Sets the font in the theme's resources, which the app's own resources and styles override. Without one: the
+    /// system's default family at 9 pt on Windows (Segoe UI) and 10 pt elsewhere.
+    /// </summary>
+    internal static void ApplyFont(DesktopFont? font)
+    {
+        // Without the theme, Apply explains what's missing.
+        if (_app?.Styles.OfType<WindsockTheme>().FirstOrDefault()?.Resources is not { } resources)
+            return;
+
+        var size = font?.Size ?? (OperatingSystem.IsWindows() ? 12 : 13);
+        if (!resources.TryGetValue(FontSizeKey, out var oldSize) || !size.Equals(oldSize))
+            resources[FontSizeKey] = size;
+
+        if (font?.Family is { } name && AppFontOptions()?.DefaultFamilyName is null)
+        {
+            // Inter comes first as in Fluent: it's there only if the app added it. The last is for a font that isn't installed.
+            var family = new FontFamily($"fonts:Inter#Inter, {name}, {FontFamily.DefaultFontFamilyName}");
+            if (!resources.TryGetValue(FontFamilyKey, out var oldFamily) || !family.Equals(oldFamily))
+                resources[FontFamilyKey] = family;
+        }
+        else
+        {
+            resources.Remove(FontFamilyKey);
+        }
+    }
+
+    /// <summary>
+    /// The font options the app gave its AppBuilder, whose default family is its own choice. Avalonia has no public way
+    /// to ask for them; should this one go away, they count as not given.
+    /// </summary>
+    private static FontManagerOptions? AppFontOptions()
+    {
+        var locator = Type.GetType("Avalonia.AvaloniaLocator, Avalonia.Base")?.GetProperty("Current")?.GetValue(null);
+        var getService = Type.GetType("Avalonia.IAvaloniaDependencyResolver, Avalonia.Base")?.GetMethod("GetService", [typeof(Type)]);
+        return locator is null ? null : getService?.Invoke(locator, [typeof(FontManagerOptions)]) as FontManagerOptions;
+    }
+
+    /// <summary>
+    /// Plasma rewrites kdeglobals when the colour scheme, accent or font changes; a change between two light (or two
     /// dark) schemes reaches apps only through that file, not through the portal's light/dark setting.
     /// </summary>
     private static void WatchKdeGlobals()
@@ -174,6 +227,7 @@ public static class ThemeManager
         _kdeDebounce.Tick += (_, _) =>
         {
             _kdeDebounce.Stop();
+            ApplyFont(DesktopUiFont());
             Update();
         };
         _kdeWatcher = new FileSystemWatcher(folder, Path.GetFileName(path))

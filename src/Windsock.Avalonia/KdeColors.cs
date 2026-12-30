@@ -74,10 +74,15 @@ public sealed record KdeColors
     /// </summary>
     public static KdeColors? Load(string path)
     {
-        string text;
+        return ReadFile(path) is { } text ? Parse(text) : null;
+    }
+
+    /// <summary>The file's text, or null if it can't be read.</summary>
+    internal static string? ReadFile(string path)
+    {
         try
         {
-            text = File.ReadAllText(path);
+            return File.ReadAllText(path);
         }
         catch (IOException)
         {
@@ -87,7 +92,6 @@ public sealed record KdeColors
         {
             return null;
         }
-        return Parse(text);
     }
 
     public static KdeColors? Parse(string kdeglobals)
@@ -126,7 +130,7 @@ public sealed record KdeColors
     /// Key/value pairs by group. A group with a sub-group, such as [Colors:Header][Inactive] (the colours of
     /// inactive windows), is named "Colors:Header][Inactive". KConfig's [$e]-style key flags are skipped.
     /// </summary>
-    private static Dictionary<(string Group, string Key), string> ReadIni(string text)
+    internal static Dictionary<(string Group, string Key), string> ReadIni(string text)
     {
         var values = new Dictionary<(string, string), string>();
         string? group = null;

@@ -17,12 +17,10 @@ public sealed class TestApp : Application
         Styles.Add(new WindsockTheme());
         ThemeManager.Start(this);
     }
-
-    public static AppBuilder BuildAvaloniaApp() => AppBuilder.Configure<TestApp>().UseSkia()
-        .UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false });
 }
 
-public class ThemeTests
+[Collection(nameof(Ui))]
+public class ThemeTests(Ui ui)
 {
     [Fact]
     public void Reads_a_scheme_with_its_custom_accent()
@@ -86,8 +84,7 @@ public class ThemeTests
     public async Task Text_is_readable(string look)
     {
         var palette = Palettes[look];
-        using var ui = HeadlessUnitTestSession.StartNew(typeof(TestApp));
-        await ui.Dispatch(() =>
+        await ui.Run(() =>
         {
             var box = new TextBox { Text = "Text" };
             var selectable = new SelectableTextBlock { Text = "Text" };
@@ -120,7 +117,7 @@ public class ThemeTests
             Assert.Equal(palette.AccentTint, RowColor(hovered));
             Assert.True(Contrast(ColorOf(secondary.Foreground), RowColor(selected)) >= 4.5);
             window.Close();
-        }, CancellationToken.None);
+        });
     }
 
     [Theory]
@@ -128,8 +125,7 @@ public class ThemeTests
     public async Task The_menu_and_tool_bars_follow_the_title_bar(string look)
     {
         var palette = Palettes[look];
-        using var ui = HeadlessUnitTestSession.StartNew(typeof(TestApp));
-        await ui.Dispatch(() =>
+        await ui.Run(() =>
         {
             var menu = new Menu { Items = { new MenuItem { Header = "File" } } };
             var toolBar = new Border { Classes = { "toolBar" } };
@@ -148,14 +144,13 @@ public class ThemeTests
             Assert.Equal(palette.Header, ColorOf(menu.Background));
             Assert.Equal(palette.Header, ColorOf(toolBar.Background));
             window.Close();
-        }, CancellationToken.None);
+        });
     }
 
     [Fact]
     public async Task One_line_of_text_is_centred_and_several_start_at_the_top()
     {
-        using var ui = HeadlessUnitTestSession.StartNew(typeof(TestApp));
-        await ui.Dispatch(() =>
+        await ui.Run(() =>
         {
             var one = new TextBox { Text = "Text", Height = 80 };
             var several = new TextBox { Text = "Text", Height = 80, AcceptsReturn = true };
@@ -165,7 +160,7 @@ public class ThemeTests
             Assert.InRange(TextMiddle(one), 37, 43);
             Assert.InRange(TextMiddle(several), 0, 25);
             window.Close();
-        }, CancellationToken.None);
+        });
 
         static double TextMiddle(TextBox box)
         {
@@ -191,8 +186,7 @@ public class ThemeTests
     [Fact]
     public async Task Every_look_recolours_the_controls()
     {
-        using var ui = HeadlessUnitTestSession.StartNew(typeof(TestApp));
-        await ui.Dispatch(() =>
+        await ui.Run(() =>
         {
             var scrollBar = new ScrollBar { Visibility = ScrollBarVisibility.Visible, Maximum = 10 };
             var window = new Window { Content = new StackPanel { Children = { new Button { Content = "OK" }, new CheckBox(), scrollBar } } };
@@ -212,6 +206,6 @@ public class ThemeTests
             Assert.True(Application.Current!.TryGetResource(typeof(ScrollBar), null, out var theme));
             Assert.Same(theme, scrollBar.GetValue(StyledElement.ThemeProperty) ?? theme);
             Assert.True(Application.Current.TryGetResource("BreezeScrollBarThumb", null, out _));
-        }, CancellationToken.None);
+        });
     }
 }
