@@ -367,4 +367,25 @@ public class ThemeTests(Ui ui)
             Assert.True(Application.Current.TryGetResource("BreezeScrollBarThumb", null, out _));
         });
     }
+
+    [Theory]
+    [InlineData(Avalonia.Layout.Orientation.Vertical)]
+    [InlineData(Avalonia.Layout.Orientation.Horizontal)]
+    public Task A_scroll_bar_keeps_up_with_the_pointer(Avalonia.Layout.Orientation orientation) => ui.Run(() =>
+    {
+        var vertical = orientation == Avalonia.Layout.Orientation.Vertical;
+        var bar = new ScrollBar { Orientation = orientation, Visibility = ScrollBarVisibility.Visible, Maximum = 10000, ViewportSize = 2000 };
+        var window = new Window { Width = 300, Height = 300, Content = bar };
+        window.Show();
+        window.UpdateLayout();
+        var thumb = bar.GetVisualDescendants().OfType<Thumb>().Single();
+        var from = thumb.TranslatePoint(new Point(thumb.Bounds.Width / 2, thumb.Bounds.Height / 2), window)!.Value;
+        Point At(int step) => from + (vertical ? new Point(0, step) : new Point(step, 0));
+        window.MouseDown(from, Avalonia.Input.MouseButton.Left);
+        for (var step = 1; step <= 100; step++) { window.MouseMove(At(step)); window.UpdateLayout(); }
+        var now = thumb.TranslatePoint(new Point(thumb.Bounds.Width / 2, thumb.Bounds.Height / 2), window)!.Value;
+        window.MouseUp(At(100), Avalonia.Input.MouseButton.Left);
+        window.Close();
+        Assert.InRange(vertical ? now.Y - from.Y : now.X - from.X, 98, 102);
+    });
 }

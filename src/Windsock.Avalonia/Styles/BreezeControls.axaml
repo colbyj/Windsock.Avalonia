@@ -44,11 +44,14 @@
     </Setter>
   </ControlTheme>
 
+  <!-- Its distance to the edges is padding, not a margin: with a margin, Avalonia's Track loses that much of every step of a drag. -->
   <ControlTheme x:Key="BreezeScrollBarThumb" TargetType="Thumb">
     <Setter Property="Background" Value="{DynamicResource UiScrollThumbBrush}" />
     <Setter Property="Template">
       <ControlTemplate>
-        <Border Background="{TemplateBinding Background}" CornerRadius="4" />
+        <Border Background="Transparent" Padding="{TemplateBinding Padding}">
+          <Border Background="{TemplateBinding Background}" CornerRadius="4" />
+        </Border>
       </ControlTemplate>
     </Setter>
     <Style Selector="^:pointerover">
@@ -89,7 +92,7 @@
                   <RepeatButton Name="PART_PageDownButton" Classes="largeIncrease" Theme="{StaticResource BreezeScrollBarPageButton}"
                                 AutomationProperties.Name="Page down" />
                 </Track.IncreaseButton>
-                <Thumb Theme="{StaticResource BreezeScrollBarThumb}" Margin="3,2,2,2" MinHeight="20" AutomationProperties.Name="Position" />
+                <Thumb Theme="{StaticResource BreezeScrollBarThumb}" Padding="3,2,2,2" MinHeight="24" AutomationProperties.Name="Position" />
               </Track>
               <RepeatButton Name="PART_LineDownButton" IsVisible="{DynamicResource UiScrollBarArrows}" Grid.Row="2" Theme="{StaticResource BreezeScrollBarLineButton}"
                             Height="{DynamicResource UiScrollBarSize}" AutomationProperties.Name="Line down">
@@ -125,7 +128,7 @@
                   <RepeatButton Name="PART_PageDownButton" Classes="largeIncrease" Theme="{StaticResource BreezeScrollBarPageButton}"
                                 AutomationProperties.Name="Page right" />
                 </Track.IncreaseButton>
-                <Thumb Theme="{StaticResource BreezeScrollBarThumb}" Margin="2,3,2,2" MinWidth="20" AutomationProperties.Name="Position" />
+                <Thumb Theme="{StaticResource BreezeScrollBarThumb}" Padding="2,3,2,2" MinWidth="24" AutomationProperties.Name="Position" />
               </Track>
               <RepeatButton Name="PART_LineDownButton" IsVisible="{DynamicResource UiScrollBarArrows}" Grid.Column="2" Theme="{StaticResource BreezeScrollBarLineButton}"
                             Width="{DynamicResource UiScrollBarSize}" AutomationProperties.Name="Column right">
